@@ -1,0 +1,61 @@
+%!Adobe-FontList 1.25
+%Locale:0x412
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Paperlogy-4Regular
+FamilyName:Paperlogy
+StyleName:4 Regular
+FullName:Paperlogy 4 Regular
+MenuName:페이퍼로지 4 Regular
+StyleBits:0
+FamilyNameNative:페이퍼로지
+StyleNameNative:4 Regular
+FullNameNative:페이퍼로지 4 Regular
+WritingScript:Korean
+OutlineFileName:C:\Users\arttj\Documents\카카오톡 받은 파일\페이퍼로지\드론코딩책 인디자인\Document fonts\Paperlogy-4Regular.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:679480
+FileModTime:1798278269
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Paperlogy 4 Regular
+NameArray:0,Win,16,Paperlogy
+NameArray:3,Win,1,페이퍼로지 4 Regular
+NameArray:3,Win,16,페이퍼로지
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Paperlogy-7Bold
+FamilyName:Paperlogy
+StyleName:7 Bold
+FullName:Paperlogy 7 Bold
+MenuName:페이퍼로지 7 Bold
+StyleBits:0
+FamilyNameNative:페이퍼로지
+StyleNameNative:7 Bold
+FullNameNative:페이퍼로지 7 Bold
+WritingScript:Korean
+OutlineFileName:C:\Users\arttj\Documents\카카오톡 받은 파일\페이퍼로지\드론코딩책 인디자인\Document fonts\Paperlogy-7Bold.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:676716
+FileModTime:1798278269
+WeightClass:700
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Paperlogy 7 Bold
+NameArray:0,Win,16,Paperlogy
+NameArray:3,Win,1,페이퍼로지 7 Bold
+NameArray:3,Win,16,페이퍼로지
+%EndFont
+
