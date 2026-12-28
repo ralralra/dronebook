@@ -90,7 +90,7 @@ pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium sci
   * Ⅳ단원 마무리  
 * **부록**  
   * 부록 1\. 가상 드론 모듈 drone\_sim.py  
-  * 부록 2\. 한글 글꼴 설정 font\_setup.py  
+  * 부록 2\. 한글 글꼴 설정 font\_setup  
   * 부록 3\. 스스로 확인하기 정답과 해설  
   * 부록 4\. 성취기준과 소단원 대응표  
   * 부록 5\. 실제 드론 데이터의 출처  
@@ -6043,40 +6043,29 @@ print(test)
 
 *가상 드론은 정해 둔 계산식대로 움직입니다. 실기체에는 센서 오차, 바닥 무늬, 배터리 상태, 실내 공기 흐름이 더해지므로 같은 코드라도 위치와 각도가 조금씩 다르게 나옵니다. 1-5에서 실기체의 앞뒤 위치가 62.47 cm처럼 어긋날 수 있다고 한 것도 이 때문입니다. 가상 드론은 '코드가 맞는지'를 확인하는 도구이고, '실제로 어떻게 날지'는 실기체로 확인합니다.*
 
-## **부록 2\. 한글 글꼴 설정 font\_setup.py**
+## **부록 2\. 한글 글꼴 설정 font\_setup**
 
-matplotlib은 기본 글꼴에 한글이 없어서 그래프의 한글이 네모로 깨집니다. 그래프를 그리는 예제에서 import font\_setup 한 줄을 적으면 이 모듈이 알맞은 한글 글꼴을 찾아 설정합니다. 윈도우에서는 맑은 고딕, 맥에서는 애플고딕을 씁니다. 코랩에서도 쓸 수 있도록 나눔고딕을 설치하는 기능도 들어 있어서, 아래 코드의 1)은 코랩일 때만 동작합니다.
+matplotlib은 기본 글꼴에 한글이 없어서 그래프의 한글이 네모로 깨집니다. font\_setup은 이 문제를 한 줄로 해결하는 라이브러리로, PyPI에 font-setup이라는 이름으로 등록되어 있습니다. 인터넷에서 파일을 따로 내려받거나 글꼴을 설치하는 코드를 적을 필요가 없습니다.
 
-이 모듈도 PyPI에 font-setup이라는 이름으로 등록되어 있습니다. 처음 한 번 터미널에서 pip install font-setup으로 설치하고(1-1의 한 줄 설치 명령에 들어 있습니다), 코드에서는 import font\_setup으로 불러옵니다. 설치하는 이름과 불러오는 이름이 다릅니다. 모듈의 내용은 다음과 같습니다.
+### **■ 쓰는 방법**
 
-"""font\_setup.py \- 그래프에 한글이 깨지지 않도록 글꼴을 정해 주는 모듈  
-그래프를 그리는 예제에서 import font\_setup 한 줄만 적으면 된다.  
-코랩에는 한글 글꼴이 없으므로, 처음 한 번 나눔고딕을 설치한다.  
-"""  
-import os  
-import matplotlib.pyplot as plt  
-import matplotlib.font\_manager as fm
+1. 1-1에서 파이참의 터미널에서 pip install font-setup을 한 번 실행합니다. 학생용 폴더의 설치 한 줄에 이미 들어 있습니다.  
+2. 노트의 첫 셀(설치 확인 셀)이나 그래프를 그리기 전에 아래처럼 적습니다.
 
-NANUM \= "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"
+```
+import font_setup               # 한글 글꼴 설정
+import matplotlib.pyplot as plt
+```
 
-\# 1\) 코랩이면 나눔고딕을 설치해서 등록한다  
-if os.path.exists("/content") and not os.path.exists(NANUM):  
-    os.system("apt-get \-qq install fonts-nanum \> /dev/null")  
-if os.path.exists(NANUM):  
-    fm.fontManager.addfont(NANUM)
+### **■ import font\_setup 한 줄이 하는 일**
 
-\# 2\) 운영체제마다 들어 있는 한글 글꼴이 다르므로, 있는 것을 찾아 쓴다  
-candidates \= \["NanumGothic", "Malgun Gothic", "AppleGothic", "Noto Sans CJK KR"\]  
-installed \= {f.name for f in fm.fontManager.ttflist}  
-for name in candidates:  
-    if name in installed:  
-        plt.rcParams\["font.family"\] \= name  
-        break  
-else:  
-    print("한글 글꼴을 찾지 못했습니다. 그래프의 한글이 깨질 수 있습니다.")
+| 하는 일 | 내용 |
+| :---- | :---- |
+| 한글 글꼴 찾기 | 컴퓨터에 이미 있는 한글 글꼴을 찾아 matplotlib의 기본 글꼴로 정합니다. 윈도에서는 맑은 고딕, 맥에서는 애플고딕을 씁니다. |
+| 음수 기호 지키기 | 한글 글꼴에서 음수 기호(−)가 네모로 깨지지 않도록 설정합니다. |
+| 못 찾았을 때 알리기 | 한글 글꼴을 찾지 못하면 "한글 글꼴을 찾지 못했습니다"라는 안내문을 출력합니다. |
 
-plt.rcParams\["axes.unicode\_minus"\] \= False   \# 음수 기호가 깨지지 않도록  
-for \~ else는 반복이 break 없이 끝났을 때만 else 부분을 실행합니다. 후보 글꼴을 하나도 찾지 못했을 때만 안내문이 나오는 것입니다. 마지막 줄은 한글 글꼴에서 음수 기호(−)가 깨지는 것을 막습니다.
+노트를 다시 열면 앞에서 실행한 내용이 사라지므로, 그래프가 다시 깨져 보이면 import font\_setup이 있는 셀부터 다시 실행합니다.
 
 ## **부록 3\. 스스로 확인하기 정답과 해설**
 
