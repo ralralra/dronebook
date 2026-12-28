@@ -6,7 +6,7 @@ Nov 5, 2026
 
 드론과 AI코딩 · 1학기
 
-코랩과 가상 드론으로 배우는 드론 프로그래밍
+파이참과 가상 드론으로 배우는 드론 프로그래밍
 
 **충남드론항공고등학교**
 
@@ -18,7 +18,7 @@ Nov 5, 2026
 | :---- | :---- |
 | 학습 목표 | 소단원을 마치면 할 수 있게 될 일을 먼저 확인합니다. 관련 성취기준도 함께 적었습니다. |
 | 생각 열기 | 생활 속 장면이나 질문으로 배울 내용의 문을 엽니다. |
-| 본문과 예제 | 개념을 설명하고, 코랩에서 바로 실행할 수 있는 예제와 실제 실행 결과를 싣습니다. |
+| 본문과 예제 | 개념을 설명하고, 파이참의 주피터 노트에서 바로 실행할 수 있는 예제와 실제 실행 결과를 싣습니다. |
 | 해 보기 | 배운 내용을 모둠이나 개인 과제로 응용합니다. |
 | 핵심 정리 | 꼭 기억할 내용을 네 줄로 정리합니다. |
 | 스스로 확인하기 | 문제를 풀며 이해한 정도를 점검합니다. 정답과 해설은 부록 3에 있습니다. |
@@ -39,13 +39,23 @@ Nov 5, 2026
 
 ### **예제를 실행하려면**
 
-이 책의 예제는 모두 구글 코랩(Colab)에서 실행합니다. 코랩은 웹 브라우저만 있으면 설치 없이 파이썬을 쓸 수 있고, Ⅱ단원부터 쓰는 pandas, Ⅲ단원의 matplotlib, Ⅳ단원의 scikit-learn이 이미 들어 있습니다.
+이 책의 예제는 모두 파이참(PyCharm)에서 주피터 노트(.ipynb)로 실행합니다. 주피터 노트는 코드를 셀 단위로 나누어 실행하고, 결과를 셀 바로 아래에서 보는 파일입니다. 처음 한 번만 아래 순서로 준비합니다. 자세한 방법은 1-1에서 배웁니다.
 
-1. 새 노트의 첫 셀에서 '준비 셀'을 실행합니다. 부록 1의 drone\_sim.py(가상 드론 라이브러리)와 부록 2의 font\_setup.py(한글 글꼴 설정)를 내려받아 줍니다. 준비 셀은 1-1에서 배웁니다.  
-2. 예제를 코드 셀에 입력하고 실행합니다.  
-3. 코랩은 연결이 끊기면 내려받은 파일이 사라집니다. 다음 시간에 노트를 다시 열었다면 준비 셀부터 다시 실행합니다.
+1. 파이썬 3.11을 설치합니다.  
+2. 파이참을 설치합니다.  
+3. 선생님이 나누어 준 학생용 폴더를 파이참에서 엽니다(파일 → 열기).  
+4. 파이참 아래쪽의 터미널에 아래 한 줄을 입력해 이 책에서 쓰는 라이브러리를 모두 설치합니다.
 
-실기체 비행은 1-5에서 한 번, 파이참(PyCharm)으로 합니다. 코랩은 구글 서버에서 돌아가므로 학생 PC와 연결된 기체를 인식할 수 없기 때문입니다. 파이참을 본격적으로 쓰는 것은 2학기 'AI 드론 지능형 제어'입니다.
+```
+pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium scikit-learn
+```
+
+5. 1권/실습/ 폴더에서 단원별 노트(AI드론데이터코딩\_1단원\_실습.ipynb …)를 열고, 맨 위의 '설치 확인 셀'부터 위에서 아래로 차례로 실행합니다.  
+6. 노트가 만든 파일(csv, png, html)은 1권/저장/ 폴더에 쌓이고, 수업에 쓰는 데이터는 1권/data/ 폴더에 들어 있습니다.
+
+설치한 라이브러리와 저장한 파일은 컴퓨터에 그대로 남습니다. 다음 시간에 노트를 다시 열면 맨 위 셀부터 차례로 실행합니다. 앞 셀에서 만든 변수를 뒤 셀이 쓰기 때문입니다.
+
+실기체 비행(1-5)도 같은 파이참에서 합니다. 파이참은 내 PC에서 돌아가므로 PC에 꽂은 조종기를 바로 인식합니다. 2학기 'AI 드론 지능형 제어'도 같은 방법으로 학생용 폴더의 2권 폴더를 씁니다.
 
 2-3, 2-4, 3-2의 끝에는 **실제 데이터로 해 보기**가 있습니다. 가상 드론이 아니라 실제 드론의 비행 기록과 공공데이터를 같은 방법으로 분석해 봅니다. 여기에 실린 코드에는 '예제' 대신 '실전'이라는 이름을 붙였습니다. 쓰는 자료와 출처는 부록 5에 정리했습니다.
 
@@ -165,7 +175,7 @@ Nov 5, 2026
 * 드론의 주요 부품이 하는 일을 설명할 수 있습니다.  
 * 드론이 뜨고 움직이는 데 작용하는 네 가지 힘을 설명할 수 있습니다.  
 * 드론 운용 안전수칙을 알고 점검표를 작성할 수 있습니다.  
-* 코랩에 코딩 환경을 구성하고 가상 드론에 연결할 수 있습니다.
+* 파이참에 코딩 환경을 구성하고 가상 드론에 연결할 수 있습니다.
 
 관련 성취기준 \[드코1 01-01-01\] / \[드코1 01-01-02\]
 
@@ -261,33 +271,62 @@ Nov 5, 2026
 
    *모둠에서 만든 점검표를 다른 모둠의 것과 비교해 보고, 빠진 항목을 서로 채워 줍니다.*
 
-### **■ 6\. 코랩에 코딩 환경 만들기**
+### **■ 6\. 파이참에 코딩 환경 만들기**
 
-이 교과서의 예제는 모두 파이썬(Python)으로 작성합니다. 파이썬은 문법이 간결해 처음 배우기 쉽고, 데이터 분석과 인공지능 분야에서도 널리 쓰입니다. 프로그램은 구글 코랩(Colab)에서 작성합니다. 코랩은 웹 브라우저만 있으면 설치 없이 파이썬을 실행할 수 있습니다.
+이 교과서의 예제는 모두 파이썬(Python)으로 작성합니다. 파이썬은 문법이 간결해 처음 배우기 쉽고, 데이터 분석과 인공지능 분야에서도 널리 쓰입니다. 프로그램은 내 PC에 설치한 파이참(PyCharm)에서 작성합니다. 내 PC에서 돌아가므로 1-5에서 실기체를 날릴 때도 같은 프로그램을 씁니다. 아래 절차는 처음 한 번만 합니다.
 
-1. colab.research.google.com에 구글 계정으로 로그인하고 새 노트를 만듭니다.  
-2. 첫 코드 셀에 아래의 '준비 셀'을 입력하고 실행 단추(또는 Shift \+ Enter)를 누릅니다.  
-3. 그 아래에 코드 셀을 더해 가며 프로그램을 입력하고 실행합니다.
+#### **① 파이썬과 파이참 설치**
+
+1. 파이썬 홈페이지(python.org)에서 파이썬 3.11을 내려받아 설치합니다. 학교 컴퓨터처럼 권한이 제한된 계정이라면 관리자 권한이 필요합니다.  
+2. 제트브레인스(JetBrains) 홈페이지에서 무료판 파이참을 내려받아 설치합니다. 판에 따라 메뉴 이름이 조금씩 다를 수 있습니다.
+
+   ***짚고 가기** 파이썬 3.12 이상을 쓰면?*
+
+   *로보링크 레슨에 따르면 파이썬 3.12 이상에서는 실기체용 코드론에듀 라이브러리를 불러올 때 No Module named 'pkg\_resources' 오류가 날 수 있습니다. 그래서 이 책은 3.11을 권합니다. 3.12 이상을 쓴다면 터미널에서 pip install setuptools를 실행합니다.*
+
+#### **② 학생용 폴더 열기와 라이브러리 설치**
+
+1. 파이참의 파일 → 열기에서 선생님이 나누어 준 학생용 폴더를 고릅니다. 이 폴더가 하나의 프로젝트가 됩니다. 인터프리터(파이썬 번역기)를 고르라고 하면 설치한 파이썬 3.11을 고릅니다.  
+2. 파이참 아래쪽의 터미널을 열고 아래 한 줄을 입력한 뒤 Enter를 누릅니다.
 
 ```
-\!wget \-q \-N https://raw.githubusercontent.com/ralralra/dronebook/main/data/drone\_sim.py  
-\!wget \-q \-N https://raw.githubusercontent.com/ralralra/dronebook/main/data/font\_setup.py  
+pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium scikit-learn
 ```
-준비 셀은 이 책에서 쓰는 파일 두 개를 인터넷에서 내려받습니다. 코랩에서 \!로 시작하는 줄은 파이썬이 아니라 컴퓨터에 내리는 명령이고, wget은 주소에 있는 파일을 내려받는 명령입니다. 실행한 뒤 왼쪽의 파일(폴더 아이콘)을 누르면 drone\_sim.py와 font\_setup.py가 보입니다.
 
-drone\_sim.py는 가상 드론입니다. 실제 기체가 없어도 프로그램이 제대로 동작하는지 확인할 수 있고, 비행 기록을 파일로 저장해 주기 때문에 Ⅱ단원의 데이터 분석에도 씁니다. 함수 이름은 실제 코드론에듀 라이브러리와 같게 만들었습니다. font\_setup.py는 그래프의 한글이 깨지지 않게 해 주는 파일로, Ⅲ단원에서 씁니다.
+설치하는 이름과 코드에서 불러오는 이름이 조금 다릅니다. codrone-sim은 가상 드론으로, 코드에서는 from drone\_sim import \*로 불러옵니다. font-setup은 그래프의 한글이 깨지지 않게 해 주는 모듈로, import font\_setup으로 불러옵니다. 나머지는 Ⅱ단원부터 쓰는 표·그래프·지도·인공지능 라이브러리입니다. 터미널 대신 File → Settings → Project → Python Interpreter에서 \+ 단추를 눌러 하나씩 검색해 설치해도 됩니다.
 
-***짚고 가기** 다음 시간에는 준비 셀부터*
+학생용 폴더 안의 1권 폴더에는 폴더가 세 개 있습니다.
 
-*코랩은 구글 서버를 잠깐 빌려 쓰는 것이라, 한동안 쓰지 않아 연결(런타임)이 끊기면 내려받은 파일이 사라집니다. 노트를 다시 열었다면 준비 셀부터 다시 실행합니다. 준비 셀을 빠뜨리고 예제를 실행하면 ModuleNotFoundError: No module named 'drone\_sim'이 나옵니다. 'drone\_sim이라는 파일을 찾지 못했다'는 뜻입니다.*
+* 1권/실습/: 단원별 주피터 노트(AI드론데이터코딩\_1단원\_실습.ipynb … 4단원)  
+* 1권/저장/: 노트가 만든 파일(csv, png, html)이 저장되는 곳  
+* 1권/data/: 수업에 쓰는 데이터(kios\_flights.csv, drone\_minwon.xlsx, titanic.xls)
 
-*준비 셀이 파일을 내려받지 못하면 선생님이 나누어 준 drone\_sim.py를 왼쪽 파일 창에 끌어다 놓습니다.*
+#### **③ 노트를 열고 설치 확인하기**
+
+1. 왼쪽 프로젝트 창에서 1권/실습/ 폴더의 AI드론데이터코딩\_1단원\_실습.ipynb를 두 번 누릅니다. 처음 열 때 주피터를 설치하라는 안내가 나오면 안내대로 설치합니다.  
+2. 셀을 누르고 셀 왼쪽의 ▶ 단추를 누르거나 Shift \+ Enter를 치면 그 셀이 실행되고, 결과가 셀 바로 아래에 나타납니다.  
+3. 맨 위의 '설치 확인 셀'을 실행합니다. 오류 없이 지나가면 준비가 끝난 것입니다.
+
+```
+from drone\_sim import \*     \# 가상 드론  
+import font\_setup            \# 그래프 한글 글꼴
+```
+
+새 노트가 필요하면 실습 폴더를 마우스 오른쪽 단추로 누르고 New → Jupyter Notebook을 고릅니다.
+
+drone\_sim은 가상 드론입니다. 실제 기체가 없어도 프로그램이 제대로 동작하는지 확인할 수 있고, 비행 기록을 파일로 저장해 주기 때문에 Ⅱ단원의 데이터 분석에도 씁니다. 함수 이름은 실제 코드론에듀 라이브러리와 같게 만들었습니다. font\_setup은 그래프의 한글이 깨지지 않게 해 주는 모듈로, Ⅲ단원에서 씁니다.
+
+***짚고 가기** ModuleNotFoundError가 나면*
+
+*설치 확인 셀에서 ModuleNotFoundError: No module named 'drone\_sim'이 나오면 'drone\_sim이라는 모듈을 찾지 못했다'는 뜻입니다. 터미널에서 pip 명령을 다시 실행했는지 확인합니다. 그래도 같다면 File → Settings → Project → Python Interpreter에서 \+ 단추를 누르고 codrone-sim을 검색해 설치합니다.*
+
+*노트를 닫았다가 다시 열면 설치한 라이브러리와 저장한 파일은 그대로 있습니다. 다만 변수는 지워지므로, 맨 위 셀부터 차례로 다시 실행합니다.*
 
 #### **◆ 기초 다지기 1. 셀 실행과 print()**
 
 > **한마디로** `print( )`는 컴퓨터에게 **'이걸 화면에 써 줘'** 하고 시키는 말입니다. 괄호 안에 쓴 것이 그대로 화면에 나옵니다.
 
-코드는 **위에서 아래로 한 줄씩** 실행됩니다. 코랩에서는 셀을 누르고 `Shift + Enter`를 치면 그 셀이 실행되고, 결과가 셀 바로 아래에 나타납니다.
+코드는 **위에서 아래로 한 줄씩** 실행됩니다. 파이참에서 노트를 열고 셀을 누른 뒤 셀 왼쪽의 ▶ 단추를 누르거나 `Shift + Enter`를 치면 그 셀이 실행되고, 결과가 셀 바로 아래에 나타납니다.
 
 - `print( )`는 괄호 안의 것을 화면에 보여 주는 명령입니다.
 - 글자는 따옴표 `" "`로 감쌉니다. 숫자는 따옴표 없이 씁니다.
@@ -361,7 +400,7 @@ drone.close()                  \# 연결 닫기
 
 ***짚고 가기** 실제 드론으로 바꿀 때*
 
-*가상 드론의 함수 이름은 코드론에듀 라이브러리와 같습니다. 그래서 실기체로 날릴 때는 첫 줄 하나만 from codrone\_edu.drone import \*로 바꾸면 됩니다. 다만 코랩은 학생 PC에 꽂힌 조종기를 볼 수 없으므로, 실기체 비행은 1-5에서 파이참으로 합니다.*
+*가상 드론의 함수 이름은 코드론에듀 라이브러리와 같습니다. 그래서 실기체로 날릴 때는 첫 줄을 from codrone\_edu.drone import \*로 바꾸고, sim\_으로 시작하는 가상 전용 줄을 지우면 됩니다. 실기체 비행은 1-5에서 같은 파이참으로 합니다.*
 
 ### **■ 7\. 이 단원에서 쓸 명령**
 
@@ -376,7 +415,7 @@ drone.close()                  \# 연결 닫기
 | get\_height() | 지금 높이(cm)를 알려 줍니다 | drone.get\_height() |
 | get\_pos\_x(), get\_pos\_y() | 이륙한 자리에서 앞뒤·좌우로 움직인 거리(cm) | drone.get\_pos\_x() |
 | close() | 연결을 닫습니다 | drone.close() |
-| sim\_save\_log() | (가상 전용) 비행 기록을 파일로 저장합니다 | drone.sim\_save\_log() |
+| sim\_save\_log(파일 이름) | (가상 전용) 비행 기록을 파일로 저장합니다 | drone.sim\_save\_log("../저장/flight\_log.csv") |
 
 표 1-4. Ⅰ단원에서 쓰는 드론 명령
 
@@ -395,7 +434,7 @@ drone.close()                  \# 연결 닫기
    3. 양력이 중력보다 작다.  
    4. 양력과 중력은 관계가 없다.  
 2. 드론의 두뇌 역할을 하며, 센서 값을 읽어 모터의 회전 속도를 조절하는 부품의 이름을 쓰시오.  
-3. 코랩에서 코드론에듀 실기체를 날릴 수 없는 까닭을 쓰시오.
+3. 가상 드론으로 만든 코드를 코드론에듀 실기체에서 실행하려면 무엇을 바꿔야 하는지 두 가지를 쓰시오.
 
 ## **1-2 파이썬 기본 문법과 자료형**
 
@@ -1062,7 +1101,7 @@ print("★" * (score // 10))
 
 ### **■ 3\. 값을 입력받기**
 
-input()을 쓰면 프로그램을 실행하는 사람이 값을 직접 넣을 수 있습니다. 코랩에서는 셀 아래에 입력 칸이 나타납니다. 주의할 점은 input()으로 받은 값은 항상 문자열이라는 것입니다. 계산에 쓰려면 int()나 float()로 바꿔야 합니다.
+input()을 쓰면 프로그램을 실행하는 사람이 값을 직접 넣을 수 있습니다. 노트에서는 셀 아래에 입력 칸이 나타나며, 값을 치고 Enter를 누릅니다. 주의할 점은 input()으로 받은 값은 항상 문자열이라는 것입니다. 계산에 쓰려면 int()나 float()로 바꿔야 합니다.
 
 **예제 1-7. 거리를 입력받아 비행 시간 계산하기**
 
@@ -1379,7 +1418,7 @@ else:
 
 ***짚고 가기** 들여쓰기가 문법입니다.*
 
-*파이썬은 들여쓰기로 명령이 어디에 속하는지 구분합니다. 들여쓰기가 어긋나면 IndentationError가 나거나, 오류 없이 의도와 다르게 동작합니다. 한 파일 안에서는 들여쓰기 칸 수를 똑같이 맞춥니다. 코랩은 콜론 다음 줄에서 자동으로 들여 씁니다.*
+*파이썬은 들여쓰기로 명령이 어디에 속하는지 구분합니다. 들여쓰기가 어긋나면 IndentationError가 나거나, 오류 없이 의도와 다르게 동작합니다. 한 파일 안에서는 들여쓰기 칸 수를 똑같이 맞춥니다. 파이참도 콜론 다음 줄에서 자동으로 들여 씁니다.*
 
 #### **◆ 기초 다지기 10. for로 되풀이하기**
 
@@ -1538,7 +1577,7 @@ while 조건:
 
 - 한 번 돌 때마다 조건을 다시 살핍니다. 거짓이 되면 그만둡니다.
 - 되풀이하는 동안 조건에 쓰인 값이 **바뀌어야** 합니다. 바뀌지 않으면 끝없이 돕니다.
-- 끝나지 않을 때는 셀 왼쪽의 정지 단추(■)를 누릅니다.
+- 끝나지 않을 때는 노트 위쪽 도구 막대의 ■(Interrupt) 단추를 누릅니다.
 
 **보기 11**
 
@@ -1575,7 +1614,7 @@ print(day, "일 걸렸습니다. 모은 돈:", money)
 1. 5부터 1까지 거꾸로 세어 보여 줍시다.
 2. `n = 1`에서 시작해 `n`을 두 배씩 늘려 가며 보여 줍시다. `n`이 100보다 작은 동안만 되풀이합니다.
 3. 물통에 물이 `water = 0`만큼 있습니다. 한 번에 7씩 채울 때 50 이상이 되려면 몇 번 채워야 하는지 구해 봅시다.
-4. 1번의 코드에서 `count = count - 1` 줄을 지우면 어떻게 될지 먼저 말해 봅시다. (실행했다면 정지 단추를 누릅니다)
+4. 1번의 코드에서 `count = count - 1` 줄을 지우면 어떻게 될지 먼저 말해 봅시다. (실행했다면 ■(Interrupt) 단추를 누릅니다)
 
 <sub>풀이 예는 부록 6에 있습니다.</sub>
 
@@ -1649,7 +1688,7 @@ drone.close()
 
 ***안전 수칙** 끝나지 않는 반복은 위험합니다.*
 
-*while문의 조건이 영원히 참이면 프로그램이 멈추지 않습니다. 이를 무한 반복이라고 합니다. 가상 드론에서는 화면만 멈추지만, 실기체에서는 드론이 계속 날아가 사고로 이어질 수 있습니다. while을 쓸 때는 반복을 끝내는 조건이 반드시 언젠가 만족되는지 확인합니다. 코랩에서 무한 반복에 빠지면 셀 왼쪽의 정지 단추를 누릅니다.*
+*while문의 조건이 영원히 참이면 프로그램이 멈추지 않습니다. 이를 무한 반복이라고 합니다. 가상 드론에서는 화면만 멈추지만, 실기체에서는 드론이 계속 날아가 사고로 이어질 수 있습니다. while을 쓸 때는 반복을 끝내는 조건이 반드시 언젠가 만족되는지 확인합니다. 노트에서 무한 반복에 빠지면 노트 위쪽 도구 막대의 ■(Interrupt) 단추를 누릅니다.*
 
 #### **◆ 기초 다지기 12. 리스트: 여러 값을 한 줄로**
 
@@ -2552,7 +2591,7 @@ else:
         print(f"  {n}번 구간 완료, 높이 {drone.get\_height()} cm, 배터리 {drone.get\_battery()} %")  
     drone.land()
 
-drone.sim\_save\_log()                  \# 가상 전용: 비행 기록을 CSV 로 저장  
+drone.sim\_save\_log("../저장/flight\_log.csv")  \# 가상 전용: 비행 기록을 CSV 로 저장  
 drone.close()  
 ```
 실행 결과
@@ -2568,7 +2607,7 @@ drone.close()
   3번 구간 완료, 높이 81.18 cm, 배터리 35 %  
 배터리 35 %: 4번 구간을 남기고 착륙합니다.  
 \[가상\] 착륙  
-\[가상\] 비행 기록 8줄을 flight\_log.csv 에 저장했습니다.  
+\[가상\] 비행 기록 8줄을 ../저장/flight\_log.csv 에 저장했습니다.  
 \[가상\] 연결을 닫았습니다.  
 enumerate(plan, 1)은 리스트의 값과 함께 1부터 시작하는 번호를 꺼내 줍니다. 1번과 2번 구간이 끝났을 때 배터리는 둘 다 36%로 보입니다. 90 cm를 날았는데 왜 그대로일까요? get\_battery()는 소수점 아래를 버린 정수를 돌려주기 때문입니다. 가상 드론 안에서는 36.6%에서 36.1%로 줄었지만 둘 다 36으로 표시됐습니다. 배터리는 1% 단위로만 보이므로 복귀 기준에는 여유를 두는 것이 안전합니다.
 
@@ -2576,31 +2615,19 @@ enumerate(plan, 1)은 리스트의 값과 함께 1부터 시작하는 번호를 
 
 ### **■ 6\. 파이참으로 실기체 날리기**
 
-가상 드론에서 끝까지 오류 없이 돌아갔다면 이제 실기체로 날려 봅니다. 코랩은 구글 서버에서 돌아가서 우리 PC에 꽂은 조종기를 볼 수 없습니다. 그래서 실기체는 내 PC에서 돌아가는 파이참(PyCharm)으로 날립니다. 아래 절차는 로보링크의 코드론에듀 파이썬 레슨 0.1·0.2·1.1을 따릅니다.
+가상 드론에서 끝까지 오류 없이 돌아갔다면 이제 실기체로 날려 봅니다. 1-1에서 설치한 파이참을 그대로 씁니다. 파이참은 내 PC에서 돌아가므로 PC에 꽂은 조종기를 바로 볼 수 있습니다. 아래 절차는 로보링크의 코드론에듀 파이썬 레슨 0.1·0.2·1.1을 따릅니다.
 
-#### **① 파이썬과 파이참 설치**
+#### **① 코드론에듀 라이브러리 설치**
 
-1. 파이썬 홈페이지(python.org)에서 파이썬 3.11을 내려받아 설치합니다. 학교 컴퓨터처럼 권한이 제한된 계정이라면 관리자 권한이 필요합니다.  
-2. 제트브레인스 홈페이지에서 파이참을 내려받아 설치합니다.
-
-   ***짚고 가기** 파이썬 3.12 이상을 쓰면?*
-
-   *로보링크 레슨에 따르면 파이썬 3.12 이상에서는 No Module named 'pkg\_resources' 오류가 날 수 있습니다. 이때는 3.11 이하 버전을 쓰거나, 명령 프롬프트(cmd)에서 pip install setuptools를 실행합니다.*
-
-#### **② 파이참 환경 설정과 라이브러리 설치**
-
-1. 파이참에서 새 프로젝트를 만들고, 인터프리터(파이썬 번역기)로 설치한 파이썬 3.11을 고릅니다.  
-2. 테스트 프로그램 print("Hello, world\!")를 실행해 파이썬이 제대로 설치되었는지 확인합니다. 출력은 화면 아래의 Run 창에 나타납니다.  
-3. File → Settings(맥은 PyCharm → Settings) → Project → Python Interpreter에서 \+ 단추를 누르고, codrone-edu를 검색해 설치합니다.  
-4. main.py에 아래 한 줄을 적고 실행합니다. 오류가 없으면 라이브러리가 제대로 설치된 것입니다. 아직 드론을 연결할 필요는 없습니다.
+1. 파이참 아래쪽의 터미널에 pip install codrone-edu를 입력해 실기체용 라이브러리를 설치합니다. File → Settings(맥은 PyCharm → Settings) → Project → Python Interpreter에서 \+ 단추를 누르고 codrone-edu를 검색해 설치해도 됩니다. 파이썬 3.12 이상이라 pkg\_resources 오류가 나면 1-1의 짚고 가기대로 setuptools를 설치합니다.  
+2. 실습 폴더에 실기체용 파일을 하나 만듭니다. 새 노트(New → Jupyter Notebook)에 셀을 만들어도 되고, New → Python File로 .py 파일을 만들어도 됩니다. 실기체 코드는 어느 쪽에서도 실행됩니다.  
+3. 아래 한 줄을 적고 실행합니다. 오류가 없으면 라이브러리가 제대로 설치된 것입니다. 아직 드론을 연결할 필요는 없습니다.
 
 ```
 from codrone\_edu.drone import \*
 ```
 
-main.py가 만들어지지 않았다면 프로젝트 이름을 마우스 오른쪽 단추로 누르고 New → Python File을 고릅니다.
-
-#### **③ 조종기와 연결**
+#### **② 조종기와 연결**
 
 1. 드론에 배터리를 끼우고 드론과 조종기의 전원을 켭니다. 두 기기는 가까이 있으면 스스로 짝을 맺습니다.  
 2. 드론과 함께 든 USB 케이블로 조종기를 PC에 연결합니다.  
@@ -2610,9 +2637,9 @@ main.py가 만들어지지 않았다면 프로젝트 이름을 마우스 오른�
 
    *충전만 되고 데이터는 주고받지 못하는 케이블일 수 있습니다. 드론과 함께 든 케이블로 바꿔 꽂습니다.*
 
-#### **④ 테스트 코드 실행**
+#### **③ 테스트 코드 실행**
 
-첫 코드에서는 드론을 띄우지 않습니다. 불빛을 켜고 소리를 내 연결만 확인합니다. 코드를 입력하고 파이참 위쪽의 초록색 삼각형을 누릅니다. 코드의 아무 곳이나 마우스 오른쪽 단추로 눌러 Run을 골라도 됩니다.
+첫 코드에서는 드론을 띄우지 않습니다. 불빛을 켜고 소리를 내 연결만 확인합니다. 노트의 셀이라면 ▶ 단추나 Shift \+ Enter로 실행합니다. .py 파일이라면 파이참 위쪽의 초록색 삼각형을 누르거나, 코드의 아무 곳이나 마우스 오른쪽 단추로 눌러 Run을 고릅니다.
 
 **예제 1-21. 연결 확인하기 (파이참, 실기체)**
 ```
@@ -2629,7 +2656,7 @@ drone.close()
 ```
 드론에 흰 불이 켜지고 도·레·미가 들리면 성공입니다. 오류가 나면 드론과 조종기가 제대로 연결되었는지 다시 확인합니다.
 
-#### **⑤ 페어링과 출력**
+#### **④ 페어링과 출력**
 
 프로그램이 어디까지 실행되었는지 알고 싶을 때 print()를 사이사이에 넣습니다. 멈춘 곳 바로 앞의 print까지만 출력되므로, 어느 줄에서 문제가 생겼는지 바로 보입니다.
 
@@ -2649,9 +2676,9 @@ drone.close()
 
 *파이참은 Drone 아래에 빨간 물결선을 그어 알려 줍니다. Drone이 무엇인지 파이썬이 모르기 때문입니다. 파일마다 첫 줄에 from codrone\_edu.drone import \*를 씁니다.*
 
-#### **⑥ 가상에서 짠 코드를 실기체로**
+#### **⑤ 가상에서 짠 코드를 실기체로**
 
-코랩에서 만든 예제 1-16을 파이참으로 가져와 flight\_test.py로 저장합니다. 파일 이름에는 빈칸 대신 밑줄(\_)을 씁니다. 바꿀 것은 두 가지뿐입니다.
+1단원 노트에서 가상 드론으로 실행한 예제 1-16을 복사해 실기체용 노트의 새 셀에 붙여 넣습니다. .py 파일로 하려면 flight\_test.py로 저장합니다. 파일 이름에는 빈칸 대신 밑줄(\_)을 씁니다. 이번에는 가상 드론이 아니라 실기체로 실행합니다. 바꿀 것은 두 가지뿐입니다.
 
 1. 첫 줄 from drone\_sim import \*를 from codrone\_edu.drone import \*로 바꿉니다.  
 2. sim\_으로 시작하는 줄을 지웁니다. 실기체 라이브러리에는 이 함수가 없어서 AttributeError가 납니다.
@@ -2808,9 +2835,9 @@ def fly\_square(length):는 '이제부터 fly\_square라는 이름으로 아래 
 
 1. 종이에 경로를 그리고, 구간마다 거리(cm)와 회전 각도를 적습니다. 각도는 정수로 정합니다.  
 2. 거리를 리스트로 만들고 for문으로 프로그램을 작성합니다. 같은 동작이 두 번 넘게 나오면 예제 1-23처럼 함수로 묶어 다시 씁니다.  
-3. 코랩의 가상 드론에서 실행하고, 끝난 뒤 get\_pos\_x(), get\_pos\_y(), get\_angle\_z()를 출력해 의도한 자리인지 확인합니다.  
+3. 가상 드론에서 실행하고, 끝난 뒤 get\_pos\_x(), get\_pos\_y(), get\_angle\_z()를 출력해 의도한 자리인지 확인합니다.  
 4. sim\_set\_wind(2)를 넣어 다시 실행하고, 옆으로 얼마나 밀렸는지 기록합니다.  
-5. 파이참으로 옮겨 첫 줄을 바꾸고 sim\_ 줄을 지운 뒤, 교사의 확인을 받아 실기체로 날립니다.  
+5. 실기체용 셀로 옮겨 첫 줄을 바꾸고 sim\_ 줄을 지운 뒤, 교사의 확인을 받아 실기체로 날립니다.  
 6. 도착한 자리를 줄자로 재어 가상 드론의 결과와 비교하고, 차이가 생긴 까닭을 모둠에서 이야기합니다.
 
 ### **핵심 정리**
@@ -2818,7 +2845,7 @@ def fly\_square(length):는 '이제부터 fly\_square라는 이름으로 아래 
 * 드론 프로그램은 만들기 → pair() → takeoff() → 비행 → land() → close() 순서를 따릅니다.  
 * 인자로 거리·단위·속도·각도를 바꾸며, 단위 오류는 프로그램을 멈추지 않으므로 실행 결과를 끝까지 읽습니다.  
 * get\_으로 시작하는 함수는 드론의 상태를 반환값으로 돌려주며, if문과 함께 쓰면 상황에 따라 비행을 바꿀 수 있습니다.  
-* 가상 드론에서 검증한 뒤 파이참에서 첫 줄만 바꿔 실기체로 옮기고, 작게 시작해 한 번에 하나씩 바꿉니다.
+* 가상 드론에서 검증한 뒤 첫 줄을 바꾸고 sim\_ 줄을 지워 실기체로 옮기고, 작게 시작해 한 번에 하나씩 바꿉니다.
 
 ### **스스로 확인하기**
 
@@ -2837,7 +2864,7 @@ def fly\_square(length):는 '이제부터 fly\_square라는 이름으로 아래 
 
 | 소단원 | 꼭 기억할 것 |
 | :---- | :---- |
-| 1-1 드론의 이해와 코딩 환경 구성 | 드론은 양력·중력·추력·항력 사이의 균형으로 날고, 비행 제어기가 네 모터의 회전 속도를 조절합니다. 예제는 코랩과 가상 드론으로 실행합니다. |
+| 1-1 드론의 이해와 코딩 환경 구성 | 드론은 양력·중력·추력·항력 사이의 균형으로 날고, 비행 제어기가 네 모터의 회전 속도를 조절합니다. 예제는 파이참의 주피터 노트와 가상 드론으로 실행합니다. |
 | 1-2 파이썬 기본 문법과 자료형 | 변수는 값에 붙이는 이름표입니다. 값의 종류(int, float, str, bool)에 따라 할 수 있는 일이 달라집니다. |
 | 1-3 연산과 입출력 | input()으로 받은 값은 문자열이므로 바꾸어서 계산합니다. 비교·논리 연산의 결과(True, False)가 판단의 근거가 됩니다. |
 | 1-4 제어문과 자료구조 | if로 갈래를 나누고 for·while로 되풀이합니다. 리스트·튜플·딕셔너리에 경유지와 비행 기록을 담습니다. |
@@ -2972,11 +2999,11 @@ print("걸린 시간이 0.5초보다 짧은가?", (end \- start) \< 0.5)
 걸린 시간이 0.5초보다 짧은가? True  
 ***짚고 가기** 실행할 때마다 달라지는 값*
 
-*time.time()으로 잴 시간은 컴퓨터의 상태에 따라 실행할 때마다 조금씩 다릅니다. 코랩은 구글 서버를 여러 사람이 나눠 쓰므로 더욱 그렇습니다. 이런 값은 그대로 비교하지 않고, 위 예제처럼 '기준보다 짧은가'로 판단하거나 여러 번 재어 평균을 냅니다.*
+*time.time()으로 잴 시간은 컴퓨터의 상태에 따라 실행할 때마다 조금씩 다릅니다. 다른 프로그램을 함께 켜 두었는지에 따라서도 달라집니다. 이런 값은 그대로 비교하지 않고, 위 예제처럼 '기준보다 짧은가'로 판단하거나 여러 번 재어 평균을 냅니다.*
 
 ### **■ 5\. csv: 비행 기록 파일 읽기**
 
-Ⅰ단원에서 sim\_save\_log()로 저장한 flight\_log.csv 파일을 열어 봅시다. CSV는 값을 쉼표로 구분해 저장하는 가장 단순한 표 형식 파일입니다. 코랩에서 저장한 파일은 왼쪽 파일 창에 나타납니다.
+Ⅰ단원에서 sim\_save\_log()로 저장한 flight\_log.csv 파일을 열어 봅시다. CSV는 값을 쉼표로 구분해 저장하는 가장 단순한 표 형식 파일입니다. 이 책에서는 노트가 만든 파일을 1권/저장/ 폴더에 저장하므로, 파이참 왼쪽 프로젝트 창에서 저장 폴더를 열면 flight\_log.csv가 보입니다. 코드에서는 이 파일을 ../저장/flight\_log.csv로 적습니다. ../는 '한 칸 위 폴더'라는 뜻으로, 노트가 있는 실습 폴더의 바로 위인 1권 폴더를 가리킵니다.
 
 **예제 2-4. 비행 기록 파일 읽어 보기**
 ```
@@ -2990,12 +3017,12 @@ drone.pair()
 drone.takeoff()  
 drone.move\_forward(200)  
 drone.land()  
-drone.sim\_save\_log()          \# 가상 전용  
+drone.sim\_save\_log("../저장/flight\_log.csv")  \# 가상 전용  
 drone.close()
 ```
 
 \# 저장된 파일을 읽는다  
-with open("flight\_log.csv", encoding="utf-8-sig") as f:  
+with open("../저장/flight\_log.csv", encoding="utf-8-sig") as f:  
     reader \= csv.DictReader(f)  
     for row in reader:  
         print(row\["시간"\], row\["동작"\], row\["배터리"\])  
@@ -3005,7 +3032,7 @@ with open("flight\_log.csv", encoding="utf-8-sig") as f:
 \[가상\] 이륙. 고도 약 80 cm  
 \[가상\] 앞으로 200cm  
 \[가상\] 착륙  
-\[가상\] 비행 기록 6줄을 flight\_log.csv 에 저장했습니다.  
+\[가상\] 비행 기록 6줄을 ../저장/flight\_log.csv 에 저장했습니다.  
 \[가상\] 연결을 닫았습니다.  
 0.0 준비 100.0  
 0.0 연결 100.0  
@@ -3017,16 +3044,21 @@ with open(...)은 파일을 열고 작업이 끝나면 자동으로 닫아 주�
 
 ### **■ 6\. 외부 라이브러리 설치하기**
 
-다음 소단원부터 쓸 pandas와 matplotlib는 외부 라이브러리입니다. 코랩에는 이 두 라이브러리가 미리 설치되어 있어 바로 import하면 됩니다. 설치되어 있지 않은 라이브러리는 코드 셀에 느낌표(\!)를 붙여 설치합니다. 파이참에서는 1-5에서 codrone-edu를 설치한 것처럼 Settings의 Python Interpreter 메뉴를 씁니다.
+다음 소단원부터 쓸 pandas와 matplotlib는 외부 라이브러리입니다. 1-1에서 터미널에 pip 명령을 입력해 미리 설치해 두었으므로 바로 import하면 됩니다. 새 라이브러리가 필요할 때도 같은 방법을 씁니다. 파이참 아래쪽의 터미널에 pip install 라이브러리이름을 입력하거나, 1-5에서 codrone-edu를 설치한 것처럼 Settings의 Python Interpreter 메뉴를 씁니다.
 ```
 
-\!pip install codrone-edu        \# 코랩: \! 는 '파이썬이 아니라 명령어로 실행'이라는 표시
+pip install codrone-edu
+```
+
+위 줄은 노트의 셀이 아니라 터미널에 입력합니다. 파이썬 코드가 아니라 컴퓨터에 내리는 명령이기 때문입니다. 설치가 끝났는지는 노트의 셀에서 확인합니다.
+
+```
 
 import pandas as pd  
 print(pd.\_\_version\_\_)          \# 설치된 버전 확인
  ```
 
-코랩에도 드론 라이브러리는 설치됩니다. 다만 1-1에서 살펴본 것처럼 조종기를 볼 수 없어서 drone.pair()에서 멈춥니다. 설치되는 것과 쓸 수 있는 것은 다릅니다. 코랩에서 설치한 라이브러리는 올린 파일처럼 런타임이 끊기면 사라집니다. 노트 맨 위에 설치 셀을 모아 두면 다음 시간에 한 번에 다시 실행할 수 있습니다.
+설치한 라이브러리는 컴퓨터에 남으므로 다음 시간에 다시 설치하지 않아도 됩니다. 다만 설치하는 이름과 코드에서 불러오는 이름이 다른 경우가 있습니다. codrone-sim은 drone\_sim으로, font-setup은 font\_setup으로, scikit-learn은 sklearn으로 불러옵니다. 이름이 헷갈리면 공식 문서에서 확인합니다.
 
 ***안전 수칙** 설치할 때 지킬 것*
 
@@ -3040,7 +3072,7 @@ print(pd.\_\_version\_\_)          \# 설치된 버전 확인
 2. 어떤 값을 넣어야 하는가(매개변수)  
 3. 무엇을 돌려주는가(반환값)
 
-1-5에서 move\_forward()의 인자를 표로 정리한 것(표 1-10)이 바로 이 순서입니다. 코랩에서는 help(math.dist)를 실행하거나 함수 이름 뒤에 물음표를 붙여(math.dist?) 설명을 바로 볼 수도 있습니다.
+1-5에서 move\_forward()의 인자를 표로 정리한 것(표 1-10)이 바로 이 순서입니다. 노트에서는 help(math.dist)를 실행하거나 함수 이름 뒤에 물음표를 붙여(math.dist?) 설명을 바로 볼 수도 있습니다.
 
 ***AI와 함께** 검색 결과를 그대로 믿지 않기*
 
@@ -3115,10 +3147,10 @@ for d in \[100, 250, 80\]:
     drone.move\_forward(d)  
     drone.turn\_right(90)  
 drone.land()  
-drone.sim\_save\_log()        \# 가상 전용  
+drone.sim\_save\_log("../저장/flight\_log.csv")  \# 가상 전용  
 drone.close()
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 print(df)
 ```
 
@@ -3140,9 +3172,9 @@ print(df)
 
 ***짚고 가기** 다음 시간에 이어서 할 때*
 
-*예제 2-6부터는 예제 2-5가 만든 flight\_log.csv를 읽습니다. 코랩은 연결이 끊기면 올린 파일뿐 아니라 프로그램이 만든 파일도 함께 지웁니다. 그래서 다음 시간에 노트를 다시 열어 예제 2-6부터 실행하면 FileNotFoundError가 납니다. '그런 파일을 찾지 못했다'는 뜻입니다.*
+*예제 2-6부터는 예제 2-5가 만든 flight\_log.csv를 읽습니다. 노트가 만든 파일은 1권/저장/ 폴더에 남으므로, 다음 시간에 노트를 다시 열어도 그대로 읽을 수 있습니다. 다만 파일을 만드는 예제를 한 번도 실행하지 않고 예제 2-6부터 실행하면 FileNotFoundError가 납니다. '그런 파일을 찾지 못했다'는 뜻입니다.*
 
-*이럴 때는 파일을 만드는 예제를 먼저 다시 실행합니다. 이어서 할 셀을 누른 뒤 메뉴에서 런타임 → 이전 셀 실행을 고르면, 그 위에 있는 셀을 처음부터 차례로 다시 실행해 줍니다. 이 책에서 파일을 만드는 예제와 그 파일을 읽는 예제는 다음과 같습니다.*
+*이럴 때는 파일을 만드는 예제를 먼저 실행합니다. 또 노트를 다시 열면 앞에서 만든 변수는 지워지므로, 이어서 할 때는 맨 위 셀부터 차례로 실행합니다. 이 책에서 파일을 만드는 예제와 그 파일을 읽는 예제는 다음과 같습니다. 모두 저장 폴더에 있습니다.*
 
 * *flight\_log.csv: 예제 2-5가 만들고, 예제 2-6\~2-10이 읽습니다.*  
 * *weather.csv: 예제 2-11이 만들고, 예제 2-12\~2-15가 읽습니다.*  
@@ -3156,7 +3188,7 @@ print(df)
 
 import pandas as pd
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 print("행과 열의 수:", df.shape)  
 print("열 이름:", list(df.columns))  
 print()  
@@ -3184,9 +3216,9 @@ print(df.head(3))
 
 표 2-3. 데이터를 살펴보는 명령
 
-***한 걸음 더** 코랩에서는 print를 빼 보세요*
+***한 걸음 더** 노트에서는 print를 빼 보세요*
 
-*코랩에서 셀의 마지막 줄에 print(df) 대신 df만 쓰면, 글자 대신 줄과 칸이 그려진 표로 보여 줍니다. 한글 열 이름도 가지런히 정렬됩니다.*
+*노트에서 셀의 마지막 줄에 print(df) 대신 df만 쓰면, 글자 대신 줄과 칸이 그려진 표로 보여 줍니다. 한글 열 이름도 가지런히 정렬됩니다.*
 
 ### **■ 3\. 열과 행 고르기**
 
@@ -3197,7 +3229,7 @@ print(df.head(3))
 
 import pandas as pd
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 print("--- 배터리 열만 \---")  
 print(df\["배터리"\].head(3))  
 print()  
@@ -3227,7 +3259,7 @@ Name: 배터리, dtype: float64
 
 import pandas as pd
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 forward \= df\[df\["동작"\] \== "move\_forward"\]  
 print(forward\[\["시간", "동작", "배터리"\]\])
 
@@ -3261,7 +3293,7 @@ sort\_values()로 특정 열을 기준으로 줄을 세울 수 있습니다. asc
 
 import pandas as pd
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 sorted\_df \= df.sort\_values("배터리")  
 print(sorted\_df\[\["시간", "동작", "배터리"\]\].head(3))  
 ```
@@ -3282,7 +3314,7 @@ print(sorted\_df\[\["시간", "동작", "배터리"\]\].head(3))
 
 import pandas as pd
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 print("총 비행 시간 :", df\["시간"\].max(), "초")  
 print("최고 높이    :", df\["z"\].max(), "cm")  
 print("처음 배터리  :", df\["배터리"\].max(), "%")  
@@ -3379,7 +3411,7 @@ data \= {
     "기온": \["18℃", "19℃", "17℃", "20℃", "21℃", "18℃"\],   \# 단위가 붙어 글자가 됨  
 }  
 df \= pd.DataFrame(data)  
-df.to\_csv("weather.csv", index=False, encoding="utf-8-sig")  
+df.to\_csv("../저장/weather.csv", index=False, encoding="utf-8-sig")  
 print(df)  
 ```
 실행 결과
@@ -3400,7 +3432,7 @@ print(df)
 
 import pandas as pd
 
-df \= pd.read\_csv("weather.csv")  
+df \= pd.read\_csv("../저장/weather.csv")  
 print("--- 열별 빠진 값의 수 \---")  
 print(df.isna().sum())  
 print()  
@@ -3439,7 +3471,7 @@ Name: 풍속, dtype: float64
 
 import pandas as pd
 
-df \= pd.read\_csv("weather.csv")  
+df \= pd.read\_csv("../저장/weather.csv")  
 df.loc\[df\["풍속"\] \> 30, "풍속"\] \= None     \# 30 초과는 기록 오류로 보고 비움  
 print(df\[\["날짜", "풍속"\]\])  
 print("\\n이상값 처리 후 평균 풍속:", round(df\["풍속"\].mean(), 2), "m/s")  
@@ -3473,7 +3505,7 @@ print("\\n이상값 처리 후 평균 풍속:", round(df\["풍속"\].mean(), 2),
 
 import pandas as pd
 
-df \= pd.read\_csv("weather.csv")  
+df \= pd.read\_csv("../저장/weather.csv")  
 df.loc\[df\["풍속"\] \> 30, "풍속"\] \= None
 
 drop\_df \= df.dropna()                    \# 방법 1: 빠진 줄 삭제  
@@ -3509,7 +3541,7 @@ print(fill\_df\[\["날짜", "풍속", "강수량"\]\])
 
 import pandas as pd
 
-df \= pd.read\_csv("weather.csv")  
+df \= pd.read\_csv("../저장/weather.csv")  
 print("바꾸기 전:", df\["기온"\].dtype)
 
 df\["기온"\] \= df\["기온"\].str.replace("℃", "").astype(float)  
@@ -3530,7 +3562,7 @@ print("평균 기온:", round(df\["기온"\].mean(), 1), "도")
 ***해 보기** 우리 지역 날씨로 해 보기*
 
 1. 기상자료개방포털에서 우리 지역 관측소의 종관기상관측(ASOS) 일자료를 최근 한 달치 내려받습니다. 평균풍속, 최대풍속, 최대순간풍속 항목을 고릅니다.  
-2. 코랩에 올리고 pd.read\_csv("파일이름.csv", encoding="cp949")로 불러옵니다. 이 파일은 한글 윈도우 방식(cp949)으로 저장되어 있어 encoding을 빼면 한글이 깨지거나 오류가 납니다.  
+2. 학생용 1권/data/ 폴더에 넣고 pd.read\_csv("../data/파일이름.csv", encoding="cp949")로 불러옵니다. 이 파일은 한글 윈도우 방식(cp949)으로 저장되어 있어 encoding을 빼면 한글이 깨지거나 오류가 납니다.  
 3. 자료의 출처, 작성 기관, 이용 조건을 표로 정리합니다.  
 4. isna().sum()과 describe()로 빠진 값과 이상값이 있는지 확인합니다.  
 5. 처리 방법을 정하고, 그렇게 정한 까닭을 한 문장으로 적습니다.  
@@ -3540,14 +3572,14 @@ print("평균 기온:", round(df\["기온"\].mean(), 1), "도")
 
 지금까지는 우리가 일부러 문제를 넣어 만든 weather.csv로 연습했습니다. 이번에는 진짜 공공데이터를 다뤄 봅니다. 국토교통부 서울지방항공청이 공공데이터포털에 공개한 '드론 원스톱 민원 신청 건수'로, 2020년 8월부터 2025년 6월까지 달마다 비행승인과 항공촬영허가 신청이 몇 건 들어왔는지 담은 엑셀 파일입니다. 이용허락범위에 제한이 없어 누구나 쓸 수 있습니다.
 
-파일은 내려받지 않고 인터넷 주소에서 바로 읽습니다. pd.read\_csv()와 pd.read\_excel()은 파일 이름 자리에 주소를 적어도 읽어 줍니다.
+파일은 학생용 1권/data/ 폴더에 들어 있습니다. 노트는 실습 폴더에서 실행되므로, 한 칸 위 폴더의 data 폴더인 "../data/"를 DATA라는 이름에 담아 두고 파일 이름 앞에 붙여 읽습니다.
 
 **실전 2-1. 엑셀 파일을 있는 그대로 읽어 보기**
 ```
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 raw \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=None)   \# 제목 줄을 정하지 않고 그대로 읽기  
 print("행과 열의 수:", raw.shape)  
@@ -3588,7 +3620,7 @@ print(raw\[\[0, 3, 4\]\].tail(3))        \# 마지막 세 줄
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 minwon \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=1)    \# 둘째 줄을 열 이름으로 쓰기  
 minwon.columns \= \["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"\]  
@@ -3628,7 +3660,7 @@ describe()로 보니 비행승인 신청은 한 달에 적을 때 4천여 건, �
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 minwon \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=1)  
 minwon.columns \= \["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"\]  
@@ -3864,7 +3896,7 @@ print(f" 비행 가능일: {days}")
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 wrong \= pd.read\_csv(DATA \+ "kios\_flights.csv")              \# 평소처럼 읽기  
 print("그냥 읽으면:", wrong.shape)  
@@ -3918,7 +3950,7 @@ Name: count, dtype: int64
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
 f7 \= kios\[kios\["flight"\] \=\= 7\].copy()                       \# 7번 비행만 고르기  
@@ -3954,7 +3986,7 @@ max      63.6    48.1    27.4  1224.9
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
 wind \= kios\[kios\["flight"\] \=\= 7\]\["wind\_speed"\]              \# 7번 비행의 풍속 열  
@@ -3984,7 +4016,7 @@ print("20 m/s를 넘은 기록:", (wind \> 20).sum(), "줄 /", len(wind), "줄")
 
 import pandas as pd  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
 
@@ -4260,7 +4292,7 @@ for speed in \[0.3, 0.5, 0.8\]:
         drone.close()
 
 df \= pd.DataFrame(results)  
-df.to\_csv("sim\_result.csv", index=False, encoding="utf-8-sig")  
+df.to\_csv("../저장/sim\_result.csv", index=False, encoding="utf-8-sig")  
 print(df)  
 ```
 실행 결과
@@ -4333,9 +4365,9 @@ print(df)
 
 ### **■ 2\. 그래프 그리기 준비**
 
-그래프는 matplotlib 라이브러리로 그립니다. 그런데 그대로 그리면 한글이 네모 상자로 깨져 나옵니다. matplotlib의 기본 글꼴에는 한글이 없기 때문입니다. 특히 코랩의 구글 서버에는 한글 글꼴이 설치되어 있지 않아서, 나눔고딕을 먼저 설치해야 합니다.
+그래프는 matplotlib 라이브러리로 그립니다. 그런데 그대로 그리면 한글이 네모 상자로 깨져 나옵니다. matplotlib의 기본 글꼴에는 한글이 없기 때문입니다. 그래서 컴퓨터에 들어 있는 한글 글꼴을 찾아 matplotlib에 알려 주어야 합니다.
 
-부록의 font\_setup.py가 이 일을 대신합니다. 코랩이면 나눔고딕을 설치해 등록하고, 윈도우나 맥이면 이미 있는 맑은 고딕·애플고딕을 찾아 씁니다. drone\_sim.py처럼 코랩 파일 창에 올려 두고, 그래프를 그릴 때 import font\_setup 한 줄만 적습니다. 처음 실행할 때는 글꼴을 내려받느라 몇 초가 더 걸립니다.
+1-1에서 설치한 font\_setup 모듈(부록 2)이 이 일을 대신합니다. 윈도우면 맑은 고딕, 맥이면 애플고딕처럼 컴퓨터에 이미 있는 한글 글꼴을 찾아 씁니다. 그래프를 그릴 때 import font\_setup 한 줄만 적습니다.
 
 ### **■ 3\. 막대그래프로 비교하기**
 
@@ -4346,7 +4378,7 @@ import pandas as pd
 import matplotlib.pyplot as plt  
 import font\_setup                         \# 한글 글꼴 설정
 
-df \= pd.read\_csv("sim\_result.csv")  
+df \= pd.read\_csv("../저장/sim\_result.csv")  
 calm \= df\[df\["바람"\] \== 0\]                 \# 바람 조건을 고정하고 비교
 
 plt.figure(figsize=(5, 3))  
@@ -4355,13 +4387,13 @@ plt.title("속도에 따른 비행 시간 (바람 없음)")
 plt.xlabel("속도 (m/s)")  
 plt.ylabel("비행 시간 (초)")  
 plt.tight\_layout()  
-plt.savefig("graph\_speed.png", dpi=150)  
-print("그래프를 graph\_speed.png 로 저장했습니다.")  
+plt.savefig("../저장/graph\_speed.png", dpi=150)  
+print("그래프를 ../저장/graph\_speed.png 로 저장했습니다.")  
 print(calm\[\["속도", "비행시간"\]\])  
 ```
 실행 결과
 
-그래프를 graph\_speed.png 로 저장했습니다.  
+그래프를 ../저장/graph\_speed.png 로 저장했습니다.  
     속도   비행시간  
 0  0.3  32.33  
 3  0.5  23.00  
@@ -4393,10 +4425,10 @@ for distance in \[200, 150, 200, 150\]:
     drone.move\_forward(distance, speed=0.5)  
     drone.turn\_right(90)  
 drone.land()  
-drone.sim\_save\_log()  
+drone.sim\_save\_log("../저장/flight\_log.csv")  
 drone.close()
 
-df \= pd.read\_csv("flight\_log.csv")  
+df \= pd.read\_csv("../저장/flight\_log.csv")  
 plt.figure(figsize=(5, 3))  
 plt.plot(df\["시간"\], df\["배터리"\], marker="o", color="\#c2410c")  
 plt.title("비행 시간에 따른 배터리 변화")  
@@ -4404,7 +4436,7 @@ plt.xlabel("시간 (초)")
 plt.ylabel("배터리 (%)")  
 plt.grid(True, linewidth=0.5)  
 plt.tight\_layout()  
-plt.savefig("graph\_battery.png", dpi=150)  
+plt.savefig("../저장/graph\_battery.png", dpi=150)  
 print("저장 완료. 마지막 배터리:", df\["배터리"\].iloc\[-1\], "%")  
 ```
 실행 결과
@@ -4427,7 +4459,7 @@ import pandas as pd
 import matplotlib.pyplot as plt  
 import font\_setup
 
-df \= pd.read\_csv("sim\_result.csv")  
+df \= pd.read\_csv("../저장/sim\_result.csv")  
 plt.figure(figsize=(5.2, 3.2))  
 for speed, mark in \[(0.3, "o"), (0.5, "s"), (0.8, "^")\]:  
     same \= df\[df\["속도"\] \== speed\]  
@@ -4438,7 +4470,7 @@ plt.ylabel("배터리 소모 (%)")
 plt.legend()  
 plt.grid(True, linewidth=0.5)  
 plt.tight\_layout()  
-plt.savefig("graph\_wind.png", dpi=150)  
+plt.savefig("../저장/graph\_wind.png", dpi=150)  
 print(df.pivot(index="바람", columns="속도", values="배터리소모"))  
 ```
 실행 결과
@@ -4486,7 +4518,7 @@ import pandas as pd
 import matplotlib.pyplot as plt  
 import font\_setup  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
 f7 \= kios\[kios\["flight"\] \=\= 7\].copy()  
@@ -4501,7 +4533,7 @@ ax\[1\].plot(f7\["시간"\], f7\["전류"\], color\="\#c2410c")
 ax\[1\].set\_ylabel("전류 (A)")  
 ax\[1\].set\_xlabel("시간 (초)")  
 plt.tight\_layout()  
-plt.savefig("real\_flight.png", dpi\=150)  
+plt.savefig("../저장/real\_flight.png", dpi\=150)  
 plt.show()  
 
 top \= f7.loc\[f7\["전류"\].idxmax()\]  
@@ -4522,7 +4554,7 @@ import pandas as pd
 import matplotlib.pyplot as plt  
 import font\_setup  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
 f7 \= kios\[kios\["flight"\] \=\= 7\].copy()  
@@ -4536,14 +4568,14 @@ plt.xlabel("시간 (초)")
 plt.ylabel("풍속 (m/s)")  
 plt.legend()  
 plt.tight\_layout()  
-plt.savefig("real\_wind.png", dpi\=150)  
+plt.savefig("../저장/real\_wind.png", dpi\=150)  
 plt.show()  
-print("그래프를 real\_wind.png 로 저장했습니다.")  
+print("그래프를 ../저장/real\_wind.png 로 저장했습니다.")  
 ```
 
 실행 결과
 
-그래프를 real\_wind.png 로 저장했습니다.  
+그래프를 ../저장/real\_wind.png 로 저장했습니다.  
 대부분의 값은 5 m/s 근처에 모여 있고, 군데군데 바늘처럼 솟은 곳이 보입니다. 실전 2-6에서 숫자로 찾아낸 '20 m/s를 넘는 100줄'이 바로 이 바늘들입니다. plt.axhline()은 가로로 선을 긋는 함수로, 중앙값의 자리에 점선을 그었습니다. 중앙값의 선이 값들이 모여 있는 곳을 지나는 것을 볼 수 있습니다.
 
 숫자로는 '최댓값 40.3'이라는 한 줄이었지만, 그래프로 보면 튀는 값이 언제, 얼마나 자주 나타났는지까지 보입니다.
@@ -4555,7 +4587,7 @@ import pandas as pd
 import matplotlib.pyplot as plt  
 import font\_setup  
 
-DATA \= "https://raw.githubusercontent.com/ralralra/dronebook/main/data/"  
+DATA \= "../data/"  
 
 minwon \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=1)  
 minwon.columns \= \["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"\]  
@@ -4577,7 +4609,7 @@ ax\[1\].set\_title("월별 평균 (2021\~2024년)")
 ax\[1\].set\_xlabel("월")  
 ax\[1\].set\_xticks(months)  
 plt.tight\_layout()  
-plt.savefig("real\_minwon.png", dpi\=150)  
+plt.savefig("../저장/real\_minwon.png", dpi\=150)  
 plt.show()  
 
 print("가장 많은 달:", months\[means.index(max(means))\], "월, 평균", round(max(means)), "건")  
@@ -4601,7 +4633,7 @@ plt.subplots(1, 2)는 그림 칸을 좌우 두 개로 나눕니다. 왼쪽 꺾�
 
 * 표는 정확한 값을, 그래프는 전체 경향과 차이를 보여 줍니다.  
 * 비교에는 막대그래프, 흐름에는 꺾은선그래프, 관계에는 산점도가 알맞습니다.  
-* 그래프에는 제목, 축 이름과 단위, 범례를 갖춥니다. 코랩에서는 한글 글꼴을 먼저 설정합니다.  
+* 그래프에는 제목, 축 이름과 단위, 범례를 갖춥니다. 한글이 깨지지 않도록 import font\_setup으로 글꼴을 먼저 설정합니다.  
 * 그래프는 관찰 → 해석 → 근거와 한계의 순서로 설명합니다.
 
 ### **스스로 확인하기**
@@ -4765,12 +4797,12 @@ ax.set\_xlim(0, 9); ax.set\_ylim(0.5, 8\)
 ax.set\_aspect("equal")  
 ax.grid(True, linewidth=0.5)  
 plt.tight\_layout()  
-plt.savefig("map\_route.png", dpi=150)  
-print("지도를 map\_route.png 로 저장했습니다.")  
+plt.savefig("../저장/map\_route.png", dpi=150)  
+print("지도를 ../저장/map\_route.png 로 저장했습니다.")  
 ```
 실행 결과
 
-지도를 map\_route.png 로 저장했습니다.  
+지도를 ../저장/map\_route.png 로 저장했습니다.  
 ![드론 배송 경로와 비행 제한 구역][image4]
 
 그림 3-4. 예제 3-11이 만든 비행 경로 그림
@@ -4781,11 +4813,11 @@ print("지도를 map\_route.png 로 저장했습니다.")
 
 ### **■ 6\. 실제 지도 위에 나타내기: folium**
 
-이번에는 진짜 지도 위에 그려 봅시다. folium은 위도·경도를 넣으면 인터넷 지도 위에 표시해 주는 라이브러리로, 코랩에 설치되어 있습니다. 한꺼번에 완성하지 않고, 지도를 만드는 함수에 인자를 하나씩 더해 가며 지도가 어떻게 달라지는지 확인합니다. 단계마다 셀을 새로 만들어 실행하고, 앞 단계의 지도와 견주어 보세요.
+이번에는 진짜 지도 위에 그려 봅시다. folium은 위도·경도를 넣으면 인터넷 지도 위에 표시해 주는 라이브러리로, 1-1에서 pip로 설치해 두었습니다. 한꺼번에 완성하지 않고, 지도를 만드는 함수에 인자를 하나씩 더해 가며 지도가 어떻게 달라지는지 확인합니다. 단계마다 셀을 새로 만들어 실행하고, 앞 단계의 지도와 견주어 보세요.
 
 #### **① 지도를 만들어 변수에 담고 띄우기**
 
-folium.Map()은 지도를 만드는 함수입니다. 만든 지도를 m이라는 변수에 담아 두고, 셀의 마지막 줄에 m만 적으면 코랩이 셀 아래에 지도를 띄웁니다.
+folium.Map()은 지도를 만드는 함수입니다. 만든 지도를 m이라는 변수에 담아 두고, 셀의 마지막 줄에 m만 적으면 셀 아래에 지도가 나타납니다.
 
 ```
 
@@ -4809,6 +4841,10 @@ m
 *오픈스트리트맵은 지도 그림을 달라는 요청이 올 때마다 '어느 곳에서 보낸 요청인가'를 확인하고, 이것을 밝히지 않은 요청에는 그림을 주지 않습니다. referrer\_policy 줄은 요청을 보낼 때 그 정보를 함께 보내라는 뜻입니다. 이 줄을 지우고 실행해 보세요. 지도가 있어야 할 자리가 비거나, 접근이 막혔다는 안내 그림이 나옵니다. 예전에는 이 줄 없이도 지도가 나왔지만, 지금은 이용 규칙을 지키는 요청에만 지도를 내줍니다.*
 
 *folium이 알아서 넣어 주는 배경 지도에는 이 줄이 들어 있지 않습니다. 그래서 tiles=None으로 그것을 빼고, 요청하는 곳을 밝히는 배경 지도를 우리 손으로 얹는 것입니다.*
+
+***짚고 가기** 지도가 셀 아래에 나타나지 않으면*
+
+*지도는 셀 아래에 바로 나타나는 것이 보통입니다. 나타나지 않으면 마지막 줄 m 바로 위에 m.save("../저장/map.html")을 더해 지도를 파일로 저장합니다. 그리고 파이참 왼쪽 프로젝트 창의 저장 폴더에서 map.html을 찾아 웹 브라우저로 엽니다.*
 
 #### **② location으로 원하는 곳 열기**
 
@@ -4996,10 +5032,10 @@ folium.Circle(location\=airport, radius\=9300,         \# 반지름 단위는 m
               color\="red", fill\=True, fill\_opacity\=0.1,  
               tooltip\="관제권(반지름 9.3 km)").add\_to(m)  
 folium.CircleMarker(location\=airport, radius\=9.3, color\="blue").add\_to(m)   \# 비교용: 화면 픽셀 단위  
-m.save("airport\_map.html")  
+m.save("../저장/airport\_map.html")  
 m  
 ```
-빨간 원이 관제권입니다. 지도를 확대·축소해 보세요. 빨간 원은 지도를 키우면 함께 커지고, 파란 원은 언제나 같은 크기로 보입니다. m.save()는 지도를 airport\_map.html 파일로 저장합니다.
+빨간 원이 관제권입니다. 지도를 확대·축소해 보세요. 빨간 원은 지도를 키우면 함께 커지고, 파란 원은 언제나 같은 크기로 보입니다. m.save()는 지도를 저장 폴더의 airport\_map.html 파일로 저장합니다. 이 파일은 웹 브라우저로 열어 볼 수 있습니다.
 
 ***짚고 가기** Circle과 CircleMarker는 반지름의 단위가 다릅니다.*
 
@@ -5309,7 +5345,7 @@ idxmax()는 가장 큰 값이 있는 줄의 번호를 알려 줍니다. zip()은
 | 오류(환각) | 없는 사실이나 함수를 그럴듯하게 만들어 냅니다 | drone.fly\_to\_gps()처럼 코드론에듀에 없는 명령을 알려 줍니다 |
 | 최신성 | 학습한 시점 이후의 변화를 모릅니다 | 바뀐 라이브러리 사용법이나 개정된 법규를 반영하지 못합니다 |
 | 편향 | 학습한 자료에 치우친 생각이 그대로 담깁니다 | 특정 제조사의 방식만 표준인 것처럼 설명합니다 |
-| 맥락 부족 | 우리 교실의 사정을 알지 못합니다 | 코랩에서는 실기체에 연결할 수 없다는 것을 모르고 pair()를 쓴 코드를 줍니다 |
+| 맥락 부족 | 우리 교실의 사정을 알지 못합니다 | 우리가 가상 드론 drone\_sim으로 먼저 연습한다는 것을 모르고, codrone\_edu를 불러오는 실기체 코드를 줍니다 |
 
 표 4-1. 생성형 AI의 네 가지 한계
 
@@ -5432,7 +5468,7 @@ AI가 알려 준 코드로 드론을 날렸는데 사고가 났다면, 그 책�
 | 요소 | 설명 | 예 |
 | :---- | :---- | :---- |
 | 역할 | 어떤 입장에서 답할지 | 너는 파이썬을 가르치는 교사야 |
-| 맥락 | 어떤 상황인지 | 고등학생이 코랩에서 코드론에듀 가상 드론(drone\_sim)을 쓴다 |
+| 맥락 | 어떤 상황인지 | 고등학생이 파이참에서 코드론에듀 가상 드론(drone\_sim)을 쓴다 |
 | 할 일 | 무엇을 해 달라는지 | 아래 의사코드를 파이썬 코드로 바꿔 줘 |
 | 조건 | 지켜야 할 제약 | pair(), takeoff(), move\_forward(), land(), get\_battery(), close()만 쓰고, def는 쓰지 마. 한글 주석을 달아 줘 |
 | 형식 | 어떤 모습으로 | 코드와 함께 각 줄의 설명을 표로 정리해 줘 |
@@ -5442,7 +5478,7 @@ AI가 알려 준 코드로 드론을 날렸는데 사고가 났다면, 그 책�
 ***AI와 함께** 나쁜 프롬프트와 좋은 프롬프트*
 
 * 나쁜 예: "드론 코드 짜 줘"  
-* 좋은 예: "너는 파이썬을 가르치는 교사야. 고등학생이 코랩에서 코드론에듀와 함수 이름이 같은 가상 드론 drone\_sim을 쓰는 상황이야. 아래 의사코드를 파이썬 코드로 바꿔 줘. pair(), takeoff(), move\_forward(거리), land(), get\_battery(), close()만 쓰고, def는 쓰지 말고, 한글 주석을 달아 줘. 코드 다음에 동작 설명을 세 줄로 요약해 줘. \[의사코드 붙여넣기\]"
+* 좋은 예: "너는 파이썬을 가르치는 교사야. 고등학생이 파이참에서 코드론에듀와 함수 이름이 같은 가상 드론 drone\_sim을 쓰는 상황이야. 아래 의사코드를 파이썬 코드로 바꿔 줘. pair(), takeoff(), move\_forward(거리), land(), get\_battery(), close()만 쓰고, def는 쓰지 말고, 한글 주석을 달아 줘. 코드 다음에 동작 설명을 세 줄로 요약해 줘. \[의사코드 붙여넣기\]"
 
   *쓸 수 있는 명령을 분명히 알려 주는 것이 특히 중요합니다. 그렇게 하지 않으면 AI가 없는 명령을 지어낼 가능성이 커집니다. 'def는 쓰지 마'처럼 아직 배우지 않은 문법을 빼 달라고 하면 내가 읽을 수 있는 코드가 나옵니다.*
 
@@ -5488,7 +5524,7 @@ else:
         drone.move\_forward(distance)        \#   그 구간만큼 전진한다  
         done \= done \+ 1  
     drone.land()                            \# 착륙한다  
-    drone.sim\_save\_log()                    \# 비행 기록을 저장한다  
+    drone.sim\_save\_log("../저장/flight\_log.csv")  \# 비행 기록을 저장한다  
     print(f"완료한 구간: {done}개, 남은 배터리: {drone.get\_battery()} %")   \# 출력  
 drone.close()  
 ```
@@ -5501,7 +5537,7 @@ drone.close()
 \[가상\] 앞으로 150cm  
 복귀: 4번 구간부터 포기  
 \[가상\] 착륙  
-\[가상\] 비행 기록 8줄을 flight\_log.csv 에 저장했습니다.  
+\[가상\] 비행 기록 8줄을 ../저장/flight\_log.csv 에 저장했습니다.  
 완료한 구간: 3개, 남은 배터리: 34 %  
 \[가상\] 연결을 닫았습니다.  
 의사코드의 각 줄이 코드의 어느 부분이 되었는지 하나씩 짚어 봅시다. 의사코드의 '끝낸다'는 코드에서 else가 되었습니다. 비행을 취소하면 이륙부터 착륙까지를 모두 건너뛰어야 하기 때문입니다. 의사코드와 코드가 한 줄씩 대응되면 잘 옮긴 것입니다.
@@ -5552,7 +5588,7 @@ AI가 준 코드는 다음 네 단계로 확인합니다. 앞 단계를 통과�
 | :---- | :---- | :---- |
 | 1\. 읽기 | 무엇을 하는 코드인지 이해되는가? | 한 줄씩 읽고 설명해 봅니다 |
 | 2\. 존재 | 쓴 명령이 실제로 있는가? | 공식 문서와 표 1-4에서 확인합니다 |
-| 3\. 실행 | 오류 없이 동작하는가? | 코랩의 가상 드론에서 실행합니다 |
+| 3\. 실행 | 오류 없이 동작하는가? | 가상 드론에서 실행합니다 |
 | 4\. 결과 | 결과가 의도한 대로인가? | 직접 계산한 값과 비교합니다 |
 
 표 4-6. AI 생성 코드 검증의 네 단계
@@ -5652,7 +5688,7 @@ Traceback (most recent call last):
     leg \= route\[i\] \+ route\[i \+ 1\]        \# AI 가 만든 잘못된 줄  
                      \~\~\~\~\~^^^^^^^  
 IndexError: list index out of range  
-코랩에서는 오류 문구의 윗부분 모양이 조금 다르게 보이지만 마지막 줄은 같습니다. 오류 문구는 아래에서부터 읽습니다. 마지막 줄은 오류의 종류(IndexError)와 내용(번호가 범위를 벗어남)을, 그 위의 ^ 표시는 문제가 난 자리인 route\[i \+ 1\]을 가리킵니다. 두 줄은 출력된 뒤 멈춘 것을 보면, 세 번째 반복에서 문제가 생겼다는 것도 알 수 있습니다.
+노트에서는 오류 문구의 윗부분 모양이 조금 다르게 보이지만 마지막 줄은 같습니다. 오류 문구는 아래에서부터 읽습니다. 마지막 줄은 오류의 종류(IndexError)와 내용(번호가 범위를 벗어남)을, 그 위의 ^ 표시는 문제가 난 자리인 route\[i \+ 1\]을 가리킵니다. 두 줄은 출력된 뒤 멈춘 것을 보면, 세 번째 반복에서 문제가 생겼다는 것도 알 수 있습니다.
 
 route의 길이는 3이므로 번호는 0, 1, 2까지만 쓸 수 있는데, i가 2일 때 route\[3\]을 읽으려 한 것입니다. 3-3의 예제 3-9처럼 range(len(route) \- 1)로 고치면 해결됩니다. 'AI 드론 지능형 제어'에서는 이런 오류가 나도 프로그램이 멈추지 않게 하는 예외 처리(try)를 배웁니다.
 
@@ -5749,7 +5785,7 @@ for wind, speed in tests:
 
 기계학습은 과거의 데이터를 보고 스스로 기준을 찾습니다. 여기서는 결정트리(decision tree)를 씁니다. 결정트리는 '예/아니요'로 답할 수 있는 질문을 이어 가며 판단하는 방법으로, 사람이 그 과정을 눈으로 확인할 수 있다는 큰 장점이 있습니다. 스무고개를 떠올리면 쉽습니다.
 
-결정트리는 scikit-learn 라이브러리로 만듭니다. 코랩에는 이미 설치되어 있습니다.
+결정트리는 scikit-learn 라이브러리로 만듭니다. 1-1에서 pip로 설치해 두었고, 코드에서는 sklearn이라는 이름으로 불러옵니다.
 
 ### **■ 4\. 학습용 데이터 준비하기**
 
@@ -5778,7 +5814,7 @@ for n in range(60):                \# 가상 비행 60번
     rows.append({"풍속": wind, "속도": speed, "성공": int(miss \<= 30)})
 
 df \= pd.DataFrame(rows)  
-df.to\_csv("flight\_history.csv", index=False, encoding="utf-8-sig")  
+df.to\_csv("../저장/flight\_history.csv", index=False, encoding="utf-8-sig")  
 print(df.head())  
 print("\\n전체", len(df), "번 중 성공:", df\["성공"\].sum(), "번")  
 실행 결과
@@ -5808,7 +5844,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.model\_selection import train\_test\_split  
 from sklearn.metrics import accuracy\_score
 
-df \= pd.read\_csv("flight\_history.csv")  
+df \= pd.read\_csv("../저장/flight\_history.csv")  
 X \= df\[\["풍속", "속도"\]\]                     \# 문제(특성)  
 y \= df\["성공"\]                               \# 정답(레이블)
 
@@ -5842,7 +5878,7 @@ import font\_setup
 from sklearn.tree import DecisionTreeClassifier, plot\_tree  
 from sklearn.model\_selection import train\_test\_split
 
-df \= pd.read\_csv("flight\_history.csv")  
+df \= pd.read\_csv("../저장/flight\_history.csv")  
 X, y \= df\[\["풍속", "속도"\]\], df\["성공"\]  
 X\_train, X\_test, y\_train, y\_test \= train\_test\_split(  
     X, y, test\_size=0.3, random\_state=42)  
@@ -5853,15 +5889,15 @@ plt.figure(figsize=(7, 4))
 plot\_tree(model, feature\_names=\["풍속", "속도"\],  
           class\_names=\["실패", "성공"\], filled=True, fontsize=8)  
 plt.tight\_layout()  
-plt.savefig("tree.png", dpi=150)  
-print("트리를 tree.png 로 저장했습니다.")
+plt.savefig("../저장/tree.png", dpi=150)  
+print("트리를 ../저장/tree.png 로 저장했습니다.")
 
 print("\\n\[각 조건이 판단에 쓰인 정도\]")  
 for name, value in zip(\["풍속", "속도"\], model.feature\_importances\_):  
     print(f"  {name}: {round(value \* 100, 1)} %")  
 실행 결과
 
-트리를 tree.png 로 저장했습니다.
+트리를 ../저장/tree.png 로 저장했습니다.
 
 \[각 조건이 판단에 쓰인 정도\]  
   풍속: 89.6 %  
@@ -5882,7 +5918,7 @@ import pandas as pd
 from sklearn.tree import DecisionTreeClassifier  
 from sklearn.model\_selection import train\_test\_split
 
-df \= pd.read\_csv("flight\_history.csv")  
+df \= pd.read\_csv("../저장/flight\_history.csv")  
 X, y \= df\[\["풍속", "속도"\]\], df\["성공"\]  
 X\_train, X\_test, y\_train, y\_test \= train\_test\_split(  
     X, y, test\_size=0.3, random\_state=42)  
@@ -5966,12 +6002,12 @@ print(test)
 
 ## **부록 1\. 가상 드론 모듈 drone\_sim.py**
 
-이 책의 드론 예제는 모두 drone\_sim.py로 실행합니다. 실제 기체 없이도 프로그램이 제대로 동작하는지 확인할 수 있고, 비행 기록을 남겨 주기 때문에 Ⅱ·Ⅲ·Ⅳ단원의 데이터 분석에도 씁니다. 파일은 준비 셀이 내려받는 drone\_sim.py를 그대로 씁니다. 내용을 고치면 교과서의 실행 결과와 달라질 수 있습니다.
+이 책의 드론 예제는 모두 drone\_sim.py로 실행합니다. 실제 기체 없이도 프로그램이 제대로 동작하는지 확인할 수 있고, 비행 기록을 남겨 주기 때문에 Ⅱ·Ⅲ·Ⅳ단원의 데이터 분석에도 씁니다. 이 모듈은 PyPI(파이썬 라이브러리 저장소)에 codrone-sim이라는 이름으로 등록되어 있어, pip로 설치하고 import만 하면 됩니다. 파일을 따로 내려받거나 노트와 같은 폴더에 둘 필요가 없습니다. 설치한 모듈의 내용을 고치면 교과서의 실행 결과와 달라질 수 있습니다.
 
 ### **■ 쓰는 방법**
 
-1. 코랩 노트의 첫 셀에서 준비 셀(1-1)을 실행해 drone\_sim.py를 내려받습니다.  
-2. 프로그램 첫 줄에 from drone\_sim import \*를 적습니다.  
+1. 처음 한 번, 파이참의 터미널에서 pip install codrone-sim을 실행합니다(1-1의 한 줄 설치 명령에 들어 있습니다).  
+2. 프로그램 첫 줄에 from drone\_sim import \*를 적습니다. 설치하는 이름(codrone-sim)과 불러오는 이름(drone\_sim)이 다르다는 데 주의합니다.  
 3. 실기체로 옮길 때는 첫 줄만 from codrone\_edu.drone import \*로 바꾸고, sim\_으로 시작하는 줄을 지웁니다.
 
 ### **■ 실기체와 이름이 같은 함수**
@@ -6009,7 +6045,9 @@ print(test)
 
 ## **부록 2\. 한글 글꼴 설정 font\_setup.py**
 
-matplotlib은 기본 글꼴에 한글이 없어서 그래프의 한글이 네모로 깨집니다. 그래프를 그리는 예제에서 import font\_setup 한 줄을 적으면 이 모듈이 알맞은 한글 글꼴을 찾아 설정합니다. 코랩에서는 처음 한 번 나눔고딕을 설치하므로 몇 초 더 걸립니다.
+matplotlib은 기본 글꼴에 한글이 없어서 그래프의 한글이 네모로 깨집니다. 그래프를 그리는 예제에서 import font\_setup 한 줄을 적으면 이 모듈이 알맞은 한글 글꼴을 찾아 설정합니다. 윈도우에서는 맑은 고딕, 맥에서는 애플고딕을 씁니다. 코랩에서도 쓸 수 있도록 나눔고딕을 설치하는 기능도 들어 있어서, 아래 코드의 1)은 코랩일 때만 동작합니다.
+
+이 모듈도 PyPI에 font-setup이라는 이름으로 등록되어 있습니다. 처음 한 번 터미널에서 pip install font-setup으로 설치하고(1-1의 한 줄 설치 명령에 들어 있습니다), 코드에서는 import font\_setup으로 불러옵니다. 설치하는 이름과 불러오는 이름이 다릅니다. 모듈의 내용은 다음과 같습니다.
 
 """font\_setup.py \- 그래프에 한글이 깨지지 않도록 글꼴을 정해 주는 모듈  
 그래프를 그리는 예제에서 import font\_setup 한 줄만 적으면 된다.  
@@ -6046,7 +6084,7 @@ for \~ else는 반복이 break 없이 끝났을 때만 else 부분을 실행합�
 
 1. ② 제자리에 떠 있으면 위로 미는 양력과 아래로 당기는 중력의 크기가 같습니다. 양력이 더 크면 올라가고, 더 작으면 내려갑니다.  
 2. 비행 제어기(FC). 센서 값을 읽어 기체의 자세를 계산하고, 네 모터의 회전 속도를 각각 조절합니다.  
-3. 코랩은 구글 서버에서 실행되므로 학생 PC에 꽂은 USB 조종기를 볼 수 없습니다. 그래서 실기체 비행은 PC에서 직접 실행되는 파이참으로 합니다.
+3. 첫째, 첫 줄 from drone\_sim import \*를 from codrone\_edu.drone import \*로 바꿉니다. 둘째, sim\_save\_log()처럼 sim\_으로 시작하는 줄을 지웁니다. 실기체 라이브러리에는 이 함수가 없어서 AttributeError가 납니다.
 
 ### **1-2 파이썬 기본 문법과 자료형**
 
@@ -6075,7 +6113,7 @@ for \~ else는 반복이 break 없이 끝났을 때만 else 부분을 실행합�
 
 ### **2-1 표준·외부 라이브러리 활용**
 
-1. ③ math는 파이썬에 처음부터 들어 있는 표준 라이브러리입니다. pandas, matplotlib, seaborn은 외부 라이브러리입니다(코랩에는 미리 설치되어 있습니다).  
+1. ③ math는 파이썬에 처음부터 들어 있는 표준 라이브러리입니다. pandas, matplotlib, seaborn은 외부 라이브러리입니다(pip로 따로 설치합니다).  
 2. print(m.pi)  
 3. 인터넷의 글은 예전 판이나 다른 라이브러리를 기준으로 쓴 것일 수 있습니다. 그사이 함수 이름이나 인자가 바뀌었을 수 있으므로, 지금 쓰는 판의 공식 문서로 다시 확인해야 합니다.
 
@@ -6190,7 +6228,7 @@ for \~ else는 반복이 break 없이 끝났을 때만 else 부분을 실행합�
 
 ## **부록 5\. 실제 드론 데이터의 출처**
 
-이 책의 드론 예제는 가상 드론의 계산식에서 나온 결과입니다. 실제 비행 기록에는 계산식에 없던 센서 잡음, 날씨, 기체마다 다른 특성이 섞여 있습니다. 그래서 2-3, 2-4, 3-2의 끝에 '실제 데이터로 해 보기'를 두어, 공개된 실제 자료로 교재와 같은 분석을 해 보도록 했습니다. 자료는 준비 셀이나 실전 코드가 인터넷에서 바로 읽으므로 따로 내려받지 않아도 됩니다.
+이 책의 드론 예제는 가상 드론의 계산식에서 나온 결과입니다. 실제 비행 기록에는 계산식에 없던 센서 잡음, 날씨, 기체마다 다른 특성이 섞여 있습니다. 그래서 2-3, 2-4, 3-2의 끝에 '실제 데이터로 해 보기'를 두어, 공개된 실제 자료로 교재와 같은 분석을 해 보도록 했습니다. 수업에 쓰는 파일(kios\_flights.csv, drone\_minwon.xlsx)은 학생용 1권/data/ 폴더에 들어 있고, 실전 코드는 이 파일을 "../data/"에서 읽습니다. 배송 드론 실험 자료는 2-4의 '한 걸음 더'에 결과만 실었습니다.
 
 | 자료 | 출처 | 이용 조건 | 쓰는 곳 |
 | :---- | :---- | :---- | :---- |

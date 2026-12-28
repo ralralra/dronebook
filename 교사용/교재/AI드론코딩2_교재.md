@@ -18,7 +18,7 @@ Nov 9, 2026 · @JeongMinOh
 | :---- | :---- |
 | 학습 목표 | 소단원을 마치면 할 수 있게 될 일을 먼저 확인합니다. 관련 성취기준도 함께 적었습니다. |
 | 생각 열기 | 생활 속 장면이나 질문으로 배울 내용의 문을 엽니다. |
-| 본문과 예제 | 개념을 설명하고, 파이참에서 바로 실행할 수 있는 예제와 실제 실행 결과를 싣습니다. |
+| 본문과 예제 | 개념을 설명하고, 파이참의 주피터 노트에서 바로 실행할 수 있는 예제와 실제 실행 결과를 싣습니다. |
 | 해 보기 | 배운 내용을 모둠이나 개인 과제로 응용합니다. 실기체 비행이 들어 있는 활동이 많습니다. |
 | 핵심 정리 | 꼭 기억할 내용을 네 줄로 정리합니다. |
 | 스스로 확인하기 | 문제를 풀며 이해한 정도를 점검합니다. 정답과 해설은 부록 3에 있습니다. |
@@ -36,30 +36,38 @@ Nov 9, 2026 · @JeongMinOh
 
 ### **예제를 실행하려면**
 
-2학기에는 처음부터 파이참(PyCharm)에서 작업합니다. 1학기 1-5에서 실기체를 날릴 때 만든 프로젝트를 그대로 써도 되고, 아래 순서로 새로 만들어도 됩니다.
+2학기에도 1학기와 같이 파이참(PyCharm)에서 주피터 노트(.ipynb)로 실습합니다. 1학기에 쓰던 학생용 폴더를 그대로 쓰면 됩니다. 2학기 노트는 그 안의 2권 폴더에 있습니다.
 
-**① 새 프로젝트 만들기**
+**① 학생용 폴더 열기**
 
-1. 파이참을 실행하고 새 프로젝트(New Project)를 누릅니다.  
-2. 위치(Location)에서 프로젝트를 둘 곳을 정합니다. 바탕 화면이나 수업용 폴더처럼 찾기 쉬운 곳으로 하고, 폴더 이름은 영어와 숫자로 짓습니다.  
-3. 인터프리터 유형(Interpreter type)에서 사용자 지정 환경(Custom environment)을 고르고, 유형(Type)을 Virtualenv로 둔 채 만들기(Create)를 누릅니다.
+1. 파이참을 실행하고 파일(File) → 열기(Open)에서 선생님이 나누어 준 학생용 폴더를 고릅니다. 1학기에 연 적이 있다면 최근 프로젝트 목록에서 고릅니다.  
+2. 처음 쓰는 컴퓨터라면 파이썬 3.11과 파이참을 먼저 설치하고, 인터프리터를 고르라고 할 때 파이썬 3.11을 고릅니다.
 
 **② 라이브러리 설치하기**
 
-1. 파일(File) → 설정(Settings) → Python → 인터프리터(Interpreter)를 엽니다.  
-2. 패키지 목록 위의 \+ 단추를 누르고, 검색 칸에 codrone-edu를 적어 고른 다음 패키지 설치(Install Package)를 누릅니다.  
-3. 같은 방법으로 pandas, matplotlib, scikit-learn을 설치합니다.
+1. 파이참 아래쪽의 터미널에 아래 한 줄을 입력합니다. 1학기에 설치했다면 이미 설치되어 있다는 안내만 나옵니다.
 
-**③ 파일 넣고 실행하기**
+```
+pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium scikit-learn
+```
 
-1. 프로젝트 폴더에 부록 1의 drone\_sim.py(가상 드론)와 부록 2의 font\_setup.py(한글 글꼴 설정)를 넣습니다. drone\_sim.py는 1학기와 같은 파일이지만, 2학기 내용에 맞추어 센서 기능을 고친 새 판을 써야 합니다.  
-2. 프로젝트 창에서 새 파이썬 파일을 만들어 예제를 입력하고, 마우스 오른쪽 단추 → Run으로 실행합니다.  
-   이 책의 예제를 미리 입력해 둔 파일(ex1\_01.py\~ex4\_15.py)이 github.com/ralralra/dronebook의 pycharm 폴더에 있습니다. 직접 입력한 코드가 실행되지 않을 때 견주어 봅니다.  
-3. 실기체로 옮길 때는 첫 줄 from drone\_sim import \*를 from codrone\_edu.drone import \*로 바꾸고, sim\_으로 시작하는 줄을 지웁니다.
+2. 2학기에는 실기체를 자주 날리므로 pip install codrone-edu도 실행합니다.  
+3. 터미널 대신 파일(File) → 설정(Settings) → Python → 인터프리터(Interpreter)에서 패키지 목록 위의 \+ 단추를 누르고, 이름을 검색해 패키지 설치(Install Package)를 눌러도 됩니다.
 
-***짚고 가기** Virtualenv는 프로젝트마다 따로 두는 라이브러리 상자입니다.*
+가상 드론(codrone-sim)과 한글 글꼴 모듈(font-setup)은 PyPI에 등록되어 있어 pip로 설치합니다. 파일을 내려받아 같은 폴더에 둘 필요가 없습니다. 설치하는 이름과 불러오는 이름이 다릅니다. 코드에서는 from drone\_sim import \*와 import font\_setup으로 불러옵니다.
 
-*Virtualenv로 만든 프로젝트는 자기만의 라이브러리 상자를 가집니다. 그래서 프로젝트를 새로 만들면 codrone-edu를 그 프로젝트에 다시 설치해야 합니다. 코드를 실행했을 때 ModuleNotFoundError: No module named 'codrone\_edu'가 나오면, 지금 연 프로젝트에 라이브러리가 설치되어 있는지부터 확인합니다. 파이참은 판에 따라 메뉴 이름과 자리가 조금씩 다릅니다. 설정 창에서 인터프리터를 찾기 어려우면 설정 창의 검색 칸에 interpreter를 적습니다.*
+**③ 노트를 열고 실행하기**
+
+1. 왼쪽 프로젝트 창에서 2권/실습/ 폴더의 단원별 노트(AI드론지능형제어\_1단원\_실습.ipynb … 4단원)를 엽니다.  
+2. 맨 위의 '설치 확인 셀'부터 위에서 아래로 차례로 실행합니다. 셀 왼쪽의 ▶ 단추를 누르거나 Shift \+ Enter를 치면 결과가 셀 바로 아래에 나타납니다.  
+3. 노트가 만든 파일(csv, png, json)은 2권/저장/ 폴더에 저장됩니다. 코드에서는 "../저장/파일이름"처럼 적습니다. ../는 노트가 있는 실습 폴더의 한 칸 위, 곧 2권 폴더를 가리킵니다.  
+4. 실기체로 옮길 때는 첫 줄 from drone\_sim import \*를 from codrone\_edu.drone import \*로 바꾸고, sim\_으로 시작하는 줄을 지웁니다. 실기체 코드는 노트의 셀에서도, New → Python File로 만든 .py 파일에서도 실행할 수 있습니다.
+
+***짚고 가기** ModuleNotFoundError가 나면*
+
+*코드를 실행했을 때 ModuleNotFoundError: No module named 'codrone\_edu'가 나오면, 지금 연 프로젝트의 인터프리터에 라이브러리가 설치되어 있는지부터 확인합니다. 프로젝트를 새로 만들어 Virtualenv(프로젝트마다 따로 두는 라이브러리 상자)를 골랐다면 그 프로젝트에 다시 설치해야 합니다. 1학기와 같은 학생용 폴더를 쓰면 이런 일이 줄어듭니다. 파이참은 판에 따라 메뉴 이름과 자리가 조금씩 다릅니다. 설정 창에서 인터프리터를 찾기 어려우면 설정 창의 검색 칸에 interpreter를 적습니다.*
+
+*노트를 닫았다가 다시 열면 변수는 지워집니다. 앞 셀에서 만든 변수를 뒤 셀이 쓰므로, 맨 위 셀부터 차례로 실행합니다. 저장 폴더에 만든 파일은 그대로 남습니다.*
 
 책에 실린 실행 결과는 모두 이 가상 드론으로 실제 실행해 얻은 것입니다. 가상 드론은 같은 코드를 실행하면 늘 같은 결과를 내도록 만들어져 있으므로, 여러분의 결과가 책과 다르다면 코드를 다시 확인해 봅니다. 실기체의 결과는 센서 잡음과 실내 환경 때문에 책과 조금씩 다릅니다.
 
@@ -130,7 +138,7 @@ Nov 9, 2026 · @JeongMinOh
 
 ## **Ⅰ. 드론 비행 제어**
 
-1학기에는 코랩의 가상 드론으로 명령을 익히고, 파이참으로 실기체를 한 번 날려 보았습니다. 2학기에는 처음부터 파이참에서 작업합니다. 같은 코드를 가상 드론으로 먼저 확인하고, 첫 줄만 바꾸어 실기체로 날리는 흐름을 학기 내내 되풀이합니다. 이 단원에서는 드론과 제대로 연결되었는지 확인하고, 비행 전 상태를 점검하고, 문제가 생겼을 때 안전하게 멈추는 방법을 프로그램으로 다룹니다. 좌표를 이용해 원하는 지점으로 이동하고, 조건과 자료구조를 활용해 상황에 따라 달라지는 비행 임무도 만들어 봅니다.
+1학기에는 파이참에서 가상 드론으로 명령을 익히고, 실기체를 한 번 날려 보았습니다. 2학기에도 같은 파이참에서 작업합니다. 같은 코드를 가상 드론으로 먼저 확인하고, 첫 줄만 바꾸어 실기체로 날리는 흐름을 학기 내내 되풀이합니다. 이 단원에서는 드론과 제대로 연결되었는지 확인하고, 비행 전 상태를 점검하고, 문제가 생겼을 때 안전하게 멈추는 방법을 프로그램으로 다룹니다. 좌표를 이용해 원하는 지점으로 이동하고, 조건과 자료구조를 활용해 상황에 따라 달라지는 비행 임무도 만들어 봅니다.
 
 **이 단원을 마치면**
 
@@ -170,7 +178,7 @@ Nov 9, 2026 · @JeongMinOh
 
 ### **■ 2\. 연결하고 상태 확인하기**
 
-2학기에도 1학기에 쓰던 가상 드론 모듈 drone\_sim.py를 그대로 씁니다. 파이참 프로젝트 폴더에 drone\_sim.py를 넣어 두면 됩니다. 이 모듈은 센서와 피드백 제어까지 흉내 내도록 만들어져 있어서 2학기 내용도 모두 실습할 수 있습니다. 함수 이름이 실제 라이브러리와 같으므로 첫 줄만 from codrone\_edu.drone import \*로 바꾸면 실기체에서 실행됩니다.
+2학기에도 1학기에 쓰던 가상 드론 모듈 drone\_sim을 그대로 씁니다. 1학기에 pip로 설치한 codrone-sim을 그대로 불러오면 됩니다. 이 모듈은 센서와 피드백 제어까지 흉내 내도록 만들어져 있어서 2학기 내용도 모두 실습할 수 있습니다. 함수 이름이 실제 라이브러리와 같으므로 첫 줄만 from codrone\_edu.drone import \*로 바꾸면 실기체에서 실행됩니다.
 
 **예제 1-1. 연결하고 상태 확인하기**
 
@@ -852,11 +860,11 @@ import json
     {"동작": "전진", "값": 120},  
 \]
 
-with open("mission.json", "w", encoding="utf-8") as f:     \# 저장  
+with open("../저장/mission.json", "w", encoding="utf-8") as f:     \# 저장  
     json.dump(임무, f, ensure\_ascii=False, indent=2)  
-print("mission.json 으로 저장했습니다.")
+print("../저장/mission.json 으로 저장했습니다.")
 
-with open("mission.json", encoding="utf-8") as f:          \# 불러오기  
+with open("../저장/mission.json", encoding="utf-8") as f:          \# 불러오기  
     불러온임무 \= json.load(f)
 
 print("불러온 단계 수:", len(불러온임무))  
@@ -864,12 +872,12 @@ for 단계 in 불러온임무:
     print("  ", 단계)  
 **실행 결과**
 
-mission.json 으로 저장했습니다.  
+../저장/mission.json 으로 저장했습니다.  
 불러온 단계 수: 3  
    {'동작': '전진', '값': 120}  
    {'동작': '왼쪽회전', '값': 120}  
    {'동작': '전진', '값': 120}  
-ensure\_ascii=False를 넣어야 파일 안의 한글이 그대로 저장됩니다. 넣지 않으면 '전'이라는 글자가 역슬래시와 uc804를 이어 붙인 기호처럼 알아보기 힘든 모양으로 바뀌어 저장됩니다. indent=2는 사람이 읽기 좋게 줄을 맞춰 줍니다. 파이참 왼쪽 프로젝트 창에서 mission.json을 열어 내용을 직접 확인해 보세요.
+ensure\_ascii=False를 넣어야 파일 안의 한글이 그대로 저장됩니다. 넣지 않으면 '전'이라는 글자가 역슬래시와 uc804를 이어 붙인 기호처럼 알아보기 힘든 모양으로 바뀌어 저장됩니다. indent=2는 사람이 읽기 좋게 줄을 맞춰 줍니다. 파이참 왼쪽 프로젝트 창의 저장 폴더에서 mission.json을 열어 내용을 직접 확인해 보세요.
 
 ***짚고 가기** JSON에 들어가지 못하는 것*
 
@@ -1104,7 +1112,7 @@ print("비행 상태:", drone.get\_flight\_state().name)
 
 ***짚고 가기** Ctrl+C로 멈출 때도 finally는 실행된다*
 
-*비행 중에 키보드로 Ctrl+C를 누르면 파이썬은 KeyboardInterrupt라는 예외를 일으킵니다. 이 예외도 finally를 거쳐 가므로, 착륙 명령을 finally에 넣어 두면 사람이 프로그램을 멈출 때도 기체가 내려옵니다. 다만 프로그램을 강제로 끝내는 방식에 따라 finally까지 가지 못할 수도 있습니다. 그래서 마지막 안전장치는 언제나 조종기의 비상 정지입니다.*
+*비행 중에 키보드로 Ctrl+C를 누르면 파이썬은 KeyboardInterrupt라는 예외를 일으킵니다. 노트에서는 노트 위쪽 도구 막대의 ■(Interrupt) 단추를 누를 때 같은 예외가 일어납니다. 이 예외도 finally를 거쳐 가므로, 착륙 명령을 finally에 넣어 두면 사람이 프로그램을 멈출 때도 기체가 내려옵니다. 다만 프로그램을 강제로 끝내는 방식에 따라 finally까지 가지 못할 수도 있습니다. 그래서 마지막 안전장치는 언제나 조종기의 비상 정지입니다.*
 
 ### **■ 4\. 오류 종류를 나누어 처리하기**
 
@@ -1601,9 +1609,9 @@ for 임무 in 오늘임무:
 
 ### **■ 1\. 모듈: 파일로 나누기**
 
-**모듈**(module)은 파이썬 파일 하나입니다. 우리가 학기 내내 써 온 drone\_sim.py도 모듈입니다. 기능을 여러 파일로 나누면 찾기 쉽고, 고치기 쉽고, 여럿이 함께 작업하기 좋습니다. 나눌 때는 비슷한 일을 하는 것끼리 묶습니다.
+**모듈**(module)은 파이썬 파일 하나입니다. 우리가 학기 내내 써 온 drone\_sim도 drone\_sim.py라는 파일 하나로 된 모듈입니다. 기능을 여러 파일로 나누면 찾기 쉽고, 고치기 쉽고, 여럿이 함께 작업하기 좋습니다. 나눌 때는 비슷한 일을 하는 것끼리 묶습니다.
 
-파이참에서는 프로젝트 창에서 마우스 오른쪽 단추 → New → Python File로 파일을 만듭니다. 아래 예제는 책에서 한 번에 보여 주려고 파일을 프로그램으로 만들었지만, 수업에서는 파이참에서 직접 path\_tools.py 파일을 만들어 아래 내용을 적으면 됩니다.
+파이참에서는 프로젝트 창에서 마우스 오른쪽 단추 → New → Python File로 파일을 만듭니다. 아래 예제는 책에서 한 번에 보여 주려고 파일을 프로그램으로 만들었지만, 수업에서는 노트가 있는 실습 폴더에 파이참으로 직접 path\_tools.py 파일을 만들어 아래 내용을 적으면 됩니다. import는 노트와 같은 폴더에 있는 파일을 찾기 때문입니다.
 
 **예제 2-14. 모듈 만들고 불러오기**
 
@@ -1646,9 +1654,8 @@ import path\_tools라고 쓸 때 파일 이름에서 .py는 빼고 씁니다. �
 
 **그림 2-1. 패키지의 폴더 구조**
 
-내프로젝트/  
-├── drone\_sim.py         가상 드론  
-├── main.py              비행 프로그램  
+실습/  
+├── main.py              비행 프로그램(노트의 셀에 써도 됩니다)  
 └── mydrone/             우리 모둠 패키지  
     ├── \_\_init\_\_.py      패키지 안내 \+ 자주 쓰는 함수 불러 두기  
     ├── check.py         비행 전 점검  
@@ -1720,7 +1727,7 @@ drone.close()
   도착: (120, 80\)  
   도착: (0, 0\)  
 남은 배터리: 96 %  
-main.py는 이제 '무엇을 할지'만 적고, '어떻게 할지'는 패키지가 맡습니다. 점검 기준을 바꾸고 싶으면 check.py만, 경로 계산을 바꾸고 싶으면 path.py만 고치면 됩니다. 모둠원이 서로 다른 파일을 맡으면 고친 곳이 부딪치지도 않습니다.
+예제 2-16과 같은 비행 프로그램(main.py)은 이제 '무엇을 할지'만 적고, '어떻게 할지'는 패키지가 맡습니다. 점검 기준을 바꾸고 싶으면 check.py만, 경로 계산을 바꾸고 싶으면 path.py만 고치면 됩니다. 모둠원이 서로 다른 파일을 맡으면 고친 곳이 부딪치지도 않습니다.
 
 ### **■ 3\. 사용 설명서 쓰기**
 
@@ -1846,14 +1853,14 @@ def 사각비행기록(바람, 파일이름):
     return len(기록장)
 
 for 바람 in \[0, 2, 4\]:  
-    이름 \= f"flight\_wind{바람}.csv"  
+    이름 \= f"../저장/flight\_wind{바람}.csv"  
     줄수 \= 사각비행기록(바람, 이름)  
-    print(f"{이름:18s} {줄수}줄 저장")  
+    print(f"{이름} {줄수}줄 저장")  
 **실행 결과**
 
-flight\_wind0.csv   10줄 저장  
-flight\_wind2.csv   10줄 저장  
-flight\_wind4.csv   10줄 저장  
+../저장/flight\_wind0.csv 10줄 저장  
+../저장/flight\_wind2.csv 10줄 저장  
+../저장/flight\_wind4.csv 10줄 저장  
 파일 이름에 바람 조건을 넣어 두었기 때문에 나중에 파일만 보고도 어떤 비행인지 알 수 있습니다. encoding="utf-8-sig"로 저장하면 엑셀에서 열어도 한글이 깨지지 않습니다. 시간은 실제 흐른 시간을 time.time()으로 재습니다. 가상 드론은 기다리지 않으므로 이 값이 0에 가깝게 나오지만, 실기체에서는 실제 비행 시간이 기록됩니다.
 
 ### **■ 3\. 기록 불러와 정리하기**
@@ -1866,7 +1873,7 @@ import pandas as pd
 
 모음 \= \[\]  
 for 바람 in \[0, 2, 4\]:  
-    df \= pd.read\_csv(f"flight\_wind{바람}.csv")  
+    df \= pd.read\_csv(f"../저장/flight\_wind{바람}.csv")  
     df\["바람"\] \= 바람                    \# 어느 비행인지 표시  
     모음.append(df)  
 전체 \= pd.concat(모음, ignore\_index=True)  
@@ -1895,7 +1902,7 @@ import font\_setup
 
 fig, ax \= plt.subplots(figsize=(5, 4))  
 for 바람, 모양 in zip(\[0, 2, 4\], \["o-", "s--", "^:"\]):  
-    df \= pd.read\_csv(f"flight\_wind{바람}.csv")  
+    df \= pd.read\_csv(f"../저장/flight\_wind{바람}.csv")  
     ax.plot(df\["y"\], df\["x"\], 모양, label=f"풍속 {바람} m/s")  
 ax.plot(0, 0, "k\*", markersize=12, label="출발점")  
 ax.set\_title("바람에 따른 사각형 비행 경로")  
@@ -1906,11 +1913,11 @@ ax.set\_aspect("equal")
 ax.grid(True, linewidth=0.5)  
 ax.legend(fontsize=8)  
 fig.tight\_layout()  
-fig.savefig("path\_by\_wind.png", dpi=150)  
-print("path\_by\_wind.png 저장")  
+fig.savefig("../저장/path\_by\_wind.png", dpi=150)  
+print("../저장/path\_by\_wind.png 저장")  
 **실행 결과**
 
-path\_by\_wind.png 저장  
+../저장/path\_by\_wind.png 저장  
 드론 위에서 내려다본 모습이 되도록 앞(+x)을 그래프의 위쪽에, 왼쪽(+y)을 그래프의 왼쪽에 오게 했습니다. 그래서 y를 가로축에 두고 가로축을 뒤집었습니다. set\_aspect("equal")은 가로와 세로의 1 cm를 같은 길이로 그려 사각형이 찌그러지지 않게 합니다. 그림 2-2를 보면, 바람이 셀수록 사각형이 오른쪽으로 밀리며 출발점으로 돌아오지 못하는 모습을 볼 수 있습니다. 선 모양(o-, s--, ^:)도 다르게 하여 흑백으로 인쇄해도 구분되게 했습니다.
 
 **그림 2-2. 예제 2-20이 만든 그래프(path\_by\_wind.png)**
@@ -1932,7 +1939,7 @@ import math
 
 결과 \= \[\]  
 for 바람 in \[0, 2, 4\]:  
-    df \= pd.read\_csv(f"flight\_wind{바람}.csv")  
+    df \= pd.read\_csv(f"../저장/flight\_wind{바람}.csv")  
     끝 \= df.iloc\[-1\]  
     결과.append({  
         "바람": 바람,  
@@ -2696,11 +2703,11 @@ ax.set\_ylabel("고도 (cm)")
 ax.legend(fontsize=8)  
 ax.grid(True, linewidth=0.5)  
 fig.tight\_layout()  
-fig.savefig("control.png", dpi=150)  
-print("control.png 저장")  
+fig.savefig("../저장/control.png", dpi=150)  
+print("../저장/control.png 저장")  
 **실행 결과**
 
-control.png 저장  
+../저장/control.png 저장  
 그림 3-2를 보면 표 3-4의 설명이 한눈에 들어옵니다. Kp \= 0.5는 목표선에 천천히 다가가고, Kp \= 1.0은 거의 지나치지 않고 목표선에 붙습니다. Kp \= 3.0은 한 번 솟았다가 내려오고, Kp \= 6.0은 목표선 위아래를 오르내립니다.
 
 **그림 3-2. 예제 3-14가 만든 그래프(control.png)**
@@ -3078,7 +3085,7 @@ df \= pd.DataFrame({
     "배터리": 배터리,  
     "계속": 정답,  
 })  
-df.to\_csv("flight\_decision.csv", index=False, encoding="utf-8-sig")  
+df.to\_csv("../저장/flight\_decision.csv", index=False, encoding="utf-8-sig")  
 print(df.head())  
 print(f"전체 {len(df)}건 \- 계속 {df\['계속'\].sum()}건, 중단 {len(df) \- df\['계속'\].sum()}건")  
 **실행 결과**
@@ -3105,7 +3112,7 @@ from sklearn.tree import DecisionTreeClassifier, export\_text
 from sklearn.model\_selection import train\_test\_split  
 from sklearn.metrics import accuracy\_score
 
-df \= pd.read\_csv("flight\_decision.csv")  
+df \= pd.read\_csv("../저장/flight\_decision.csv")  
 X, y \= df\[\["거리", "기울기", "배터리"\]\], df\["계속"\]  
 X학습, X평가, y학습, y평가 \= train\_test\_split(X, y, test\_size=0.3, random\_state=20, stratify=y)
 
@@ -3211,7 +3218,7 @@ for 파일 in sorted(os.listdir(폴더)):
     df\["색"\] \= 파일\[:-4\]                                           \# 파일 이름이 곧 정답  
     모음.append(df)  
 색데이터 \= pd.concat(모음, ignore\_index=True)  
-색데이터.to\_csv("color\_data.csv", index=False)
+색데이터.to\_csv("../저장/color\_data.csv", index=False)
 
 print("전체:", 색데이터.shape)  
 print(색데이터.groupby("색")\[\["H", "S", "V", "L"\]\].mean().round(1))  
@@ -3238,7 +3245,7 @@ yellow      54.1  78.1  93.4  56.5
 
 import pandas as pd
 
-색데이터 \= pd.read\_csv("color\_data.csv")  
+색데이터 \= pd.read\_csv("../저장/color\_data.csv")  
 빨강 \= 색데이터\[색데이터\["색"\] \== "red"\]\["H"\]  
 print("red 의 H 값 범위:", 빨강.min(), "\~", 빨강.max())  
 print("30 미만:", (빨강 \< 30).sum(), "개 / 330 초과:", (빨강 \> 330).sum(), "개 / 그 사이:", ((빨강 \>= 30\) & (빨강 \<= 330)).sum(), "개")  
@@ -3260,7 +3267,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier  
 from sklearn.metrics import accuracy\_score
 
-색데이터 \= pd.read\_csv("color\_data.csv")  
+색데이터 \= pd.read\_csv("../저장/color\_data.csv")  
 X, y \= 색데이터\[\["H", "S", "V", "L"\]\], 색데이터\["색"\]  
 X학습, X평가, y학습, y평가 \= train\_test\_split(X, y, test\_size=0.3, random\_state=0, stratify=y)
 
@@ -3283,7 +3290,7 @@ import pandas as pd
 from sklearn.model\_selection import train\_test\_split  
 from sklearn.tree import DecisionTreeClassifier
 
-색데이터 \= pd.read\_csv("color\_data.csv")  
+색데이터 \= pd.read\_csv("../저장/color\_data.csv")  
 X, y \= 색데이터\[\["H", "S", "V", "L"\]\], 색데이터\["색"\]  
 X학습, X평가, y학습, y평가 \= train\_test\_split(X, y, test\_size=0.3, random\_state=0, stratify=y)  
 트리 \= DecisionTreeClassifier(max\_depth=4, random\_state=0).fit(X학습, y학습)
@@ -3316,7 +3323,7 @@ from sklearn.model\_selection import train\_test\_split
 from sklearn.tree import DecisionTreeClassifier  
 from sklearn.metrics import accuracy\_score
 
-색데이터 \= pd.read\_csv("color\_data.csv")  
+색데이터 \= pd.read\_csv("../저장/color\_data.csv")  
 각 \= np.radians(색데이터\["H"\])  
 색데이터\["가로"\] \= np.cos(각) \* 색데이터\["S"\]  
 색데이터\["세로"\] \= np.sin(각) \* 색데이터\["S"\]
@@ -3342,7 +3349,7 @@ import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier  
 from sklearn.metrics import accuracy\_score
 
-색데이터 \= pd.read\_csv("color\_data.csv")  
+색데이터 \= pd.read\_csv("../저장/color\_data.csv")  
 특성 \= \["H", "S", "V", "L"\]  
 학습 \= 색데이터\[색데이터\["순번"\] \< 500\]  
 평가 \= 색데이터\[색데이터\["순번"\] \>= 500\]
@@ -3528,7 +3535,7 @@ drone.close()
 비례 제어로 CoDrone EDU를 목표 고도에 맞춘다.
 
 \#\# 2\. 준비물  
-\- codrone\_edu 라이브러리(실기체) 또는 drone\_sim.py(가상 드론)  
+\- codrone\_edu 라이브러리(실기체) 또는 drone\_sim(가상 드론, pip install codrone-sim)  
 \- 반경 2 m, 천장까지 2 m 이상 비어 있는 공간
 
 \#\# 3\. 사용법  
@@ -3613,11 +3620,11 @@ drone.close()
 
 ## **부록 1\. 가상 드론 모듈 drone\_sim.py**
 
-1학기에 쓰던 drone\_sim.py를 2학기에도 그대로 씁니다. 다만 2학기 내용에 맞추어 비행 상태, 색상 센서, 기압 센서 부분을 실기체와 더 가깝게 고친 새 판을 써야 합니다. 1학기 예제는 새 판에서도 똑같이 실행됩니다. 파일은 선생님이 나누어 주는 drone\_sim.py를 그대로 씁니다. github.com/ralralra/dronebook의 data 폴더에서도 내려받을 수 있습니다. 내용을 고치면 교과서의 실행 결과와 달라질 수 있습니다.
+1학기에 쓰던 drone\_sim을 2학기에도 그대로 씁니다. 이 모듈에는 2학기 내용에 맞추어 비행 상태, 색상 센서, 기압 센서 부분을 실기체와 가깝게 만든 기능이 들어 있고, 1학기 예제도 똑같이 실행됩니다. 이 모듈은 PyPI에 codrone-sim이라는 이름으로 등록되어 있어, pip install codrone-sim으로 설치하고 import만 하면 됩니다. 파일을 내려받거나 노트와 같은 폴더에 둘 필요가 없습니다. 설치하는 이름(codrone-sim)과 불러오는 이름(drone\_sim)이 다릅니다. 설치한 모듈의 내용을 고치면 교과서의 실행 결과와 달라질 수 있습니다.
 
 ### **■ 쓰는 방법**
 
-1. 파이참 프로젝트 폴더에 drone\_sim.py를 넣습니다.  
+1. 처음 한 번, 파이참의 터미널에서 pip install codrone-sim을 실행합니다. 1학기에 설치했다면 다시 하지 않아도 됩니다.  
 2. 프로그램 첫 줄에 from drone\_sim import \*를 적습니다.  
 3. 실기체로 옮길 때는 첫 줄만 from codrone\_edu.drone import \*로 바꾸고, sim\_으로 시작하는 줄을 지웁니다. Drone(verbose=False)처럼 괄호 안에 쓴 값도 지웁니다.
 
@@ -3663,7 +3670,7 @@ drone.close()
 
 ## **부록 2\. 한글 글꼴 설정 font\_setup.py**
 
-matplotlib은 기본 글꼴에 한글이 없어서 그래프의 한글이 네모로 깨집니다. 그래프를 그리는 예제에서 import font\_setup 한 줄을 적으면, 이 모듈이 컴퓨터에 설치된 한글 글꼴을 찾아 설정합니다. 1학기에 코랩에서 쓰던 파일을 그대로 쓰며, 윈도에서는 맑은 고딕, 맥에서는 애플고딕을 찾아 씁니다.
+matplotlib은 기본 글꼴에 한글이 없어서 그래프의 한글이 네모로 깨집니다. 그래프를 그리는 예제에서 import font\_setup 한 줄을 적으면, 이 모듈이 컴퓨터에 설치된 한글 글꼴을 찾아 설정합니다. 1학기에 쓰던 모듈을 그대로 쓰며, 윈도에서는 맑은 고딕, 맥에서는 애플고딕을 찾아 씁니다. 코랩에서도 쓸 수 있도록 나눔고딕을 설치하는 기능도 들어 있어서, 아래 코드의 1)은 코랩일 때만 동작합니다. 이 모듈은 PyPI에 font-setup이라는 이름으로 등록되어 있어 pip install font-setup으로 설치하고, 코드에서는 import font\_setup으로 불러옵니다.
 
 """font\_setup.py \- 그래프에 한글이 깨지지 않도록 글꼴을 정해 주는 모듈  
 그래프를 그리는 예제에서 import font\_setup 한 줄만 적으면 된다.  
@@ -3692,7 +3699,7 @@ else:
     print("한글 글꼴을 찾지 못했습니다. 그래프의 한글이 깨질 수 있습니다.")
 
 plt.rcParams\["axes.unicode\_minus"\] \= False   \# 음수 기호가 깨지지 않도록  
-파이참에서 그래프를 savefig()로 저장하면 프로젝트 창에 그림 파일이 생기고, 두 번 누르면 열립니다. 화면에 바로 띄우고 싶으면 마지막에 plt.show()를 더합니다.
+노트에서 그래프를 savefig("../저장/파일이름.png")로 저장하면 프로젝트 창의 저장 폴더에 그림 파일이 생기고, 두 번 누르면 열립니다. 셀 아래에 바로 띄우고 싶으면 마지막에 plt.show()를 더합니다.
 
 ## **부록 3\. 스스로 확인하기 정답과 해설**
 

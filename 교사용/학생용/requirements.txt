@@ -1,0 +1,8 @@
+jupyter
+codrone-sim
+font-setup
+pandas
+openpyxl
+matplotlib
+folium
+scikit-learn
