@@ -22,15 +22,15 @@
 
 ## 처음 한 번만: 설치
 
-1. 파이썬 3.11을 설치합니다(python.org). 3.12 이상에서 `pkg_resources` 오류가 나면 `pip install setuptools`를 실행합니다.
-2. 파이참을 설치하고, 파일(File) → 열기(Open)로 이 `학생용` 폴더를 엽니다.
+1. 파이참을 설치합니다. 파이썬은 따로 설치하지 않아도 됩니다.
+2. 파이참의 파일 → 새 프로젝트…에서 위치를 이 `학생용` 폴더로, 인터프리터 타입을 프로젝트 vnv로, Python 버전을 3.13으로 정하고 생성 → 기존 소스에서 생성을 누릅니다. 컴퓨터에 없는 파이썬은 파이참이 내려받아 설치합니다(자세한 화면은 1권 교재 '실습 준비').
 3. 파이참 아래쪽 **터미널(Terminal)** 에 다음 한 줄을 입력합니다.
 
 ```
-pip install jupyter codrone-sim font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
+pip install jupyter codrone-sim codrone-edu font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
 ```
 
-`pip install -r requirements.txt`로 설치해도 같습니다. 실기체(코드론에듀)를 날릴 때는 `pip install codrone-edu`를 더 설치합니다.
+`pip install -r requirements.txt`로 설치해도 같습니다. 실기체용 codrone-edu도 이 한 줄에 들어 있습니다.
 
 | 설치하는 이름 | 코드에서 불러오는 이름 | 하는 일 |
 |---|---|---|
