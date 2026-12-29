@@ -112,7 +112,9 @@ pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium sci
 * 부록 2\. 한글 글꼴 설정 font\_setup  
 * 부록 3\. 스스로 확인하기 정답과 해설  
 * 부록 4\. 성취기준과 소단원 대응표  
-* 부록 5\. 이 책에서 쓴 자료의 출처
+* 부록 5\. 이 책에서 쓴 자료의 출처  
+* 부록 2\. 실기체 비행 데이터 수집과 분석  
+* 부록 3\. 코드론에듀 파이썬 함수 안내
 
 ## **들어가는 글: 명령하는 코드에서 판단하는 코드로**
 
@@ -3852,6 +3854,859 @@ import matplotlib.pyplot as plt
 | 연습용 비행 판단 데이터 | 4-2 | 이 책에서 난수로 만든 데이터입니다. 실제 비행 기록이 아닙니다. |
 
 표 부록-4. 자료 출처
+
+## **부록 2\. 실기체 비행 데이터 수집과 분석**
+
+손바닥만 한 코드론에듀도 날면서 위치, 고도, 기울기, 배터리를 계속 재고 있으며, 그 값을 코드로 읽어 파일에 쌓으면 분석할 수 있는 비행 데이터가 됩니다. 이 부록은 실기체에서 데이터를 모으고, 제대로 모였는지 확인하고, 분석하는 과정을 한 번에 따라 해 보도록 엮었습니다.
+
+### **■ 1\. 본문 2-5와 무엇이 다른가**
+
+본문 2-5에서는 가상 드론으로 기록을 만들고 pandas로 분석했습니다. 가상 드론의 기록은 빠진 값도, 잘못 읽힌 값도 없습니다. 실기체의 기록은 그렇지 않습니다. 센서가 가끔 엉뚱한 값을 돌려주고, 통신이 늦어 기록 간격이 들쭉날쭉해지며, 같은 코드를 실행해도 날릴 때마다 결과가 다릅니다.
+
+그래서 실기체 데이터에는 분석 앞에 한 단계가 더 필요합니다. 모은 데이터가 믿을 만한지 확인하는 단계입니다. 이 부록의 흐름은 다음과 같습니다.
+
+1. 지상에서 센서가 응답하는지 확인합니다.  
+2. 비행하면서 값을 기록해 CSV 파일로 모읍니다.  
+3. 파일을 열어 기록이 제대로 쌓였는지 점검합니다.  
+4. 이상값을 걸러 냅니다.  
+5. 그래프와 숫자로 분석하고, 여러 번의 비행을 견줍니다.  
+6. 조종기로 직접 날리며 기록하는 방법도 해 봅니다.  
+
+| 구분 | 본문 2-5(가상 드론) | 이 부록(실기체) |
+| :---- | :---- | :---- |
+| 기록 간격 | 동작이 끝날 때마다 | 동작이 끝날 때마다, 그리고 1초마다 |
+| 잘못된 값 | 없음 | 있음. 걸러 내야 함 |
+| 같은 코드의 결과 | 늘 같음 | 날릴 때마다 다름 |
+| 분석의 초점 | 조건(바람)에 따른 차이 | 고도 흔들림, 실제 속력, 비행마다의 차이 |
+
+표 부록 2-1. 본문 2-5와 이 부록의 차이
+
+이 부록의 예제는 처음부터 실기체로 날립니다. 그래서 수집 예제의 첫 줄은 from codrone\_edu.drone import \*입니다. 예제는 파이참에서 2권/실습 폴더의 AI드론지능형제어\_부록2\_실습.ipynb로 실행하며, 기록 파일은 2권/저장 폴더에 쌓이므로 코드에서는 "../저장/파일이름"처럼 적습니다. 날리기 전에 파이참의 터미널에서 pip install codrone-edu를 한 번 실행합니다. 실기체의 결과는 날릴 때마다 다르므로 수집 예제에는 실행 결과를 싣지 않았습니다. 여러분이 얻은 값이 곧 결과입니다.
+
+### **■ 2\. 무엇을 읽을 수 있고, 어디까지 믿을 수 있는가**
+
+실기체에서 읽을 수 있는 값은 본문에서 쓴 함수 그대로입니다. 다만 값마다 재는 방식이 달라서 믿을 수 있는 정도도 다릅니다.
+
+| 값 | 함수 | 단위 | 알아 둘 점 |
+| :---- | :---- | :---- | :---- |
+| 위치 | get\_pos\_x(), get\_pos\_y() | cm | 바닥을 보는 센서로 계산한 추정값입니다. 이륙할 때 0으로 돌아갑니다. |
+| 고도 | get\_height() | cm | 잴 수 없으면 999.9를, 오류가 나면 −100이나 0을 돌려줍니다. |
+| 앞 거리 | get\_front\_range() | cm | 1.5 m까지 잽니다. 범위를 벗어나면 999를, 오류가 나면 −10이나 0을 돌려줍니다. |
+| 기울기와 방향 | get\_angle\_x(), get\_angle\_y(), get\_angle\_z() | 도 | 정수로 돌려줍니다. 이륙할 때 0으로 돌아갑니다. |
+| 배터리 | get\_battery() | % | 정수로만 돌려주므로 1 %보다 작은 차이는 보이지 않습니다. |
+
+표 부록 2-2. 실기체에서 기록할 값([코드론에듀 파이썬 함수 문서](https://docs.robolink.com/docs/CoDroneEDU/Python/Function-Documentation/) 기준)
+
+수집할 때 부딪히는 한계는 세 가지입니다.
+
+* **움직이는 동안에는 읽지 못합니다.** move\_forward()나 hover(2) 같은 명령은 끝날 때까지 다음 줄로 넘어가지 않습니다. 그 사이의 값은 기록되지 않습니다.  
+* **읽는 데 시간이 걸립니다.** 값을 하나 읽을 때마다 컴퓨터와 드론이 신호를 주고받습니다. 한 번에 여러 값을 읽으면 그만큼 기록이 늦어집니다. 얼마나 걸리는지는 예제 부록 2-1에서 직접 잽니다.  
+* **위치는 재는 값이 아니라 계산한 값입니다.** 무늬가 없는 바닥이나 어두운 곳에서는 드론이 얼마나 움직였는지 잘 알아내지 못합니다. 무늬가 있는 밝은 바닥에서 날려야 위치 기록을 믿을 수 있습니다.  
+***짚고 가기** 999는 '아주 멀다'가 아닙니다*
+
+*고도 999.9나 앞 거리 999는 실제 거리가 아니라 '잴 수 없었다'는 표시입니다. 이 값을 그대로 평균에 넣으면 결과가 크게 틀어집니다. 분석하기 전에 반드시 걸러 냅니다.*
+
+#### **코드론에듀 센서의 측정 가능 범위**
+
+현재 코드론에듀에 들어 있는 센서가 잴 수 있는 범위는 다음과 같습니다. 기록에 이 범위를 벗어난 값이 있다면 실제 값이 아니라 오류로 보아야 합니다.
+
+| 센서 | 재는 값 | 측정 범위 | 단위 | 알아 둘 점 |
+| :---- | :---- | :---- | :---- | :---- |
+| 앞 거리 센서 | 앞 물체까지의 거리 | 0~200 | cm | 정확한 구간은 150 cm까지입니다. 0은 나오지 않으며, 센서를 가려도 약 0.9 cm가 가장 작은 값입니다. |
+| 아래 거리 센서 | 바닥까지의 거리(고도) | 0~200 | cm | 바닥에 놓여 있을 때는 색상 센서를 위해 꺼지므로 0이 나옵니다. |
+| 자세 센서(각도) | 좌우·앞뒤 기울기, 방향 | −180~180 | 도 | 0~360으로 나오지 않습니다. 이륙하거나 배터리를 끼울 때 0으로 돌아갑니다. |
+| 자세 센서(각속도) | 도는 빠르기 | −2000~2000 | 도/초 |  |
+| 가속도 센서 | x, y, z 가속도 | −1568~1568 | m/s² × 10 | 10으로 나누어야 m/s²가 됩니다. 가만히 있을 때 z는 약 98(9.8 m/s²)입니다. |
+| 바닥 카메라(위치) | x, y, z 위치 | −1000~1000 | cm | 이륙하거나 배터리를 끼울 때 0으로 돌아갑니다. 착륙할 때는 돌아가지 않습니다. |
+| 기압 센서 | 기압 | 문서에 범위 없음 | Pa | 기압으로 높이를 계산할 수 있습니다. |
+| 온도 센서 | 기체 안의 온도 | 문서에 범위 없음 | ℃ | 교실 온도가 아니라 드론 내부의 온도입니다. |
+| 색상 센서 | 색상, 채도, 밝기 | 색상 0~360, 나머지 0~100 | 도, 없음 | 바닥을 향해 두 개가 달려 있습니다. |
+| 배터리 | 남은 양 | 0~100 | % | 정수로만 나옵니다. |
+
+표 부록 2-2-1. 코드론에듀 센서의 측정 범위([센서 안내 문서](https://docs.robolink.com/docs/CoDroneEDU/Resources/Sensor-Guide/)와 [파이썬 함수 문서](https://docs.robolink.com/docs/CoDroneEDU/Python/Function-Documentation/) 기준, 2026년 12월 확인)
+
+범위를 벗어났거나 잴 수 없을 때 돌아오는 값도 정해져 있습니다.
+
+* 앞 거리: 범위를 벗어나면 999, 오류가 나면 −10이나 0이 돌아옵니다.  
+* 고도와 아래 거리: 범위를 벗어나면 999.9, 오류가 나면 −100이나 0이 돌아옵니다.  
+* 위치: 기본 단위는 cm이며, 이륙할 때 0으로 초기화됩니다.  
+* 읽는 빠르기: 센서를 1초에 몇 번까지 읽을 수 있는지는 제조사 문서에 수치가 없습니다. 그래서 이 부록에서는 ■ 3에서 직접 재도록 했습니다.  
+
+제조사의 두 문서는 거리 센서에 대해 조금 다르게 적고 있습니다. 센서 안내 문서의 표는 범위를 0~200 cm로, 너무 멀 때의 값을 1000 cm로 적었고, 함수 문서는 1.5 m까지 잰다고 하며 범위를 벗어난 값을 999로 적었습니다. 이 책은 함수 문서와 가상 드론에 맞추어 150 cm와 999를 기준으로 삼았습니다. 실기체에서 어느 값이 나오는지는 벽에서 2 m 넘게 떨어뜨려 놓고 직접 읽어 확인합니다.
+
+### **■ 3\. 날리기 전에: 센서가 응답하는지 확인하기**
+
+수집의 첫 단계는 드론을 바닥에 둔 채로 값이 제대로 들어오는지 보는 것입니다. 프로펠러가 돌지 않으므로 안전하고, 연결 문제도 여기서 먼저 걸러집니다.
+
+**예제 부록 2-1. 지상에서 센서 응답과 읽기 시간 확인하기**
+
+```
+from codrone_edu.drone import *
+import time
+
+drone = Drone()
+drone.pair()
+
+읽을것 = {
+    "배터리": drone.get_battery,
+    "높이": drone.get_height,
+    "앞 거리": drone.get_front_range,
+    "좌우 기울기": drone.get_angle_x,
+    "앞뒤 기울기": drone.get_angle_y,
+    "방향": drone.get_angle_z,
+    "x": drone.get_pos_x,
+    "y": drone.get_pos_y,
+}
+
+try:
+    for 이름, 함수 in 읽을것.items():
+        시작 = time.time()
+        값들 = [함수() for _ in range(10)]     # 같은 값을 10번 읽기
+        걸린 = (time.time() - 시작) / 10
+        print(f"{이름:8s} 처음 값 {값들[0]!s:>7}  한 번 읽는 데 {걸린:.3f}초")
+finally:
+    drone.close()                           # 포트 닫기
+```
+
+딕셔너리에 함수 이름만 넣고 괄호를 붙이지 않은 점을 눈여겨봅니다. drone.get\_battery는 함수 자체이고, 함수()처럼 괄호를 붙여야 실행됩니다. 이렇게 하면 읽을 값을 표처럼 늘어놓고 같은 코드로 차례로 잴 수 있습니다. 읽기가 끝나면 finally 아래의 drone.close()가 포트를 닫습니다. 그래서 이 셀은 다시 실행해도 연결이 꼬이지 않습니다.
+
+실행한 뒤 다음을 확인합니다.
+
+* 배터리 값이 1에서 100 사이의 그럴듯한 숫자인가. 값이 나오지 않거나 엉뚱하면 연결부터 다시 확인합니다.  
+* 드론을 손으로 살짝 기울였을 때 기울기 값이 따라 변하는가.  
+* 앞에 손바닥을 대면 앞 거리 값이 줄어드는가.  
+* 한 번 읽는 데 걸린 시간은 몇 초인가. 이 값을 적어 둡니다.  
+
+마지막 항목이 수집 계획을 정합니다. 예를 들어 값 하나를 읽는 데 0.05초가 걸렸다면 여섯 가지 값을 한 번씩 읽는 데 0.3초가 듭니다. 1초마다 기록하려면 그 0.3초도 1초 안에 들어가야 합니다.
+
+***짚고 가기** 연결이 되지 않을 때*
+
+*pair()는 드론과 조종기를 짝짓는 함수가 아니라, USB로 꽂은 조종기의 포트를 여는 함수입니다. 앞에서 연 포트를 닫지 않은 채 다시 열면 연결에 실패합니다. 이럴 때는 노트의 커널을 다시 시작하고, 실기체를 연결하는 노트는 한 번에 하나만 엽니다.*
+
+### **■ 4\. 방법 1: 동작이 끝날 때마다 기록하기**
+
+가장 쉬운 방법은 본문 예제 2-18처럼 동작 하나가 끝날 때마다 값을 읽는 것입니다. 실기체에 맞추어 두 가지를 고쳤습니다. 앞 거리와 기울기를 더해 읽고, 비행 중에 오류가 나도 드론을 내려놓고 기록을 저장하도록 try와 finally를 썼습니다.
+
+**예제 부록 2-2. 동작이 끝날 때마다 기록하기**
+
+```
+from codrone_edu.drone import *
+import csv, time
+
+항목 = ["시간", "동작", "x", "y", "고도", "앞거리", "좌우기울기", "앞뒤기울기", "배터리"]
+
+def 기록(drone, 기록장, 동작, 시작시각):
+    기록장.append({
+        "시간": round(time.time() - 시작시각, 2),
+        "동작": 동작,
+        "x": drone.get_pos_x(),
+        "y": drone.get_pos_y(),
+        "고도": drone.get_height(),
+        "앞거리": drone.get_front_range(),
+        "좌우기울기": drone.get_angle_x(),
+        "앞뒤기울기": drone.get_angle_y(),
+        "배터리": drone.get_battery(),
+    })
+
+def 저장(기록장, 파일이름):
+    with open(파일이름, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=항목)
+        w.writeheader()
+        w.writerows(기록장)
+    print(f"{파일이름} {len(기록장)}줄 저장")
+
+drone = Drone()
+drone.pair()
+기록장, 시작 = [], time.time()
+try:
+    기록(drone, 기록장, "지상", 시작)
+    drone.takeoff();            기록(drone, 기록장, "이륙", 시작)
+    drone.move_forward(100);    기록(drone, 기록장, "전진", 시작)
+    drone.hover(2);             기록(drone, 기록장, "정지", 시작)
+    drone.move_forward(100);    기록(drone, 기록장, "전진", 시작)
+    drone.land();               기록(drone, 기록장, "착륙", 시작)
+finally:
+    drone.land()                # 중간에 오류가 나도 내려놓기
+    drone.close()
+    저장(기록장, "../저장/real_step_01.csv")
+```
+
+finally 아래의 줄은 try 안에서 오류가 나든 나지 않든 반드시 실행됩니다. 실기체는 비행 중에 프로그램이 멈추면 공중에 떠 있게 되므로, 착륙 명령을 이 자리에 한 번 더 둡니다. 저장도 여기에 두어, 비행이 중간에 끊겨도 그때까지 모은 기록이 파일로 남게 했습니다.
+
+이 방법으로 얻는 기록은 여섯 줄입니다. 동작 사이에 무슨 일이 있었는지는 알 수 없습니다. 도착 지점의 오차나 임무 전체의 배터리 사용량처럼 '결과'를 볼 때는 이것으로 충분합니다. 비행하는 '과정'을 보려면 다음 방법을 씁니다.
+
+### **■ 5\. 방법 2: 비행하는 동안 1초마다 기록하기**
+
+움직이는 동안의 변화를 보려면 긴 동작 하나를 짧은 동작 여러 개로 나누고, 그 사이사이에 값을 읽습니다. 10초 동안 제자리 비행을 하고 싶다면 hover(10) 한 번이 아니라 hover(1)을 열 번 하면서 매번 기록하는 것입니다. 앞으로 갈 때도 같습니다. set\_pitch()로 힘을 정해 두고 move(1)을 되풀이하면 1초마다 위치가 남습니다.
+
+**예제 부록 2-3. 1초마다 기록하기**
+
+```
+from codrone_edu.drone import *
+import csv, time
+
+번호 = 1                                 # 날릴 때마다 1, 2, 3으로 바꾸기
+파일이름 = f"../저장/real_time_{번호:02d}.csv"
+항목 = ["시간", "구간", "x", "y", "고도", "배터리"]
+
+def 기록(drone, 기록장, 구간, 시작시각):
+    기록장.append({
+        "시간": round(time.time() - 시작시각, 2),
+        "구간": 구간,
+        "x": drone.get_pos_x(),
+        "y": drone.get_pos_y(),
+        "고도": drone.get_height(),
+        "배터리": drone.get_battery(),
+    })
+
+drone = Drone()
+drone.pair()
+기록장, 시작 = [], time.time()
+try:
+    drone.takeoff()
+    for i in range(10):                 # 1구간: 제자리에서 10초
+        drone.hover(1)
+        기록(drone, 기록장, "정지", 시작)
+    drone.set_pitch(30)                 # 2구간: 앞으로 5초
+    for i in range(5):
+        drone.move(1)
+        기록(drone, 기록장, "전진", 시작)
+    drone.reset_move_values()
+    drone.hover(1)
+finally:
+    drone.land()
+    drone.close()
+    with open(파일이름, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=항목)
+        w.writeheader()
+        w.writerows(기록장)
+    print(f"{파일이름} {len(기록장)}줄 저장")
+```
+
+이 예제로 모은 기록이 이 부록의 분석 재료입니다. 첫 줄의 번호를 1, 2, 3으로 바꾸어 세 번 날리면 real\_time\_01.csv, real\_time\_02.csv, real\_time\_03.csv가 2권/저장 폴더에 쌓입니다. 같은 번호로 다시 날리면 앞의 기록이 지워지므로, 날리기 전에 번호부터 확인합니다.
+
+기록할 값을 네 가지로 줄인 까닭은 ■ 3에서 잰 읽기 시간 때문입니다. 값을 많이 읽을수록 기록과 기록 사이가 벌어지고, 그동안 드론은 새 명령을 받지 못합니다. 과정을 볼 때는 꼭 필요한 값만 읽습니다.
+
+set\_pitch(30)은 앞으로 기우는 힘을 30으로 정할 뿐이고, 실제로 움직이는 것은 move(1)이 실행될 때입니다. 5초 동안 얼마나 나아가는지는 기체와 배터리 상태에 따라 다르므로, 처음에는 앞쪽으로 4 m 이상 비워 둔 곳에서 날립니다. 전진이 끝나면 reset\_move\_values()로 힘을 0으로 되돌립니다.
+
+***안전 수칙** 처음 한 번은 짧게 날립니다*
+
+*본문 1-2의 비행 전 점검을 마친 뒤에 날립니다. 처음 한 번은 range(10)을 range(3)으로, range(5)를 range(2)로 줄여 짧게 날리고 파일이 저장되는지 먼저 확인합니다. 조종기 담당은 비상 정지를 할 준비를 한 채로 지켜봅니다.*
+
+### **■ 6\. 모은 데이터 열어 보기**
+
+파일이 만들어졌다고 해서 데이터가 제대로 모인 것은 아닙니다. 1권 2-3에서 공공데이터를 처음 열었을 때처럼, 먼저 표의 크기와 값의 범위를 봅니다.
+
+**예제 부록 2-4. 기록 파일 열어 살펴보기**
+
+```
+import pandas as pd
+
+번호 = 1                                    # 살펴볼 비행 번호
+df = pd.read_csv(f"../저장/real_time_{번호:02d}.csv")
+
+print("표의 크기:", df.shape)               # (줄 수, 열 수)
+print(df.head())                            # 처음 다섯 줄
+print(df.describe().round(1))               # 열마다 개수·평균·최솟값·최댓값
+print("빠진 값:", df.isna().sum().sum(), "개")
+간격 = df["시간"].diff().dropna()
+print(f"기록 간격: 평균 {간격.mean():.2f}초, 가장 긴 간격 {간격.max():.2f}초")
+```
+
+describe()가 보여 주는 최솟값(min)과 최댓값(max)을 먼저 봅니다. 고도의 최댓값이 999.9라면 센서가 잴 수 없었던 줄이 섞여 있다는 뜻입니다. 평균(mean)은 이런 값 하나에도 크게 끌려가므로, 처리하기 전의 평균은 믿지 않습니다. diff()는 바로 윗줄과의 차이를 구합니다. 시간 열에 쓰면 기록과 기록 사이가 몇 초였는지 나옵니다. 첫 줄은 윗줄이 없어 빈 값이 되므로 dropna()로 뺍니다.
+
+기록 간격이 1초보다 길게 나오는 것은 정상입니다. hover(1)이 1초를 쓰고, 그 뒤에 값 네 개를 읽는 시간이 더해지기 때문입니다. 간격의 평균에서 1초를 뺀 값이 한 번 기록하는 데 든 시간이며, ■ 3에서 잰 읽기 시간의 네 배쯤과 비슷한지 견주어 볼 수 있습니다.
+
+결과를 보며 다음 다섯 가지를 점검합니다.
+
+| 점검 | 무엇을 보는가 | 문제가 있다면 |
+| :---- | :---- | :---- |
+| 줄 수 | 계획한 만큼(15줄) 기록되었는가 | 비행이 중간에 끊긴 것입니다. 다시 날립니다. |
+| 기록 간격 | 1초 안팎으로 고른가 | 읽는 값을 줄이거나 간격을 늘립니다. |
+| 오류 값 | 고도의 최댓값이 999.9이거나 최솟값이 0 이하인가 | ■ 7에서 걸러 냅니다. |
+| 멈춘 값 | x의 최솟값과 최댓값이 같은가 | 바닥이 위치를 재기 어려운 곳입니다. 장소를 바꿉니다. |
+| 배터리 | 처음보다 줄었는가 | 그대로라면 비행이 짧아 차이가 눈금(1 %)보다 작은 것입니다. |
+
+표 부록 2-3. 수집 확인 점검표
+
+### **■ 7\. 이상값 걸러 내기**
+
+실기체 기록에 섞이는 이상값은 두 가지입니다. 하나는 센서가 '잴 수 없었다'는 표시로 돌려준 값이고, 다른 하나는 값 자체는 그럴듯하지만 혼자만 크게 튀는 값입니다.
+
+| 종류 | 예 | 이 부록의 기준 |
+| :---- | :---- | :---- |
+| 센서 오류 값 | 고도 999.9, 0, −100 | 999 이상이거나 0 이하인 고도 (표 부록 2-2) |
+| 혼자 튀는 값 | 80 cm 안팎으로 날다가 한 번만 130 cm | 제자리 비행 고도의 중앙값에서 30 cm 넘게 벗어난 고도 |
+
+표 부록 2-4. 실기체 기록의 두 가지 이상값
+
+첫째 기준은 제조사 문서에 정해진 오류 값이라 따로 따질 것이 없습니다. 둘째 기준은 이 부록이 정한 것입니다. 1권 2-3에서 풍속 30 m/s를 넘는 값을 기록 오류로 보았듯이, 기준은 근거를 들어 정하고 적어 둡니다. 제자리 비행을 하는 드론의 고도가 중앙값보다 30 cm 넘게 높거나 낮다면, 실제로 그만큼 움직였다기보다 센서가 잘못 잰 것일 가능성이 크다고 보았습니다. 평균 대신 중앙값을 쓴 까닭은 본문 2-2에서 보았듯이 튀는 값 하나에 덜 흔들리기 때문입니다. 바닥과 기체 상태에 따라 30 cm는 바꿀 수 있습니다.
+
+**예제 부록 2-5. 이상값을 찾아 걸러 내기**
+
+```
+import pandas as pd
+
+번호 = 1
+df = pd.read_csv(f"../저장/real_time_{번호:02d}.csv")
+처리 = df.copy()                            # 원본은 그대로 두고 복사본을 고친다
+
+# 1) 센서 오류 값: 999 이상이거나 0 이하인 고도는 비운다
+오류 = (처리["고도"] >= 999) | (처리["고도"] <= 0)
+처리.loc[오류, "고도"] = None
+
+# 2) 혼자 튀는 값: 제자리 비행 고도의 중앙값에서 30 cm 넘게 벗어나면 비운다
+기준 = 처리.loc[처리["구간"] == "정지", "고도"].median()
+튐 = (처리["고도"] - 기준).abs() > 30
+처리.loc[튐, "고도"] = None
+
+print(f"센서 오류 값 {오류.sum()}개, 혼자 튀는 값 {튐.sum()}개를 비웠습니다. (기준 고도 {기준:.1f} cm)")
+print(f"고도 평균: 처리 전 {df['고도'].mean():.1f} cm → 처리 후 {처리['고도'].mean():.1f} cm")
+
+깨끗 = 처리.dropna(subset=["고도"]).reset_index(drop=True)
+깨끗.to_csv(f"../저장/real_time_{번호:02d}_clean.csv", index=False, encoding="utf-8-sig")
+print(f"{len(df)}줄 가운데 {len(깨끗)}줄을 real_time_{번호:02d}_clean.csv 로 저장")
+```
+
+df.loc\[조건, "고도"\] = None은 1권 예제 2-13에서 쓴 방법 그대로, 조건에 맞는 줄의 고도만 비웁니다. 그다음 dropna(subset=\["고도"\])로 고도가 빈 줄을 뺍니다. 이상값을 바로 지우지 않고 한 번 비우는 까닭은 몇 개를 걸렀는지 세어 보고, 처리 전후의 평균을 견주어 보기 위해서입니다.
+
+걸러 낸 결과는 이름 끝에 \_clean을 붙여 따로 저장했습니다. 원래 파일을 고치지 않고 남겨 두어야 나중에 무엇을 뺐는지 다시 확인할 수 있습니다. 번호를 2, 3으로 바꾸어 세 파일을 모두 처리합니다.
+
+***짚고 가기** 걸러 낸 줄이 많으면 날리는 곳을 의심합니다*
+
+*15줄 가운데 서너 줄 넘게 걸렸다면 분석보다 수집을 다시 하는 편이 낫습니다. 무늬가 없는 바닥, 어두운 곳, 드론 아래의 반사가 심한 바닥은 고도와 위치를 재기 어렵습니다.*
+
+### **■ 8\. 그래프로 보기**
+
+1권 3-2에서 시간에 따른 흐름은 꺾은선그래프로 그렸습니다. 여기서는 같은 꺾은선그래프를 세 칸으로 나누어, 처리 전의 고도와 처리 후의 고도, 그리고 앞으로 간 거리를 위아래로 늘어놓습니다.
+
+**예제 부록 2-6. 처리 전후와 이동평균 그래프 그리기**
+
+```
+import pandas as pd
+import matplotlib.pyplot as plt
+import font_setup
+
+번호 = 1
+원본 = pd.read_csv(f"../저장/real_time_{번호:02d}.csv")
+df = pd.read_csv(f"../저장/real_time_{번호:02d}_clean.csv")
+df["고도_이동평균"] = df["고도"].rolling(3).mean()     # 최근 3개의 평균
+
+fig, ax = plt.subplots(3, 1, figsize=(7, 8), sharex=True)
+ax[0].plot(원본["시간"], 원본["고도"], "o-", color="#9ca3af")
+ax[0].set_title("처리 전: 고도")
+ax[1].plot(df["시간"], df["고도"], "o-", color="#4f56a8", label="측정값")
+ax[1].plot(df["시간"], df["고도_이동평균"], "--", color="#c2410c", label="이동평균(3개)")
+ax[1].set_title("처리 후: 고도")
+ax[1].legend()
+ax[2].plot(df["시간"], df["x"], "s-", color="#4f56a8")
+ax[2].set_title("처리 후: 앞으로 간 거리 x")
+ax[2].set_xlabel("시간 (초)")
+for 축, 이름 in zip(ax, ["고도 (cm)", "고도 (cm)", "x (cm)"]):
+    축.set_ylabel(이름)
+    축.grid(True, linewidth=0.5)
+fig.tight_layout()
+fig.savefig(f"../저장/real_time_{번호:02d}.png", dpi=150)
+plt.show()
+```
+
+rolling(3).mean()은 본문 3-3에서 deque로 만든 이동평균을 pandas가 한 줄로 해 주는 기능입니다. 줄마다 바로 앞의 두 줄과 자기 자신, 모두 세 값의 평균을 냅니다. 처음 두 줄은 앞의 값이 모자라 빈 값으로 남습니다.
+
+그래프를 읽을 때는 다음을 봅니다.
+
+* 처리 전 그래프에 999.9 같은 값이 있으면 선이 위로 솟고, 나머지 값은 바닥에 납작하게 깔립니다. 이상값을 먼저 처리해야 하는 까닭이 눈으로 드러납니다.  
+* 처리 후 고도의 측정값이 이동평균 선을 중심으로 오르내리는지 봅니다. 이동평균 선이 평평하면 드론이 고도를 잘 지킨 것입니다.  
+* x는 정지 구간에서 거의 그대로이다가 전진 구간에서 늘어나야 합니다. 고르게 늘지 않는다면 속력이 일정하지 않았다는 뜻입니다.  
+
+### **■ 9\. 숫자로 분석하기**
+
+예제 부록 2-3의 기록으로 세 가지 질문에 답할 수 있습니다.
+
+| 질문 | 쓰는 기록 | 계산 |
+| :---- | :---- | :---- |
+| 제자리 비행에서 고도를 얼마나 지켰는가 | 정지 구간의 고도 | 표준편차, 최고와 최저의 차이 |
+| 힘 30으로 1초에 몇 cm를 가는가 | 전진 구간의 x와 시간 | 이동 거리 ÷ 걸린 시간 |
+| 똑바로 갔는가 | 전진 구간의 y | 처음과 끝의 y 차이 |
+
+표 부록 2-5. 기록으로 답할 질문
+
+**예제 부록 2-7. 한 번의 비행 분석하기**
+
+```
+import pandas as pd
+
+번호 = 1
+df = pd.read_csv(f"../저장/real_time_{번호:02d}_clean.csv")
+
+# 1) 구간별 평균: 정지할 때와 전진할 때
+print(df.groupby("구간")[["고도", "배터리"]].mean().round(1))
+
+# 2) 제자리 비행: 고도를 얼마나 지켰는가
+정지 = df[df["구간"] == "정지"]
+print(f"고도 표준편차 {정지['고도'].std():.1f} cm, "
+      f"최고-최저 {정지['고도'].max() - 정지['고도'].min():.1f} cm")
+
+# 3) 전진: 1초에 몇 cm 갔는가, 옆으로 얼마나 밀렸는가
+전진 = df[df["구간"] == "전진"]
+거리 = 전진["x"].iloc[-1] - 전진["x"].iloc[0]
+시간 = 전진["시간"].iloc[-1] - 전진["시간"].iloc[0]
+print(f"전진 거리 {거리:.1f} cm, 걸린 시간 {시간:.1f}초, 평균 속력 {거리 / 시간:.1f} cm/s")
+print(f"옆으로 밀린 거리 {전진['y'].iloc[-1] - 전진['y'].iloc[0]:.1f} cm")
+
+# 4) 배터리
+print(f"배터리 {df['배터리'].iloc[0]} % → {df['배터리'].iloc[-1]} %")
+```
+
+groupby("구간")은 본문 2-5에서 바람 조건별로 기록을 나누었던 것처럼, 정지와 전진으로 나누어 각각의 평균을 냅니다. 결과를 읽을 때는 다음을 생각합니다.
+
+* 고도의 표준편차는 드론이 제자리에서 위아래로 얼마나 흔들렸는지를 나타냅니다. 이상값을 걸러 냈어도 이 값에는 드론이 실제로 흔들린 것과 센서의 작은 오차가 섞여 있습니다.  
+* 평균 속력은 전진 구간의 첫 기록과 마지막 기록 사이로 계산했습니다. 다섯 줄 가운데 첫 줄은 이미 1초를 간 뒤의 기록이므로, 이 계산에 들어가는 시간은 약 4초입니다. 이상값을 거르며 전진 구간의 줄이 빠졌다면 시간이 더 짧아집니다.  
+* 옆으로 밀린 거리가 0이 아니라면 드론이 똑바로 가지 못한 것입니다. 실내 공기 흐름, 프로펠러 상태, 위치 추정의 오차가 모두 원인이 될 수 있어, 한 번의 비행으로는 원인을 가릴 수 없습니다.  
+
+### **■ 10\. 세 번의 비행 견주기**
+
+실기체는 날릴 때마다 결과가 다릅니다. 그래서 같은 코드로 세 번 이상 날리고, 평균과 함께 가장 작은 값과 가장 큰 값을 같이 적습니다. 본문 2-5에서 여러 비행 기록을 concat()으로 이어 붙였던 방법을 그대로 씁니다.
+
+**예제 부록 2-8. 세 번의 비행을 모아 견주기**
+
+```
+import pandas as pd
+import matplotlib.pyplot as plt
+import font_setup
+
+모음 = []
+for 번호 in [1, 2, 3]:
+    df = pd.read_csv(f"../저장/real_time_{번호:02d}_clean.csv")
+    df["비행"] = f"{번호}회"                    # 어느 비행인지 표시
+    모음.append(df)
+전체 = pd.concat(모음, ignore_index=True)
+
+정지 = 전체[전체["구간"] == "정지"]
+요약 = 정지.groupby("비행")["고도"].agg(["mean", "std"]).round(1)
+요약.columns = ["고도 평균", "고도 표준편차"]
+print(요약)
+흔들림 = 요약["고도 표준편차"]
+print(f"고도 표준편차: 평균 {흔들림.mean():.1f} cm, 가장 작은 값 {흔들림.min()} cm, 가장 큰 값 {흔들림.max()} cm")
+
+plt.bar(요약.index, 흔들림, width=0.5, color="#4f56a8")
+plt.title("비행마다 제자리 고도가 흔들린 정도")
+plt.ylabel("고도 표준편차 (cm)")
+plt.savefig("../저장/real_time_compare.png", dpi=150)
+plt.show()
+```
+
+agg(\["mean", "std"\])는 평균과 표준편차를 한꺼번에 구합니다. 막대그래프는 1권 3-2에서처럼 몇 개의 값을 나란히 견줄 때 씁니다. 막대의 높이가 비슷하면 드론이 비행마다 비슷하게 고도를 지킨 것이고, 하나만 높다면 그 비행에 무슨 일이 있었는지 기록과 비행 장면을 다시 떠올려 봅니다.
+
+### **■ 11\. 손으로 조종하며 기록하기**
+
+지금까지는 코드가 드론을 움직였습니다. 이번에는 사람이 조종기 스틱으로 날리고, 코드는 그 사이에 값을 기록합니다. 정해진 길이 아니라 내가 날린 길을 데이터로 남겨 보는 것입니다.
+
+파이썬으로 연결한 조종기는 드론과 컴퓨터를 잇는 다리 역할을 합니다. 코드론에듀 라이브러리의 함수 구성으로 보면, 이 상태에서는 스틱이 드론을 바로 움직이지 않고 스틱 값이 컴퓨터로 전달되는 것으로 보입니다. 그래서 코드가 스틱 값을 읽어 set\_roll(), set\_pitch(), set\_yaw(), set\_throttle()에 넣고, move()로 드론에 보냅니다. 스틱 값과 네 함수의 값은 모두 -100에서 100 사이이므로 그대로 넣을 수 있습니다.
+
+***안전 수칙** 프로펠러를 빼고 먼저 확인합니다*
+
+*스틱의 배치(왼쪽 스틱이 오르내리기와 돌기를 맡는 방식)와 방향은 조종기 설정에 따라 다를 수 있습니다. 처음에는 프로펠러를 뺀 채로 실행해, 스틱을 움직였을 때 모터 소리가 생각한 대로 바뀌는지 봅니다. 방향이 반대라면 해당 줄의 값 앞에 -를 붙입니다. 비행 중 멈추고 싶으면 파이참의 ■ 단추를 누릅니다. finally가 실행되어 드론이 내려앉고 기록이 저장됩니다.*
+
+**예제 부록 2-9. 손으로 조종하며 0.5초마다 기록하기**
+
+```
+from codrone_edu.drone import *
+import csv, time
+
+파일이름 = "../저장/real_hand_01.csv"
+항목 = ["시간", "x", "y", "고도", "배터리"]
+
+drone = Drone()
+drone.pair()
+기록장 = []
+try:
+    drone.takeoff()
+    시작, 다음기록 = time.time(), 0
+    while time.time() - 시작 < 20:                        # 20초 동안 손으로 조종
+        drone.get_joystick_data()                         # 스틱 값 읽기
+        drone.set_roll(drone.get_right_joystick_x())      # 오른쪽 스틱 좌우 → 옆으로
+        drone.set_pitch(drone.get_right_joystick_y())     # 오른쪽 스틱 앞뒤 → 앞뒤로
+        drone.set_yaw(drone.get_left_joystick_x())        # 왼쪽 스틱 좌우 → 돌기
+        drone.set_throttle(drone.get_left_joystick_y())   # 왼쪽 스틱 위아래 → 오르내리기
+        drone.move()                                      # 지금 값을 한 번 보냄
+        지금 = time.time() - 시작
+        if 지금 >= 다음기록:                                # 0.5초마다 한 줄만 기록
+            기록장.append({
+                "시간": round(지금, 2),
+                "x": drone.get_pos_x(),
+                "y": drone.get_pos_y(),
+                "고도": drone.get_height(),
+                "배터리": drone.get_battery(),
+            })
+            다음기록 += 0.5
+finally:
+    drone.land()
+    drone.close()
+    with open(파일이름, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=항목)
+        w.writeheader()
+        w.writerows(기록장)
+    print(f"{파일이름} {len(기록장)}줄 저장")
+```
+
+반복문은 스틱 값을 읽고 명령을 보내는 일을 쉬지 않고 되풀이합니다. 값을 기록할 때마다 위치, 고도, 배터리를 하나씩 읽느라 시간이 걸리므로, 기록은 0.5초에 한 번만 합니다. 매번 기록하면 반복이 느려져 스틱을 움직인 뒤 드론이 늦게 반응합니다.
+
+**예제 부록 2-10. 손조종 기록으로 지나간 길 그리기**
+
+```
+import pandas as pd
+import matplotlib.pyplot as plt
+import font_setup
+
+df = pd.read_csv("../저장/real_hand_01.csv")
+오류 = (df["고도"] >= 999) | (df["고도"] <= 0)            # 예제 부록 2-5의 첫째 기준
+df.loc[오류, "고도"] = None
+df = df.dropna(subset=["고도"])
+간격 = df["시간"].diff().dropna()
+print(f"남은 기록 {len(df)}줄, 걸러 낸 센서 오류 값 {오류.sum()}개")
+print(f"기록 간격: 평균 {간격.mean():.2f}초, 가장 긴 간격 {간격.max():.2f}초")
+
+fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
+ax[0].plot(df["x"], df["y"], "o-", color="#4f56a8", markersize=4)
+ax[0].plot(df["x"].iloc[0], df["y"].iloc[0], "s", color="#c2410c", markersize=9, label="출발")
+ax[0].set_title("위에서 본 지나간 길")
+ax[0].set_xlabel("x (cm)")
+ax[0].set_ylabel("y (cm)")
+ax[0].axis("equal")
+ax[0].legend()
+ax[1].plot(df["시간"], df["고도"], "o-", color="#4f56a8", markersize=4)
+ax[1].set_title("시간에 따른 고도")
+ax[1].set_xlabel("시간 (초)")
+ax[1].set_ylabel("고도 (cm)")
+for 축 in ax:
+    축.grid(True, linewidth=0.5)
+fig.tight_layout()
+fig.savefig("../저장/real_hand_01.png", dpi=150)
+plt.show()
+```
+
+왼쪽 그래프는 x와 y를 짝지어 그린 것으로, 드론을 위에서 내려다본 길입니다. 네모가 출발점입니다. 오른쪽 그래프에서 고도가 오르내린 때를 찾고, 그때 스틱을 어떻게 움직였는지 떠올려 봅니다. 기록 간격이 0.5초보다 많이 길다면 값을 읽는 데 시간이 오래 걸린 것입니다.
+
+***한 걸음 더** 코드 비행과 손조종 비행 견주기*
+
+*같은 사람이 예제 부록 2-3처럼 앞으로 곧게 가 보려고 손으로 날린 뒤, 옆으로 밀린 거리와 고도 표준편차를 예제 부록 2-7의 방법으로 구해 코드 비행과 견주어 봅니다. 손조종은 날릴 때마다 길이 달라 비교가 어려우므로, 무엇을 같게 두고 날렸는지 함께 적습니다.*
+
+### **■ 12\. AI에게 분석 도움 받기**
+
+분석하다 막히면 AI에게 물어볼 수 있습니다. 이때 '이 데이터 분석해 줘' 한 줄로 끝내면 AI는 데이터를 보지도 못한 채 그럴듯한 답을 지어냅니다. 1권 4-2에서 배운 프롬프트의 다섯 요소(역할, 맥락, 할 일, 조건, 형식)를 갖추고, 한 번에 다 맡기지 말고 아래처럼 단계를 나누어 묻습니다. 단계마다 AI의 답을 확인한 뒤 다음으로 넘어갑니다.
+
+| 단계 | AI에게 맡기는 일 | 내가 붙여 넣는 것 | 내가 확인할 것 |
+| :---- | :---- | :---- | :---- |
+| 1. 알리기 | 데이터로 물어볼 질문 제안 | 열 이름과 단위, head() 결과 | 제안한 질문을 이 데이터로 답할 수 있는가 |
+| 2. 점검 | 이상값 후보와 기준 제안 | describe() 결과 | 기준의 근거, 내가 고른 기준 |
+| 3. 코드 | 정한 기준대로 처리하는 코드 | 기준, 쓸 함수, 파일 경로 | 직접 실행해 오류와 줄 수 확인 |
+| 4. 해석 | 결과로 말할 수 있는 것 정리 | 실행 결과 숫자 | 결과에 없는 숫자를 지어내지 않았는가 |
+| 5. 검증 | 계산 과정과 다음 실험 제안 | AI가 말한 결론 | 내 코드로 다시 계산한 값과 같은가 |
+
+표 부록 2-6. 단계를 나누어 AI에게 묻기
+
+**프롬프트 1. 데이터를 알리고 질문 제안받기**
+
+```
+너는 고등학생에게 데이터 분석을 가르치는 교사야.
+나는 코드론에듀 드론을 날리며 1초마다 기록한 CSV 파일을 가지고 있어.
+열은 시간(초), 구간(정지/전진), x와 y(cm), 고도(cm), 배터리(%)이고 15줄이야.
+아래는 head()로 본 처음 다섯 줄이야.
+(여기에 예제 부록 2-4의 head() 결과를 붙여 넣는다)
+이 데이터로 확인해 볼 만한 질문을 세 가지만 제안해 줘. 아직 코드는 쓰지 마.
+```
+
+**프롬프트 2. 이상값 기준 의논하기**
+
+```
+describe()를 실행했더니 아래와 같이 나왔어.
+(여기에 describe() 결과를 붙여 넣는다)
+이상값으로 의심되는 값이 있는지 짚어 주고, 걸러 낼 기준을 두 가지 제안해 줘.
+기준마다 근거와 단점을 표로 정리해 줘. 어떤 기준을 쓸지는 내가 정할게.
+```
+
+**프롬프트 3. 정한 기준으로 코드 받기**
+
+```
+고도가 999 이상이거나 0 이하이면 비우고, 정지 구간 고도의 중앙값에서
+30 cm 넘게 벗어난 값도 비우는 코드를 써 줘.
+조건: pandas만 쓰고, df.loc[조건, "고도"] = None과 dropna()로 처리해 줘.
+원본 df는 바꾸지 말고, 결과는 ../저장/real_time_01_clean.csv로 저장해 줘.
+줄마다 한글 주석을 달고, 몇 개를 걸렀는지 출력해 줘.
+```
+
+**프롬프트 4. 결과 해석 부탁하기**
+
+```
+예제 부록 2-7을 실행한 결과야.
+(여기에 실행 결과를 붙여 넣는다)
+이 숫자로 말할 수 있는 것과 말할 수 없는 것을 나누어 정리해 줘.
+한 번 날린 기록이라는 점을 고려하고, 결과에 없는 숫자는 지어내지 마.
+```
+
+**프롬프트 5. 결론 검증하기**
+
+```
+네가 말한 평균 속력이 맞는지, 전진 구간의 거리와 시간을 넣어 계산 과정을 보여 줘.
+그리고 이 결론을 더 믿을 수 있으려면 다음 비행에서 무엇을 바꾸거나 더 기록해야 하는지
+두 가지만 알려 줘.
+```
+
+***AI와 함께** AI의 답은 검토할 초안입니다*
+
+*AI는 내가 붙여 넣은 값만 압니다. 파일 전체를 본 것처럼 말하거나 계산을 틀리게 하는 일도 있으므로, AI가 말한 숫자는 반드시 내 코드로 다시 계산해 확인합니다(1권 4-3). 기준을 정하고 결론을 내리는 일은 내가 합니다. 학교에서 정한 AI 이용 규칙을 따르고, 이름 같은 개인 정보는 프롬프트에 넣지 않습니다.*
+
+답이 마음에 들지 않으면 1권 표 4-5처럼 무엇이 문제인지 짚어 다시 요청합니다. 예를 들어 AI가 배우지 않은 함수를 썼다면 'groupby()와 dropna()만 써서 다시 써 줘'라고 조건을 더 분명히 합니다.
+
+### **■ 13\. 해 보기: 우리 모둠의 실기체 데이터 보고서**
+
+1. 예제 부록 2-1로 값 하나를 읽는 데 걸리는 시간을 적습니다.  
+2. 예제 부록 2-3의 번호를 1, 2, 3으로 바꾸어 가며 세 번 날립니다.  
+3. 예제 부록 2-4로 세 파일을 열어 표 부록 2-3의 다섯 항목을 점검합니다.  
+4. 예제 부록 2-5로 세 파일의 이상값을 걸러 내고, 몇 개를 걸렀는지 적습니다.  
+5. 예제 부록 2-6과 예제 부록 2-7로 그래프를 그리고 숫자를 구하여 아래 표를 채웁니다.  
+6. 예제 부록 2-8로 세 번을 견주고, 가장 크게 달랐던 항목과 그 까닭을 모둠에서 이야기합니다.  
+7. 프롬프트 4와 5로 AI에게 해석을 물은 뒤, AI의 결론과 우리 모둠의 결론이 어디서 같고 어디서 다른지 적습니다.  
+
+| 항목 | 1회 | 2회 | 3회 | 평균 | 가장 작은 값 ~ 가장 큰 값 |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| 걸러 낸 이상값 (개) |  |  |  |  |  |
+| 고도 평균 (cm) |  |  |  |  |  |
+| 고도 표준편차 (cm) |  |  |  |  |  |
+| 평균 속력 (cm/s) |  |  |  |  |  |
+| 옆으로 밀린 거리 (cm) |  |  |  |  |  |
+| 사용한 배터리 (%) |  |  |  |  |  |
+
+표 부록 2-7. 실기체 데이터 보고서
+
+### **더 해 보기**
+
+* set\_pitch()의 값을 20, 30, 40으로 바꾸어 날리고, 힘과 평균 속력의 관계를 그래프로 그려 봅니다. 힘이 두 배가 되면 속력도 두 배가 되는지 확인합니다.  
+* 배터리가 가득 찼을 때와 절반쯤 남았을 때 같은 비행을 하여 평균 속력과 고도 표준편차를 견주어 봅니다.  
+* 무늬가 있는 바닥과 무늬가 없는 바닥에서 같은 비행을 하고, 걸러 낸 이상값의 개수와 자로 잰 실제 이동 거리를 견주어 봅니다.  
+
+### **핵심 정리**
+
+* 실기체에서도 위치, 고도, 기울기, 배터리를 코드로 읽어 CSV 파일로 모을 수 있습니다. 움직이는 동안의 변화를 보려면 긴 동작을 1초짜리로 나누고 그 사이에 기록합니다.  
+* 모은 파일은 shape, describe(), isna()로 먼저 열어 보고, 표 부록 2-3으로 점검합니다.  
+* 이상값은 센서 오류 값과 혼자 튀는 값으로 나누어, 근거를 적은 기준으로 걸러 냅니다. 원본은 남기고 걸러 낸 결과를 따로 저장합니다.  
+* 꺾은선그래프와 이동평균으로 흐름을 보고, groupby()와 concat()으로 구간과 비행을 나누어 견줍니다. 실기체는 날릴 때마다 결과가 다르므로 평균과 범위를 함께 말합니다.  
+* 손으로 조종할 때는 코드가 스틱 값을 읽어 드론에 보내고, 그 사이 0.5초마다 기록합니다. x와 y를 짝지어 그리면 위에서 본 길이 됩니다.  
+
+### **이 부록에서 확인하지 못한 것**
+
+수집 예제(예제 부록 2-1~3)는 실기체로 실행해 본 결과가 아니라, 코드론에듀 라이브러리(codrone-edu 2.11)의 함수 이름과 쓰임을 확인하여 적은 것입니다. 손으로 조종하며 기록하는 예제 부록 2-9도 실기체로 실행하지 못했으며, 링크 상태의 조종기 스틱이 드론을 바로 움직이지 않는다는 점은 라이브러리 소스를 읽고 내린 판단입니다. 분석 예제(예제 부록 2-4~8, 10)는 실습 노트의 연습용 데이터로 끝까지 실행되는 것을 확인했습니다. 값 하나를 읽는 데 걸리는 시간, 1초에 몇 번까지 안정적으로 기록할 수 있는지, set\_pitch(30)으로 5초 동안 가는 거리는 기체와 라이브러리 판에 따라 다르며 여기에 적지 않았습니다. 수업 전에 선생님이 한 번 날려 이 세 가지를 먼저 확인해 두기를 권합니다.
+
+## **부록 3\. 코드론에듀 파이썬 함수 안내**
+
+실기체를 코드로 날릴 때 쓰는 코드론에듀 파이썬 라이브러리(codrone-edu)의 함수를 쓰임새별로 모았습니다. 이 라이브러리의 Drone에는 함수가 260개 넘게 들어 있지만, 대부분은 드론과 신호를 주고받는 데 쓰는 내부 함수입니다. 여기서는 수업과 탐구에 쓸 만한 함수만 골랐습니다.
+
+이 안내는 2026년 10월 29일에 공개된 codrone-edu 2.11을 기준으로 합니다. 2026년 12월에 설치한 라이브러리의 함수 이름, 인자, 기본값을 직접 확인해 정리했고, 설명은 라이브러리에 들어 있는 함수 설명과 제조사의 [코드론에듀 파이썬 함수 문서](https://docs.robolink.com/docs/CoDroneEDU/Python/Function-Documentation/)를 따랐습니다. 판이 바뀌면 함수가 늘거나 이름이 바뀔 수 있습니다.
+
+표의 '가상' 칸에 ○가 있는 함수는 가상 드론(drone\_sim)에도 같은 이름으로 들어 있습니다. 새 함수를 실기체에 쓰기 전에 가상 드론에서 먼저 실행해 볼 수 있다는 뜻입니다.
+
+### **■ 1\. 모든 프로그램의 기본 틀**
+
+실기체 프로그램은 거의 언제나 아래 틀 안에서 씁니다. 연결하고(pair), 날리고, 끝나면 반드시 연결을 닫습니다(close).
+
+**예제 부록 3-1. 실기체 프로그램의 기본 틀**
+```
+from codrone_edu.drone import *
+
+drone = Drone()
+drone.pair()                 # 조종기와 연결
+
+try:
+    drone.takeoff()          # 이륙
+    drone.hover(2)           # 2초 동안 제자리 비행
+    drone.land()             # 착륙
+finally:
+    drone.close()            # 오류가 나도 연결은 반드시 닫기
+```
+
+try 아래에서 오류가 나도 finally 아래의 drone.close()는 실행됩니다. 연결을 닫지 않고 셀을 다시 실행하면 조종기의 포트가 열린 채로 남아 pair()가 실패할 수 있습니다.
+
+### **■ 2\. 연결과 기본 비행**
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| Drone() | 드론 객체를 만듭니다. | ○ |
+| pair() | USB로 꽂은 조종기를 찾아 연결합니다. | ○ |
+| close() | 연결을 닫습니다. 프로그램 끝에 꼭 씁니다. | ○ |
+| takeoff() | 이륙합니다. 드론이 이륙 상태가 된 뒤 4초를 더 기다렸다가 다음 줄로 넘어갑니다. | ○ |
+| land() | 천천히 착륙합니다. | ○ |
+| hover(초) | 정한 시간(초) 동안 제자리에서 떠 있습니다. | ○ |
+| emergency\_stop() | 모든 모터를 곧바로 멈춥니다. 공중이라면 그대로 떨어집니다. | ○ |
+
+표 부록 3-1. 연결과 기본 비행
+
+### **■ 3\. 거리와 각도로 움직이기**
+
+드론이 스스로 위치를 재면서 정한 거리만큼 움직입니다. 거리와 속도를 숫자로 정하므로 결과를 예측하기 쉽습니다.
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| move\_forward(거리, units="cm", speed=0.5) | 앞으로 갑니다. units는 "cm", "m", "in", "ft", speed는 초속(m/s)이며 최대 2입니다. | ○ |
+| move\_backward(), move\_left(), move\_right() | 뒤, 왼쪽, 오른쪽으로 갑니다. 인자는 move\_forward()와 같습니다. | ○ |
+| move\_upward(), move\_downward() | 위, 아래로 갑니다. 인자는 move\_forward()와 같습니다. |  |
+| move\_distance(x, y, z, 속도) | 앞뒤(x), 좌우(y), 위아래(z)로 동시에 움직입니다. 거리는 m, 속도는 m/s입니다. | ○ |
+| turn\_left(각도), turn\_right(각도) | 왼쪽, 오른쪽으로 정한 각도만큼 돕니다. 기본값은 90도입니다. | ○ |
+| turn\_degree(각도, timeout=3) | 처음 바라본 방향을 기준으로 정한 각도를 바라보게 돕니다. 양수는 오른쪽, 음수는 왼쪽이며 −180\~180을 씁니다. | ○ |
+| flip(direction="back") | 공중제비를 돕니다. "front", "back", "left", "right"를 씁니다. 배터리가 50 % 미만이면 경고만 하고 돌지 않습니다. | ○ |
+
+표 부록 3-2. 거리와 각도로 움직이는 함수
+
+### **■ 4\. 힘과 시간으로 움직이기**
+
+조종기의 스틱을 미는 것처럼 힘(−100\~100)을 정해 두고, 정한 시간만큼 그 힘으로 날립니다. 거리 대신 힘을 정하므로 같은 코드라도 배터리나 바닥에 따라 간 거리가 달라집니다. 부록 2에서 손으로 조종하며 기록할 때도 이 함수들을 씁니다.
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| set\_roll(힘) | 좌우 기울기. 양수는 오른쪽, 음수는 왼쪽입니다. | ○ |
+| set\_pitch(힘) | 앞뒤 기울기. 양수는 앞, 음수는 뒤입니다. | ○ |
+| set\_yaw(힘) | 제자리 회전 | ○ |
+| set\_throttle(힘) | 오르내리기. 양수는 위, 음수는 아래입니다. | ○ |
+| move(초) | 위의 네 값으로 정한 시간 동안 움직입니다. 초를 적지 않으면 값을 한 번만 보냅니다. | ○ |
+| reset\_move\_values() | 네 값을 모두 0으로 되돌립니다. | ○ |
+| get\_move\_values() | 지금 정해 둔 네 값을 리스트로 돌려줍니다. | ○ |
+| go(방향, power=50, duration=1) | "forward", "backward", "left", "right", "up", "down" 쪽으로 정한 힘(0\~100)과 시간(초)만큼 갑니다. |  |
+| turn(power=50, seconds=None) | 정한 힘(−100\~100)과 시간(초)만큼 제자리에서 돕니다. |  |
+
+표 부록 3-3. 힘과 시간으로 움직이는 함수
+
+***짚고 가기** set\_pitch()만으로는 움직이지 않습니다*
+
+*set\_로 시작하는 함수는 값을 정해 두기만 합니다. 드론에 실제로 보내는 것은 move()입니다. 그래서 set\_pitch(30) 다음에 move(1)을 써야 1초 동안 앞으로 갑니다. 다음 동작 전에는 reset\_move\_values()로 값을 0으로 되돌려 두는 것이 안전합니다.*
+
+### **■ 5\. 정해진 모양으로 날기**
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| square(speed=60, seconds=1, direction=1) | 정사각형을 그리며 납니다. seconds는 한 변을 나는 시간입니다. | ○ |
+| triangle(speed=60, seconds=1, direction=1) | 삼각형을 그리며 납니다. | ○ |
+| circle(speed=75, direction=1) | 원을 그리며 돕니다. | ○ |
+| sway(speed=30, seconds=2, direction=1) | 좌우로 두 번 흔들며 납니다. |  |
+| spiral(speed=50, seconds=5, direction=1) | 아래로 내려가며 나선을 그립니다. |  |
+
+표 부록 3-4. 정해진 모양으로 나는 함수. speed는 0\~100, direction은 1 또는 −1로 방향을 정한다
+
+### **■ 6\. 센서 값 읽기**
+
+드론이 잰 값을 읽어 돌려줍니다. 데이터를 모을 때(부록 2) 가장 많이 쓰는 함수들입니다. 거리와 위치 함수는 unit 인자로 단위를 바꿀 수 있으며("cm", "mm", "m", "in"), 적지 않으면 cm입니다.
+
+| 함수 | 돌려주는 값 | 가상 |
+| :---- | :---- | :---- |
+| get\_battery() | 배터리 잔량(%). 정수로만 돌려줍니다. | ○ |
+| get\_height() | 바닥에서의 높이(cm) | ○ |
+| get\_front\_range() | 앞에 있는 물체까지의 거리(cm) | ○ |
+| get\_bottom\_range() | 아래 바닥까지의 거리(cm) | ○ |
+| get\_pos\_x(), get\_pos\_y(), get\_pos\_z() | 이륙한 곳을 0으로 한 위치(cm). 바닥 무늬로 계산한 추정값입니다. | ○ |
+| get\_angle\_x(), get\_angle\_y(), get\_angle\_z() | 좌우 기울기, 앞뒤 기울기, 바라보는 방향(도) | ○ |
+| get\_accel\_x(), get\_accel\_y(), get\_accel\_z() | 세 방향의 가속도 |  |
+| get\_angular\_speed\_x(), …\_y(), …\_z() | 세 방향으로 도는 빠르기(각속도) |  |
+| get\_drone\_temperature(unit="C") | 드론 안의 온도. "C", "F", "K"를 씁니다. | ○ |
+| get\_pressure(unit="Pa") | 기압(Pa) | ○ |
+| get\_flight\_state() | 비행 상태. Ready(대기), TakeOff(이륙), Flight(비행), Landing(착륙) 같은 값입니다. | ○ |
+| get\_movement\_state() | 움직임 상태. Ready, Hovering(제자리), Moving(이동) 같은 값입니다. |  |
+
+표 부록 3-5. 센서 값을 읽는 함수
+
+***짚고 가기** 999는 '아주 멀다'가 아닙니다*
+
+*거리 센서가 잴 수 있는 범위를 벗어나면 앞 거리는 999, 높이와 아래 거리는 999.9가 돌아옵니다. 오류가 나면 0이나 음수가 돌아오기도 합니다. 이런 값은 실제 거리가 아니라 '잴 수 없었다'는 표시이므로, 분석하기 전에 걸러 냅니다. 자세한 범위는 부록 2의 표를 봅니다.*
+
+### **■ 7\. 앞을 보고 판단하기**
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| detect\_wall(distance=50) | 앞 거리가 distance(cm)보다 가까우면 True, 아니면 False를 돌려줍니다. | ○ |
+| keep\_distance(timeout=2, distance=50) | timeout(초) 동안 앞 물체와 distance(cm)를 유지하도록 앞뒤로 움직입니다. | ○ |
+| avoid\_wall(timeout=2, distance=70) | timeout(초) 동안 앞으로 가다가 앞 물체와 distance(cm)가 되면 멈춥니다. | ○ |
+
+표 부록 3-6. 앞 거리 센서로 판단하는 함수
+
+detect\_wall()의 라이브러리 설명에는 거리가 '밀리미터'라고 적혀 있지만, 실제 코드는 cm로 잰 앞 거리와 견줍니다. 설명과 코드가 다를 때는 코드가 실제로 하는 일을 따릅니다.
+
+### **■ 8\. 색 읽기**
+
+드론 아래쪽의 앞과 뒤에 바닥 색을 읽는 센서가 하나씩 있습니다.
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| get\_colors(kind="name") | 앞, 뒤 두 센서의 색을 리스트로 돌려줍니다. kind는 "name"(색 이름), "hsv", "hsl", "rgb"입니다. | ○ |
+| get\_front\_color(), get\_back\_color() | 앞 센서, 뒤 센서의 색만 돌려줍니다. | ○ |
+| new\_color\_data(이름, 데이터, 폴더) | 내가 모은 색 데이터(HSV 값 목록)를 '이름.txt' 파일로 폴더에 저장합니다. |  |
+| load\_color\_data(폴더) | 저장한 색 데이터로 색 구분 모델을 준비합니다. 폴더를 적지 않으면 라이브러리에 든 기본 데이터를 씁니다. |  |
+| predict\_colors(색 데이터) | 준비한 모델로 색을 맞힙니다. |  |
+
+표 부록 3-7. 색 센서 함수
+
+### **■ 9\. 조종기 읽기와 쓰기**
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| get\_left\_joystick\_x(), get\_left\_joystick\_y() | 왼쪽 스틱의 좌우, 위아래 값(−100\~100, 가운데가 0) |  |
+| get\_right\_joystick\_x(), get\_right\_joystick\_y() | 오른쪽 스틱의 좌우, 위아래 값(−100\~100, 가운데가 0) |  |
+| l1\_pressed(), l2\_pressed(), r1\_pressed(), r2\_pressed() | 그 단추를 누르고 있으면 True | |
+| h\_pressed(), p\_pressed(), s\_pressed(), power\_pressed() | 그 단추를 누르고 있으면 True | H만 ○ |
+| up\_arrow\_pressed(), down\_…, left\_…, right\_arrow\_pressed() | 방향 단추를 누르고 있으면 True | ○ |
+| controller\_buzzer(음, 시간) | 조종기에서 소리를 냅니다. 시간은 밀리초(ms)입니다. | ○ |
+| set\_controller\_LED(r, g, b, 밝기), controller\_LED\_off() | 조종기 불빛의 색을 바꾸고, 끕니다. | ○ |
+| controller\_clear\_screen() | 조종기 화면을 지웁니다. |  |
+| controller\_create\_canvas(), controller\_draw\_string(x, y, 글, 캔버스), controller\_draw\_canvas(캔버스) | 캔버스를 만들어 글이나 그림을 그린 뒤 조종기 화면에 띄웁니다. |  |
+
+표 부록 3-8. 조종기 함수
+
+### **■ 10\. 빛과 소리**
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| set\_drone\_LED(r, g, b, 밝기) | 드론 불빛의 색을 바꿉니다. 네 값 모두 0\~255입니다. | ○ |
+| set\_drone\_LED\_mode(r, g, b, 모드, 빠르기) | 깜빡이기 같은 방식으로 불빛을 켭니다. 빠르기는 1\~10입니다. |  |
+| drone\_LED\_off() | 드론 불빛을 끕니다. | ○ |
+| drone\_buzzer(음, 시간) | 드론에서 소리를 냅니다. 음은 Note.C4 같은 음 이름이나 진동수(Hz) 정수, 시간은 밀리초(ms)입니다. | ○ |
+| start\_drone\_buzzer(음), stop\_drone\_buzzer() | 소리를 계속 내다가 멈춥니다. |  |
+
+표 부록 3-9. 빛과 소리 함수
+
+### **■ 11\. 보정과 설정**
+
+| 함수 | 하는 일 | 가상 |
+| :---- | :---- | :---- |
+| set\_trim(roll, pitch) | 드론이 한쪽으로 흐를 때 좌우, 앞뒤 기울기를 미세하게 보정합니다(−100\~100). | ○ |
+| get\_trim(), reset\_trim() | 지금의 보정값을 읽고, 0으로 되돌립니다. | ○ |
+| reset\_gyro() | 기울기 센서를 다시 맞춥니다. 실행하는 동안 드론을 평평한 바닥에 가만히 둡니다. |  |
+| speed\_change(speed\_level=1) | 비행 빠르기 단계를 1\~3으로 바꿉니다. 3이 가장 빠릅니다. |  |
+
+표 부록 3-10. 보정과 설정 함수
+
+### **■ 12\. 함수를 직접 찾아보는 방법**
+
+이 표에 없는 함수가 궁금하거나, AI가 알려 준 함수가 진짜 있는지 확인하고 싶을 때는 라이브러리에 직접 물어봅니다.
+
+**예제 부록 3-2. 함수 목록과 설명 찾아보기**
+```
+from codrone_edu.drone import *
+
+이름들 = [이름 for 이름 in dir(Drone) if not 이름.startswith("_")]
+print(len(이름들), "개")
+print([이름 for 이름 in 이름들 if 이름.startswith("get_pos")])
+
+help(Drone.move_forward)      # 인자와 설명 보기
+```
+
+실행 결과  
+263 개  
+\['get\_pos\_x', 'get\_pos\_y', 'get\_pos\_z', 'get\_position\_data'\]  
+Help on function move\_forward in module codrone\_edu.drone:  
+move\_forward(self, distance, units='cm', speed=0.5)  
+(이하 설명 생략)
+
+드론을 연결하지 않아도 실행됩니다. 목록에 없는 이름이라면 그 함수는 이 판의 라이브러리에 없습니다. 예를 들어 AI가 자주 지어내는 drone.rotate()나 drone.fly\_to()는 목록에 없습니다.
+
+***짚고 가기** 이름이 바뀐 함수*
+
+*get\_x\_angle()처럼 예전 판에서 쓰던 이름은 아직 실행되지만, 실행하면 '곧 없어질 함수이니 get\_angle\_x()를 쓰라'는 노란 경고가 나옵니다. 인터넷의 예전 예제를 가져다 쓸 때 이런 경고가 보이면 새 이름으로 바꿉니다.*
 
 [image1]: <data:image/png;base64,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IiKiwGEBRERERIHDAoiIiIgChwUQERERBQ4LoDz26KOPinPOOUfceuut4pFHHhHnn3++OO+88+zZRKlSpUTRokXFU089Jee58cYbxU8//WTM07t3b1GtWjXRpUsXcf3114vBgwcb0/2ifv364oILLpB5N2rUyJ4smjdvLqddccUVoly5ck67//77jfkwj8oXj/2cL9YvVL6ff/65s32bNm3qbF9bpORrw7peeumlxrZEO3z4sDPP/PnzRZkyZUSnTp3E3XffLf8Xfv/9d+1VIldycrK47LLLRJs2bUSzZs3kex//n9Ho3HPPdW3nDh06ONNPnTolWrRoIe644w7x/PPPiyuvvFLMmjVLewX/+vTTT53/YzQvr7/+upyG/9Gbb77ZNV9qaqq46aabxF/+8hfx8MMPi+LFi8v/Dby231SpUiXDfPH/ibi9vcePH+/Mo+f79NNP+zpfL+6sKaywM3zzzTed52vXrpUF0G+//abNJeSH4po1a+TjSZMmyTde586dnembNm2SsZMnT8rnJ06ckM9TUlKcefwiJiZG/O1vfwtZEKDQwbSMPgCR71133eXkiwLSz/m2atUqZL533nmn5/bVRVK+NqznqlWr7LDj+PHj4uKLLxZ79uxxYlhm6tSp2lyRCwUdPgCUadOmubZvtEBBk5E5c+YYueNLXOHChcWRI0e0ufzpq6++kvutW265xXP77dixQxaA+MCHP/74Q+7L1q9f78zTrVs3uawqEjZs2CAKFiwobrvtNmcev0CuGeW7f/9+z7gukvL1knF2lGt79+61Q6Jx48bis88+c57jHw/fmnS4BDmqaeW5555zvRnx/OWXXzZifhKqIKhevbooUaKEHTYg348//th5/uGHH/o6361bt4bMF3Gv7YvCQIm0fHVYz//85z922DFjxgzXexcFIXoJIt327dtlbuj50f31r38Vv/76qxGLBjVr1rRDBhQEBQoUMGL4+0ycONGI+VnPnj1d71fAFx3Ek5KSnBh6Otq3b+88R+9HxYoVneeAXn2v1/OLUPnif9orrovEfHWRsZZRBlX3ggULnOexsbGubmIc7tLfRPgGjW52XbFixTL9RnY2hSoIKlSoIK699lo7bEC+p0+fdp6jt8jP+WZWAHltXxwWUiItXx3yQ1d4KPib2DtE1Qv4/fffG/FIExcXJ/OYPn26EceH5dy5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5XTp0kU+tg9T2Zo3by7KlStnxCZNmiQPnYWSVwWQDuOAVq5caYcddgGkoLcoKy2rMiqApk+fLqd/8cUX9iQiyoHs7ymIiDS4Pk3p0qXlWV/64TAvvXr1cp1xhStCo9cFV1b2kh8FEMYhderUyQ47cHo7Lmh48OBBI47fn1lDgZhVGRVAuBUHXgvFGhHlXvb3FEREmnfffVd+cONUb3XaeCjz5s3zLFAQwy0oVBGEgdVDhgyRj3NTAGEsUuXKlcXGjRu1udwyK4ByA4fVsgrjfI4cOWKHJYxJqlq1qh0mohxy74mIiLIB44BKlSrlWdjY9u7d6zkfru2DOAYKY4zQBRdcIIoUKSKn5aYAUoOVn332WW0uN78UQKHgTDf0suG2G0QUHu49ERFRNtWvX991aCuUCRMmyFPO8wuu8ty+fXs7bMDhO4xNyqzh7LDsCkcB1LlzZ1GmTJksXUuIiLKGBRAR5Yq6FxYOgWUFTj/v37+/Hc4zWLdNmzbZ4Xyjn8qeU7gAYmxsrB0molxgAUREOYJDXziV/Prrr156Y14AAAGISURBVJeHrDCYOatw4UN7QHFeGDZsmBg9erQdjjg4xBhqbBAR5QwLICLKEVzXBr0SmQ18JiLyIxZAREREFDgsgIiIiChwWAARERFR4LAAIiIiosBhAURERESBwwKIiIiIAocFEBEREQUOCyAiIiIKHBZAREREFDgsgIiIiChwWAARERFR4LAAIiIiosBhAURERESBwwKIiIiIAocFEBEREQUOCyAiIiIKHBZAREREFDgsgIiIiChwWAARERFR4LAAIiIiosBhAURERESBwwKIiIiIAocFEBEREQUOCyAiIiIKHBZAREREFDgsgIiIiChwWAARERFR4LAAIiIiosBhAURERESBwwKIiIiIAocFEBEREQUOCyAiIiIKHBZAREREFDgsgIiIiChwWAARERFR4LAAIiIiosBhAURERESBwwKIiIiIAocFEBEREQUOCyAiIiIKHBZAREREFDgsgIiIiChwWAARERFR4LAAIiIiosBhAURERESBwwKIiIiIAocFEBEREQXO/wEkFkyG9GltWQAAAABJRU5ErkJggg==>
 
