@@ -9,11 +9,11 @@
 ├─ README.md          ← 지금 읽는 파일
 ├─ requirements.txt   ← 설치할 라이브러리 목록
 ├─ 1권/               ← AI 드론 데이터 코딩
-│   ├─ 실습/          ← 단원별 실습 노트 (AI드론데이터코딩_1~4단원_실습.ipynb, 부록7_실습.ipynb)
+│   ├─ 실습/          ← 단원별 실습 노트 (AI드론데이터코딩_1~4단원_실습.ipynb, 부록1_실습.ipynb)
 │   ├─ 저장/          ← 노트가 만든 파일(그래프, CSV, 지도)이 저장되는 곳
-│   └─ data/          ← 수업에 쓰는 실제 데이터(드론 민원, 비행 기록, 부록 7의 titanic.xls 등)
+│   └─ data/          ← 수업에 쓰는 실제 데이터(드론 민원, 비행 기록, 부록 1의 titanic.xls 등)
 └─ 2권/               ← AI 드론 지능형 제어
-    ├─ 실습/          ← 단원별 실습 노트 (AI드론지능형제어_1~4단원_실습.ipynb, 부록6_실습.ipynb)
+    ├─ 실습/          ← 단원별 실습 노트 (AI드론지능형제어_1~4단원_실습.ipynb, 부록2·부록8_실습.ipynb, 가상 군집 모듈 swarm_sim.py)
     ├─ 저장/
     └─ data/
 ```
@@ -22,15 +22,15 @@
 
 ## 처음 한 번만: 설치
 
-1. 파이썬 3.11을 설치합니다(python.org). 3.12 이상에서 `pkg_resources` 오류가 나면 `pip install setuptools`를 실행합니다.
-2. 파이참을 설치하고, 파일(File) → 열기(Open)로 이 `학생용` 폴더를 엽니다.
+1. 파이참을 설치합니다. 파이썬은 따로 설치하지 않아도 됩니다.
+2. 파이참의 파일 → 새 프로젝트…에서 위치를 이 `학생용` 폴더로, 인터프리터 타입을 프로젝트 vnv로, Python 버전을 3.13으로 정하고 생성 → 기존 소스에서 생성을 누릅니다. 컴퓨터에 없는 파이썬은 파이참이 내려받아 설치합니다(자세한 화면은 1권 교재 '실습 준비').
 3. 파이참 아래쪽 **터미널(Terminal)** 에 다음 한 줄을 입력합니다.
 
 ```
-pip install jupyter codrone-sim font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
+pip install jupyter codrone-sim codrone-edu font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
 ```
 
-`pip install -r requirements.txt`로 설치해도 같습니다. 실기체(코드론에듀)를 날릴 때는 `pip install codrone-edu`를 더 설치합니다.
+`pip install -r requirements.txt`로 설치해도 같습니다. 실기체용 codrone-edu도 이 한 줄에 들어 있습니다.
 
 | 설치하는 이름 | 코드에서 불러오는 이름 | 하는 일 |
 |---|---|---|
@@ -38,6 +38,8 @@ pip install jupyter codrone-sim font-setup pandas openpyxl xlrd matplotlib foliu
 | font-setup | `import font_setup` | 그래프 한글 글꼴 |
 | codrone-edu | `from codrone_edu.drone import *` | 실기체 드론 |
 | scikit-learn | `import sklearn` | 기계학습 |
+
+2권 부록 8(군집 비행)에서 **실기체 여러 대**를 주피터 노트로 날릴 때만 `pip install nest-asyncio`를 한 번 더 입력합니다. 가상 군집(`from swarm_sim import *`)은 따로 설치하지 않습니다. `2권/실습/swarm_sim.py` 파일을 지우거나 옮기지 않습니다.
 
 ## 수업 시간에
 

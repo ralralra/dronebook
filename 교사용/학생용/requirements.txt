@@ -1,5 +1,6 @@
 jupyter
 codrone-sim
+codrone-edu
 font-setup
 pandas
 openpyxl
