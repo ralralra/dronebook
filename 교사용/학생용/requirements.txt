@@ -3,6 +3,7 @@ codrone-sim
 font-setup
 pandas
 openpyxl
+xlrd
 matplotlib
 folium
 scikit-learn

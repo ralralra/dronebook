@@ -13,5 +13,5 @@
 라이브러리 설치(처음 한 번):
 
 ```
-pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium scikit-learn
+pip install jupyter codrone-sim font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
 ```

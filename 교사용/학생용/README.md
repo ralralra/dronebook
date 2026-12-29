@@ -9,9 +9,9 @@
 ├─ README.md          ← 지금 읽는 파일
 ├─ requirements.txt   ← 설치할 라이브러리 목록
 ├─ 1권/               ← AI 드론 데이터 코딩
-│   ├─ 실습/          ← 단원별 실습 노트 (AI드론데이터코딩_1~4단원_실습.ipynb)
+│   ├─ 실습/          ← 단원별 실습 노트 (AI드론데이터코딩_1~4단원_실습.ipynb, 부록7_실습.ipynb)
 │   ├─ 저장/          ← 노트가 만든 파일(그래프, CSV, 지도)이 저장되는 곳
-│   └─ data/          ← 수업에 쓰는 실제 데이터(드론 민원, 비행 기록 등)
+│   └─ data/          ← 수업에 쓰는 실제 데이터(드론 민원, 비행 기록, 부록 7의 titanic.xls 등)
 └─ 2권/               ← AI 드론 지능형 제어
     ├─ 실습/          ← 단원별 실습 노트 (AI드론지능형제어_1~4단원_실습.ipynb, 부록6_실습.ipynb)
     ├─ 저장/
@@ -27,7 +27,7 @@
 3. 파이참 아래쪽 **터미널(Terminal)** 에 다음 한 줄을 입력합니다.
 
 ```
-pip install jupyter codrone-sim font-setup pandas openpyxl matplotlib folium scikit-learn
+pip install jupyter codrone-sim font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
 ```
 
 `pip install -r requirements.txt`로 설치해도 같습니다. 실기체(코드론에듀)를 날릴 때는 `pip install codrone-edu`를 더 설치합니다.
