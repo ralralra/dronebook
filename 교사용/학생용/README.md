@@ -13,7 +13,7 @@
 │   ├─ 저장/          ← 노트가 만든 파일(그래프, CSV, 지도)이 저장되는 곳
 │   └─ data/          ← 수업에 쓰는 실제 데이터(드론 민원, 비행 기록, 부록 1의 titanic.xls 등)
 └─ 2권/               ← AI 드론 지능형 제어
-    ├─ 실습/          ← 단원별 실습 노트 (AI드론지능형제어_1~4단원_실습.ipynb, 부록2_실습.ipynb)
+    ├─ 실습/          ← 단원별 실습 노트 (AI드론지능형제어_1~4단원_실습.ipynb, 부록2·부록8_실습.ipynb, 가상 군집 모듈 swarm_sim.py)
     ├─ 저장/
     └─ data/
 ```
@@ -38,6 +38,8 @@ pip install jupyter codrone-sim codrone-edu font-setup pandas openpyxl xlrd matp
 | font-setup | `import font_setup` | 그래프 한글 글꼴 |
 | codrone-edu | `from codrone_edu.drone import *` | 실기체 드론 |
 | scikit-learn | `import sklearn` | 기계학습 |
+
+2권 부록 8(군집 비행)에서 **실기체 여러 대**를 주피터 노트로 날릴 때만 `pip install nest-asyncio`를 한 번 더 입력합니다. 가상 군집(`from swarm_sim import *`)은 따로 설치하지 않습니다. `2권/실습/swarm_sim.py` 파일을 지우거나 옮기지 않습니다.
 
 ## 수업 시간에
 
