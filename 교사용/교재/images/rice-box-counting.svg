@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660">
+<rect width="960" height="660" fill="#ffffff"/>
+<path d="M90 140 L120 100 H840 L870 140" fill="#ead9b8" stroke="#5d4937" stroke-width="4"/>
+<rect x="90" y="140" width="780" height="460" rx="18" fill="#fff9eb" stroke="#5d4937" stroke-width="4"/>
+<rect x="367" y="36" width="226" height="92" rx="14" fill="#fff" stroke="#5d4937" stroke-width="4"/>
+<text x="480" y="99" text-anchor="middle" font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="46" font-weight="700" fill="#352b24">쌀통</text>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="36" font-weight="600" text-anchor="middle" fill="#352b24">
+<text x="146" y="203">쌀</text>
+<text x="222" y="206">씰</text>
+<text x="287" y="210">쌀</text>
+<text x="369" y="210">씰</text>
+<text x="445" y="206">쌀</text>
+<text x="511" y="204">쌀</text>
+<text x="588" y="202">쌀</text>
+<text x="672" y="211">쌀</text>
+<text x="740" y="203">쌀</text>
+<text x="820" y="208">쌀</text>
+<text x="139" y="274">쌀</text>
+<text x="220" y="273">쌀</text>
+<text x="286" y="277">쌀</text>
+<text x="363" y="275">쌀</text>
+<text x="442" y="276">쌀</text>
+<text x="522" y="270">씰</text>
+<text x="593" y="271">씰</text>
+<text x="664" y="271">쌀</text>
+<text x="745" y="271">쌀</text>
+<text x="813" y="273">쌀</text>
+<text x="140" y="340">쌀</text>
+<text x="221" y="340">씰</text>
+<text x="292" y="338">씰</text>
+<text x="367" y="347">쌀</text>
+<text x="447" y="346">쌀</text>
+<text x="514" y="343">씰</text>
+<text x="594" y="345">씰</text>
+<text x="670" y="347">씰</text>
+<text x="735" y="339">쌀</text>
+<text x="817" y="340">쌀</text>
+<text x="147" y="415">쌀</text>
+<text x="221" y="413">씰</text>
+<text x="297" y="406">쌀</text>
+<text x="364" y="413">쌀</text>
+<text x="447" y="413">쌀</text>
+<text x="515" y="409">씰</text>
+<text x="585" y="407">쌀</text>
+<text x="666" y="415">쌀</text>
+<text x="739" y="413">쌀</text>
+<text x="812" y="406">씰</text>
+<text x="137" y="475">쌀</text>
+<text x="219" y="483">쌀</text>
+<text x="285" y="483">씰</text>
+<text x="363" y="477">쌀</text>
+<text x="439" y="476">쌀</text>
+<text x="518" y="481">씰</text>
+<text x="593" y="482">씰</text>
+<text x="668" y="482">쌀</text>
+<text x="741" y="477">씰</text>
+<text x="818" y="477">쌀</text>
+<text x="146" y="551">씰</text>
+<text x="217" y="546">쌀</text>
+<text x="296" y="549">씰</text>
+<text x="365" y="544">씰</text>
+<text x="440" y="543">씰</text>
+<text x="518" y="547">씰</text>
+<text x="596" y="545">씰</text>
+<text x="664" y="548">씰</text>
+<text x="744" y="544">씰</text>
+<text x="810" y="552">쌀</text>
+</g>
+</svg>
