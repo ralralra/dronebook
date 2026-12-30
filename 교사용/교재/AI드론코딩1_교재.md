@@ -399,7 +399,7 @@ drone.close()
 
 각 단계의 화면과 자주 만나는 오류는 '실습 준비. 파이참과 주피터 노트 준비하기'에 정리했습니다.
 
-   ***짚고 가기** 파이썬 3.11 이하만 써야 하나요?*
+   ***짚고 가기** 파이썬 3.13 만 써야 하나요?*
 
    *아닙니다. 예전 코드론에듀 라이브러리는 파이썬 3.12 이상에서 No Module named 'pkg\_resources' 오류가 나서 3.11 이하를 권했지만, 이 문제는 codrone-edu 2.0(2024년 11월)에서 고쳐졌습니다. 지금의 codrone-edu 2.11은 3.13에서 setuptools 없이 작동합니다.*
 
@@ -411,7 +411,7 @@ drone.close()
 pip install jupyter codrone-sim codrone-edu font-setup pandas openpyxl xlrd matplotlib folium scikit-learn
 ```
 
-설치하는 이름과 코드에서 불러오는 이름이 조금 다릅니다. codrone-sim은 가상 드론으로, 코드에서는 from drone\_sim import \*로 불러옵니다. font-setup은 그래프의 한글이 깨지지 않게 해 주는 모듈로, import font\_setup으로 불러옵니다. codrone-edu는 1-5에서 실기체를 날릴 때 쓰고, 나머지는 Ⅱ단원부터 쓰는 표·엑셀·그래프·지도·인공지능 라이브러리입니다. 터미널 대신 오른쪽 줄의 Python 패키지 창에서 하나씩 검색해 설치해도 됩니다.
+설치하는 이름과 코드에서 불러오는 이름이 조금 다릅니다. **codrone-sim**은 가상 드론으로, 코드에서는` from drone_sim import *`로 불러옵니다. **font-setup**은 그래프의 한글이 깨지지 않게 해 주는 모듈로, `import font_setup`으로 불러옵니다. **codrone-edu**는 1-5에서 실기체를 날릴 때 쓰고, 나머지는 Ⅱ단원부터 쓰는 표·엑셀·그래프·지도·인공지능 라이브러리입니다. 터미널 대신 오른쪽 줄의 Python 패키지 창에서 하나씩 검색해 설치해도 됩니다.
 
 학생용 폴더 안의 1권 폴더에는 폴더가 세 개 있습니다.
 
@@ -426,8 +426,8 @@ pip install jupyter codrone-sim codrone-edu font-setup pandas openpyxl xlrd matp
 3. 맨 위의 '설치 확인 셀'을 실행합니다. 오류 없이 지나가면 준비가 끝난 것입니다.
 
 ```
-from drone\_sim import \*     \# 가상 드론  
-import font\_setup            \# 그래프 한글 글꼴
+from drone_sim import *     # 가상 드론  
+import font_setup            # 그래프 한글 글꼴
 ```
 
 새 노트가 필요하면 실습 폴더를 마우스 오른쪽 단추로 누르고 New → Jupyter Notebook을 고릅니다.
@@ -438,7 +438,7 @@ drone\_sim은 가상 드론입니다. 실제 기체가 없어도 프로그램이
 
 *설치 확인 셀에서 ModuleNotFoundError: No module named 'drone\_sim'이 나오면 'drone\_sim이라는 모듈을 찾지 못했다'는 뜻입니다. 터미널에서 pip 명령을 다시 실행했는지 확인합니다. 그래도 같다면 오른쪽 아래의 버전 표시가 이 프로젝트의 .venv인지 확인한 뒤, Python 패키지 창에서 codrone-sim을 검색해 설치합니다.*
 
-*노트를 닫았다가 다시 열면 설치한 라이브러리와 저장한 파일은 그대로 있습니다. 다만 변수는 지워지므로, 맨 위 셀부터 차례로 다시 실행합니다.*
+*노트를 닫았다가 다시 열면 설치한 라이브러리와 저장한 파일은 그대로 있습니다. 다만 **변수**는 지워지므로, 맨 위 셀부터* **차례로 다시 실행합니다.** 
 
 #### **◆ 기초 다지기 1. 셀 실행과 print()**
 
@@ -501,12 +501,12 @@ print("야옹! 나는 파이썬 고양이")
 
 **예제 1-1. 가상 드론에 연결하기**
 ```
-from drone\_sim import \*        \# 가상 드론 불러오기
+from drone_sim import *       # 가상 드론 불러오기
 
-drone \= Drone()                \# 드론 객체 만들기  
-drone.pair()                   \# 연결하기  
-print("배터리 잔량:", drone.get\_battery(), "%")  
-drone.close()                  \# 연결 닫기
+drone = Drone()                # 드론 객체 만들기  
+drone.pair()                   # 연결하기  
+print("배터리 잔량:", drone.get_battery(), "%")  
+drone.close()                  # 연결 닫기
 ```
 
 실행 결과
@@ -646,8 +646,8 @@ print(name + "은(는)", food + "을(를) 먹고", hobby + " 하러 갑니다")
 
 **예제 1-2. 변수에 값 저장하기**
 ```
-battery \= 87     \# 배터리 잔량  
-height \= 120     \# 높이  
+battery = 87     # 배터리 잔량  
+height = 120     # 높이  
 print(battery)  
 print(height)
 ```
@@ -760,15 +760,15 @@ print("드론 " * 4)
 **예제 1-3. 여러 자료형으로 드론 정보 저장하기**
 ```
 
-name \= "드론-1호"     \# 문자열  
-battery \= 87          \# 정수  
-speed \= 1.5           \# 실수  
-is\_flying \= True      \# 논리형
+name = "드론-1호"     # 문자열  
+battery = 87          # 정수  
+speed = 1.5           # 실수  
+is_flying = True      # 논리형
 
 print(type(name))  
 print(type(battery))  
 print(type(speed))  
-print(type(is\_flying))
+print(type(is_flying))
 ```
 
 실행 결과
@@ -856,12 +856,12 @@ print("10년 뒤에는 " + str(age + 10) + "살")
 **예제 1-4. 형 변환**
 ```
 
-battery\_text \= "87"              \# 글자 87  
-battery \= int(battery\_text)       \# 숫자로 바꾸기  
-print(battery \+ 5\)
+battery_text = "87"              # 글자 87  
+battery = int(battery_text)       # 숫자로 바꾸기  
+print(battery + 5)
 
-height \= 120  
-print("고도: " \+ str(height) \+ " cm")   \# 숫자를 글자로 바꿔 이어 붙이기
+height = 120  
+print("고도: " + str(height) + " cm")   # 숫자를 글자로 바꿔 이어 붙이기
 ```
 
 실행 결과
@@ -949,22 +949,22 @@ print("+" + "-" * 24 + "+")
 **예제 1-5. 드론 상태 표시판**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()
 
-name \= "드론-1호"  
-battery \= drone.get\_battery()  
-height \= drone.get\_height()  
-is\_flying \= False
+name = "드론-1호"  
+battery = drone.get_battery()  
+height = drone.get_height()  
+is_flying = False
 
-print("=" \* 28\)  
+print("=" * 28)  
 print(f" 기체 이름 : {name}")  
 print(f" 배터리    : {battery} %")  
 print(f" 높이      : {height} cm")  
-print(f" 비행 중   : {is\_flying}")  
-print("=" \* 28\)  
+print(f" 비행 중   : {is_flying}")  
+print("=" * 28)  
 drone.close()
 ```
 
@@ -1120,16 +1120,16 @@ print("하루 8시간씩 잤다면 잠든 시간은 약", hours // 3, "시간")
 **예제 1-6. 비행 시간과 배터리 소모량 계산**
 ```
 
-distance \= 300                         \# 비행 거리(cm)  
-speed \= 50                             \# 속도(cm/s)  
-flight\_min \= 7.5                       \# 한 번 충전으로 나는 시간(분)  
-use\_per\_sec \= 100 / (flight\_min \* 60\)  \# 1초당 배터리 소모량(%)
+distance = 300                         # 비행 거리(cm)  
+speed = 50                             # 속도(cm/s)  
+flight_min = 7.5                       # 한 번 충전으로 나는 시간(분)  
+use_per_sec = 100 / (flight_min * 60)  # 1초당 배터리 소모량(%)
 
-time \= distance / speed                \# 비행 시간(초)  
-used \= time \* use\_per\_sec              \# 쓰는 배터리(%)  
-left \= 100 \- used                      \# 남는 배터리(%)
+time = distance / speed                # 비행 시간(초)  
+used = time * use_per_sec              # 쓰는 배터리(%)  
+left = 100 - used                      # 남는 배터리(%)
 
-print(f"1초당 소모 : {use\_per\_sec} %")  
+print(f"1초당 소모 : {use_per_sec} %")  
 print(f"비행 시간 : {time} 초")  
 print(f"배터리 소모 : {used} %")  
 print(f"남는 배터리 : {left} %")
@@ -1344,16 +1344,16 @@ print("자이로드롭   :", height >= 150 and age >= 12)
 **예제 1-8. 비행 가능 여부 판단하기**
 ```
 
-battery \= 87     \# 배터리 잔량(%)  
-wind \= 3.2       \# 풍속(m/s)
+battery = 87     # 배터리 잔량(%)  
+wind = 3.2       # 풍속(m/s)
 
-battery\_ok \= battery \>= 30  
-wind\_ok \= wind \<= 5  
-can\_fly \= battery\_ok and wind\_ok    \# 둘 다 만족해야 비행 가능
+battery_ok = battery >= 30  
+wind_ok = wind <= 5  
+can_fly = battery_ok and wind_ok    # 둘 다 만족해야 비행 가능
 
-print("배터리 조건:", battery\_ok)  
-print("바람 조건  :", wind\_ok)  
-print("비행 가능  :", can\_fly)  
+print("배터리 조건:", battery_ok)  
+print("바람 조건  :", wind_ok)  
+print("비행 가능  :", can_fly)  
 ```
 실행 결과
 
@@ -1518,13 +1518,13 @@ else:
 **예제 1-10. 배터리 상태를 단계로 나누기**
 ```
 
-battery \= 45
+battery = 45
 
-if battery \>= 70:  
+if battery >= 70:  
     print("충분: 계획한 임무를 모두 수행할 수 있습니다.")  
-elif battery \>= 30:  
+elif battery >= 30:  
     print("보통: 짧은 거리만 비행하세요.")  
-elif battery \>= 20:  
+elif battery >= 20:  
     print("주의: 복귀를 준비하세요.")  
 else:  
     print("위험: 이륙하지 마세요.")  
@@ -1651,17 +1651,17 @@ print("발사!")
 **예제 1-11. 사각형 경로 비행**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()
 
-for i in range(4):            \# 네 번 반복  
-    drone.move\_forward(100)  
-    drone.turn\_right(90)
+for i in range(4):            # 네 번 반복  
+    drone.move_forward(100)  
+    drone.turn_right(90)
 
-print("최종 위치:", drone.get\_pos\_x(), drone.get\_pos\_y())  
+print("최종 위치:", drone.get_pos_x(), drone.get_pos_y())  
 drone.land()  
 drone.close()  
 ```
@@ -1774,16 +1774,16 @@ print(f"정답! {tries}번 만에 맞혔습니다")
 **예제 1-12. 배터리가 충분한 동안 비행하기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
-drone.sim\_set\_battery(32)          \# 가상 전용: 배터리를 32 % 로 맞춰 둔다  
+drone = Drone()  
+drone.sim_set_battery(32)          # 가상 전용: 배터리를 32 % 로 맞춰 둔다  
 drone.pair()  
 drone.takeoff()
 
-while drone.get\_battery() \>= 30:   \# 배터리가 30 % 이상인 동안  
-    drone.move\_forward(100)  
-    print("  남은 배터리:", drone.get\_battery(), "%")
+while drone.get_battery() >= 30:   # 배터리가 30 % 이상인 동안  
+    drone.move_forward(100)  
+    print("  남은 배터리:", drone.get_battery(), "%")
 
 print("배터리가 30 % 아래로 내려가 착륙합니다.")  
 drone.land()  
@@ -1991,13 +1991,13 @@ print("암호를 풀면:", "".join(secret.split("-")))
 **예제 1-13. 경유지 목록 다루기**
 
 ```
-points \= \["창고", "공원", "학교", "병원"\]
+points = ["창고", "공원", "학교", "병원"]
 
 print("경유지 수:", len(points))  
-print("첫 번째 :", points\[0\])  
-print("마지막   :", points\[-1\])
+print("첫 번째 :", points[0])  
+print("마지막   :", points[-1])
 
-points.append("소방서")      \# 맨 뒤에 추가  
+points.append("소방서")      # 맨 뒤에 추가  
 print("추가 후  :", points)  
 ```
 실행 결과
@@ -2015,16 +2015,16 @@ print("추가 후  :", points)
 **예제 1-14. 구간을 순서대로 비행하기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-plan \= \[100, 150, 80\]        \# 각 구간의 비행 거리(cm)
+plan = [100, 150, 80]        # 각 구간의 비행 거리(cm)
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()  
 for distance in plan:  
-    drone.move\_forward(distance)  
-    drone.turn\_right(120)  
+    drone.move_forward(distance)  
+    drone.turn_right(120)  
 drone.land()  
 drone.close()  
 print("비행 구간 수:", len(plan))  
@@ -2154,14 +2154,14 @@ print()
 **예제 1-15. 비행 기록을 딕셔너리로 저장하기**
 
 ```
-record \= {"시간": 12.5, "고도": 120, "배터리": 87, "위치": (100, 50)}
+record = {"시간": 12.5, "고도": 120, "배터리": 87, "위치": (100, 50)}
 
-print("고도:", record\["고도"\], "cm")  
-record\["배터리"\] \= 85      \# 값 바꾸기  
-record\["풍속"\] \= 3.2      \# 항목 추가
+print("고도:", record["고도"], "cm")  
+record["배터리"] = 85      # 값 바꾸기  
+record["풍속"] = 3.2      # 항목 추가
 
 for key in record:  
-    print(f"{key} : {record\[key\]}")  
+    print(f"{key} : {record[key]}")  
 ```
 실행 결과
 
@@ -2403,14 +2403,14 @@ c0dr0ne edu
 **예제 1-16. 첫 비행**
 
 ```
-from drone\_sim import \*        \# 실기체: from codrone\_edu.drone import \*
+from drone_sim import *        # 실기체: from codrone_edu.drone import *
 
-drone \= Drone()      \# 드론 객체 만들기  
-drone.pair()         \# 조종기와 연결  
-drone.takeoff()      \# 이륙  
-drone.hover(3)       \# 3초 동안 제자리 비행  
-drone.land()         \# 착륙  
-drone.close()        \# 연결 닫기  
+drone = Drone()      # 드론 객체 만들기  
+drone.pair()         # 조종기와 연결  
+drone.takeoff()      # 이륙  
+drone.hover(3)       # 3초 동안 제자리 비행  
+drone.land()         # 착륙  
+drone.close()        # 연결 닫기  
 ```
 실행 결과
 
@@ -2457,18 +2457,18 @@ drone.close()        \# 연결 닫기
 **예제 1-17. 단위와 속도 바꾸기**
 
 ```
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()
 
-drone.move\_forward(50)                \# 50 cm, 기본 속도 0.5 m/s  
-drone.move\_forward(0.5, "m")          \# 단위를 m 로: 역시 50 cm  
-drone.move\_backward(30, speed=1.0)    \# 속도만 키워드로 바꾸기  
-drone.move\_left(20, "mm")             \# 없는 단위를 넣으면?
+drone.move_forward(50)                # 50 cm, 기본 속도 0.5 m/s  
+drone.move_forward(0.5, "m")          # 단위를 m 로: 역시 50 cm  
+drone.move_backward(30, speed=1.0)    # 속도만 키워드로 바꾸기  
+drone.move_left(20, "mm")             # 없는 단위를 넣으면?
 
-print("앞뒤 위치:", drone.get\_pos\_x(), "cm")  
+print("앞뒤 위치:", drone.get_pos_x(), "cm")  
 drone.land()  
 drone.close()  
 ```
@@ -2502,21 +2502,21 @@ Error: Not a valid unit.
 **예제 1-18. 칠각형 비행**
 
 ```
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()
 
-sides \= 7                 \# 칠각형  
-angle \= 360 / sides  
+sides = 7                 # 칠각형  
+angle = 360 / sides  
 print("계산한 회전 각도:", angle)
 
 for i in range(sides):  
-    drone.move\_forward(30)  
-    drone.turn\_right(angle)
+    drone.move_forward(30)  
+    drone.turn_right(angle)
 
-print("처음 방향과의 차이:", drone.get\_angle\_z(), "도")  
+print("처음 방향과의 차이:", drone.get_angle_z(), "도")  
 drone.land()  
 drone.close()  
 ```
@@ -2558,19 +2558,19 @@ set\_으로 시작하는 함수는 값을 저장만 하고 드론을 움직이�
 **예제 1-19. 바람이 불 때와 불지 않을 때**
 
 ```
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()
 
-for wind in \[0, 3\]:  
-    drone.sim\_set\_wind(wind)          \# 가상 전용: 풍속(m/s)  
-    drone.takeoff()                   \# 이륙하면 위치가 0 으로 돌아간다  
-    drone.set\_pitch(30)               \# 앞으로 기울이는 힘 30 %  
-    drone.move(1)                     \# 1초 동안  
-    drone.set\_pitch(0)                \# 힘을 다시 0 으로  
+for wind in [0, 3]:  
+    drone.sim_set_wind(wind)          # 가상 전용: 풍속(m/s)  
+    drone.takeoff()                   # 이륙하면 위치가 0 으로 돌아간다  
+    drone.set_pitch(30)               # 앞으로 기울이는 힘 30 %  
+    drone.move(1)                     # 1초 동안  
+    drone.set_pitch(0)                # 힘을 다시 0 으로  
     drone.hover(1)  
-    print(f"풍속 {wind} m/s → 앞 {drone.get\_pos\_x()} cm, 옆 {drone.get\_pos\_y()} cm")  
+    print(f"풍속 {wind} m/s → 앞 {drone.get_pos_x()} cm, 옆 {drone.get_pos_y()} cm")  
     drone.land()
 
 drone.close()  
@@ -2685,31 +2685,31 @@ print("1등과 꼴찌의 차이:", round(max(records) - min(records), 1), "초")
 **예제 1-20. 배터리를 확인하며 구간 비행하기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-drone \= Drone()  
-drone.sim\_set\_battery(38)             \# 가상 전용: 배터리를 38 % 로 맞춰 둔다  
+drone = Drone()  
+drone.sim_set_battery(38)             # 가상 전용: 배터리를 38 % 로 맞춰 둔다  
 drone.pair()
 
-plan \= \[120, 90, 150, 110, 130\]       \# 구간별 비행 거리(cm)  
-LIMIT \= 36                            \# 이 아래로 떨어지면 복귀(%)
+plan = [120, 90, 150, 110, 130]       # 구간별 비행 거리(cm)  
+LIMIT = 36                            # 이 아래로 떨어지면 복귀(%)
 
-battery \= drone.get\_battery()  
+battery = drone.get_battery()  
 print("비행 전 배터리:", battery, "%")
 
-if battery \< 30:  
+if battery < 30:  
     print("배터리가 부족하여 비행을 취소합니다.")  
 else:  
     drone.takeoff()  
     for n, distance in enumerate(plan, 1):  
-        if drone.get\_battery() \< LIMIT:  
-            print(f"배터리 {drone.get\_battery()} %: {n}번 구간을 남기고 착륙합니다.")  
+        if drone.get_battery() < LIMIT:  
+            print(f"배터리 {drone.get_battery()} %: {n}번 구간을 남기고 착륙합니다.")  
             break  
-        drone.move\_forward(distance)  
-        print(f"  {n}번 구간 완료, 높이 {drone.get\_height()} cm, 배터리 {drone.get\_battery()} %")  
+        drone.move_forward(distance)  
+        print(f"  {n}번 구간 완료, 높이 {drone.get_height()} cm, 배터리 {drone.get_battery()} %")  
     drone.land()
 
-drone.sim\_save\_log("../저장/flight\_log.csv")  \# 가상 전용: 비행 기록을 CSV 로 저장  
+drone.sim_save_log("../저장/flight_log.csv")  # 가상 전용: 비행 기록을 CSV 로 저장  
 drone.close()  
 ```
 실행 결과
@@ -2742,7 +2742,7 @@ enumerate(plan, 1)은 리스트의 값과 함께 1부터 시작하는 번호를 
 3. 아래 한 줄을 적고 실행합니다. 오류가 없으면 라이브러리가 제대로 설치된 것입니다. 아직 드론을 연결할 필요는 없습니다.
 
 ```
-from codrone\_edu.drone import \*
+from codrone_edu.drone import *
 ```
 
 #### **② 조종기와 연결**
@@ -2762,14 +2762,14 @@ from codrone\_edu.drone import \*
 **예제 1-21. 연결 확인하기 (파이참, 실기체)**
 ```
 
-from codrone\_edu.drone import \*
+from codrone_edu.drone import *
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
-drone.set\_drone\_LED(255, 255, 255, 255\)   \# 흰색 불빛, 밝기 최대  
-drone.drone\_buzzer(Note.C4, 1000\)        \# 도 1초  
-drone.drone\_buzzer(Note.D4, 1000\)        \# 레 1초  
-drone.drone\_buzzer(Note.E4, 1000\)        \# 미 1초  
+drone.set_drone_LED(255, 255, 255, 255)   # 흰색 불빛, 밝기 최대  
+drone.drone_buzzer(Note.C4, 1000)        # 도 1초  
+drone.drone_buzzer(Note.D4, 1000)        # 레 1초  
+drone.drone_buzzer(Note.E4, 1000)        # 미 1초  
 drone.close()  
 ```
 드론에 흰 불이 켜지고 도·레·미가 들리면 성공입니다. 오류가 나면 드론과 조종기가 제대로 연결되었는지 다시 확인합니다.
@@ -2781,13 +2781,13 @@ drone.close()
 **예제 1-22. 페어링 단계 출력하기 (파이참, 실기체)**
 ```
 
-from codrone\_edu.drone import \*
+from codrone_edu.drone import *
 
 print("드론 객체 만드는 중")  
-drone \= Drone()  
+drone = Drone()  
 print("페어링 준비")  
 drone.pair()  
-print("페어링 성공\!")  
+print("페어링 성공!")  
 drone.close()  
 ```
 ***짚고 가기** import 줄을 빠뜨리면*
@@ -2914,21 +2914,21 @@ cheer("우리 반", 2)
 **예제 1-23. 사각형 비행을 함수로 묶어 다시 쓰기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-def fly\_square(length):            \# 사각형 비행을 함수로 묶기  
+def fly_square(length):            # 사각형 비행을 함수로 묶기  
     for i in range(4):  
-        drone.move\_forward(length)  
-        drone.turn\_right(90)
+        drone.move_forward(length)  
+        drone.turn_right(90)
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()
 
-fly\_square(30)                     \# 한 변 30 cm  
-fly\_square(60)                     \# 한 변 60 cm, 같은 함수를 다시 부른다
+fly_square(30)                     # 한 변 30 cm  
+fly_square(60)                     # 한 변 60 cm, 같은 함수를 다시 부른다
 
-print("제자리로 돌아왔나요?", drone.get\_pos\_x(), drone.get\_pos\_y())  
+print("제자리로 돌아왔나요?", drone.get_pos_x(), drone.get_pos_y())  
 drone.land()  
 drone.close()  
 ```
@@ -3051,13 +3051,13 @@ def fly\_square(length):는 '이제부터 fly\_square라는 이름으로 아래 
 **예제 2-1. 세 가지 불러오기 방법**
 ```
 
-import math                 \# 방법 1: 통째로  
+import math                 # 방법 1: 통째로  
 print(math.sqrt(16))
 
-from math import sqrt       \# 방법 2: 필요한 것만  
+from math import sqrt       # 방법 2: 필요한 것만  
 print(sqrt(25))
 
-import math as m            \# 방법 3: 짧은 이름으로  
+import math as m            # 방법 3: 짧은 이름으로  
 print(m.pi)  
 ```
 실행 결과
@@ -3078,12 +3078,12 @@ print(m.pi)
 
 import math
 
-start \= (0, 0\)          \# 출발지 좌표(m)  
-target \= (300, 400\)     \# 배송지 좌표(m)
+start = (0, 0)          # 출발지 좌표(m)  
+target = (300, 400)     # 배송지 좌표(m)
 
-dx \= target\[0\] \- start\[0\]  
-dy \= target\[1\] \- start\[1\]  
-distance \= math.sqrt(dx \*\* 2 \+ dy \*\* 2\)
+dx = target[0] - start[0]  
+dy = target[1] - start[1]  
+distance = math.sqrt(dx ** 2 + dy ** 2)
 
 print("직접 계산:", distance, "m")  
 print("math.dist:", math.dist(start, target), "m")  
@@ -3102,14 +3102,14 @@ time 라이브러리는 시간을 다룹니다. time.sleep(초)는 프로그램�
 
 import time
 
-start \= time.time()              \# 시작 시각 기록  
-total \= 0  
-for i in range(1, 100001):       \# 1부터 10만까지 더하기  
-    total \= total \+ i  
-end \= time.time()                \# 끝난 시각 기록
+start = time.time()              # 시작 시각 기록  
+total = 0  
+for i in range(1, 100001):       # 1부터 10만까지 더하기  
+    total = total + i  
+end = time.time()                # 끝난 시각 기록
 
 print("합계:", total)  
-print("걸린 시간이 0.5초보다 짧은가?", (end \- start) \< 0.5)  
+print("걸린 시간이 0.5초보다 짧은가?", (end - start) < 0.5)  
 ```
 실행 결과
 
@@ -3126,16 +3126,16 @@ print("걸린 시간이 0.5초보다 짧은가?", (end \- start) \< 0.5)
 **예제 2-4. 비행 기록 파일 읽어 보기**
 ```
 
-from drone\_sim import \*  
+from drone_sim import *  
 import csv
 
-\# 먼저 짧은 비행으로 기록 파일을 만든다  
-drone \= Drone()  
+# 먼저 짧은 비행으로 기록 파일을 만든다  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()  
-drone.move\_forward(200)  
+drone.move_forward(200)  
 drone.land()  
-drone.sim\_save\_log("../저장/flight\_log.csv")  \# 가상 전용  
+drone.sim_save_log("../저장/flight_log.csv")  # 가상 전용  
 drone.close()
 ```
 
@@ -3173,7 +3173,7 @@ pip install codrone-edu
 ```
 
 import pandas as pd  
-print(pd.\_\_version\_\_)          \# 설치된 버전 확인
+print(pd.__version__)          # 설치된 버전 확인
  ```
 
 설치한 라이브러리는 컴퓨터에 남으므로 다음 시간에 다시 설치하지 않아도 됩니다. 다만 설치하는 이름과 코드에서 불러오는 이름이 다른 경우가 있습니다. codrone-sim은 drone\_sim으로, font-setup은 font\_setup으로, scikit-learn은 sklearn으로 불러옵니다. 이름이 헷갈리면 공식 문서에서 확인합니다.
@@ -3227,7 +3227,7 @@ print(pd.\_\_version\_\_)          \# 설치된 버전 확인
 
 * 데이터프레임의 구조를 이해하고 CSV 파일을 불러올 수 있습니다.  
 * 필요한 행과 열을 고르고 조건에 맞는 데이터를 걸러낼 수 있습니다.  
-* 정렬과 집계로 비행 데이터의 특징을 확인할 수 있습니다.
+* 정렬과 집계로 비행 데이터와 공공데이터의 특징을 확인할 수 있습니다.
 
 관련 성취기준 \[드코1 02-02-01\] / \[드코1 02-02-02\]
 
@@ -3254,21 +3254,21 @@ pandas는 보통 pd라는 줄임말로 불러옵니다. read\_csv()로 파일을
 **예제 2-5. 비행 기록 불러오기**
 ```
 
-from drone\_sim import \*  
+from drone_sim import *  
 import pandas as pd
 
-\# 분석할 비행 기록 만들기  
-drone \= Drone()  
+# 분석할 비행 기록 만들기  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()  
-for d in \[100, 250, 80\]:  
-    drone.move\_forward(d)  
-    drone.turn\_right(90)  
+for d in [100, 250, 80]:  
+    drone.move_forward(d)  
+    drone.turn_right(90)  
 drone.land()  
-drone.sim\_save\_log("../저장/flight\_log.csv")  \# 가상 전용  
+drone.sim_save_log("../저장/flight_log.csv")  # 가상 전용  
 drone.close()
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
+df = pd.read_csv("../저장/flight_log.csv")  
 print(df)
 ```
 
@@ -3295,7 +3295,7 @@ print(df)
 *이럴 때는 파일을 만드는 예제를 먼저 실행합니다. 또 노트를 다시 열면 앞에서 만든 변수는 지워지므로, 이어서 할 때는 맨 위 셀부터 차례로 실행합니다. 이 책에서 파일을 만드는 예제와 그 파일을 읽는 예제는 다음과 같습니다. 모두 저장 폴더에 있습니다.*
 
 * *flight\_log.csv: 예제 2-5가 만들고, 예제 2-6\~2-10이 읽습니다.*  
-* *weather.csv: 예제 2-11이 만들고, 예제 2-12\~2-15가 읽습니다.*  
+* *weather.csv: 예제 2-13이 만들고, 예제 2-14\~2-17가 읽습니다.*  
 * *sim\_result.csv: 예제 3-4가 만들고, 예제 3-5와 3-7이 읽습니다.*  
 * *flight\_history.csv: 예제 4-6이 만들고, 예제 4-7\~4-9가 읽습니다.*
 
@@ -3306,11 +3306,11 @@ print(df)
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
+df = pd.read_csv("../저장/flight_log.csv")  
 print("행과 열의 수:", df.shape)  
 print("열 이름:", list(df.columns))  
 print()  
-print("--- 처음 3줄 \---")  
+print("--- 처음 3줄 ---")  
 print(df.head(3))  
 ```
 실행 결과
@@ -3347,12 +3347,12 @@ print(df.head(3))
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
-print("--- 배터리 열만 \---")  
-print(df\["배터리"\].head(3))  
+df = pd.read_csv("../저장/flight_log.csv")  
+print("--- 배터리 열만 ---")  
+print(df["배터리"].head(3))  
 print()  
-print("--- 시간과 배터리 두 열 \---")  
-print(df\[\["시간", "배터리"\]\].head(3))  
+print("--- 시간과 배터리 두 열 ---")  
+print(df[["시간", "배터리"]].head(3))  
 ```
 실행 결과
 
@@ -3377,11 +3377,11 @@ Name: 배터리, dtype: float64
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
-forward \= df\[df\["동작"\] \== "move\_forward"\]  
-print(forward\[\["시간", "동작", "배터리"\]\])
+df = pd.read_csv("../저장/flight_log.csv")  
+forward = df[df["동작"] == "move_forward"]  
+print(forward[["시간", "동작", "배터리"]])
 
-low \= df\[df\["배터리"\] \< 98\]  
+low = df[df["배터리"] < 98]  
 print("\\n배터리가 98 % 미만인 기록 수:", len(low))  
 ```
 실행 결과
@@ -3399,7 +3399,7 @@ df\["동작"\] \== "move\_forward"는 줄마다 True인지 False인지를 담은
 *파이썬의 and, or 대신 &(그리고), \|(또는)를 쓰고, 조건마다 반드시 소괄호로 묶습니다.*
 ```
 
-df\[(df\["동작"\] \== "move\_forward") & (df\["배터리"\] \> 97)\]
+df[(df["동작"] == "move_forward") & (df["배터리"] > 97)]
 ```
 
 ### **■ 5\. 정렬하기**
@@ -3411,9 +3411,9 @@ sort\_values()로 특정 열을 기준으로 줄을 세울 수 있습니다. asc
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
-sorted\_df \= df.sort\_values("배터리")  
-print(sorted\_df\[\["시간", "동작", "배터리"\]\].head(3))  
+df = pd.read_csv("../저장/flight_log.csv")  
+sorted_df = df.sort_values("배터리")  
+print(sorted_df[["시간", "동작", "배터리"]].head(3))  
 ```
 실행 결과
 
@@ -3432,14 +3432,14 @@ print(sorted\_df\[\["시간", "동작", "배터리"\]\].head(3))
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
-print("총 비행 시간 :", df\["시간"\].max(), "초")  
-print("최고 높이    :", df\["z"\].max(), "cm")  
-print("처음 배터리  :", df\["배터리"\].max(), "%")  
-print("마지막 배터리:", df\["배터리"\].min(), "%")  
-print("사용한 배터리:", round(df\["배터리"\].max() \- df\["배터리"\].min(), 1), "%")  
+df = pd.read_csv("../저장/flight_log.csv")  
+print("총 비행 시간 :", df["시간"].max(), "초")  
+print("최고 높이    :", df["z"].max(), "cm")  
+print("처음 배터리  :", df["배터리"].max(), "%")  
+print("마지막 배터리:", df["배터리"].min(), "%")  
+print("사용한 배터리:", round(df["배터리"].max() - df["배터리"].min(), 1), "%")  
 print("동작별 횟수  :")  
-print(df\["동작"\].value\_counts())  
+print(df["동작"].value_counts())  
 ```
 실행 결과
 
@@ -3468,12 +3468,101 @@ value\_counts()는 같은 값이 몇 번 나왔는지 셉니다. 앞으로 가�
 2. sort\_values("소모량", ascending=False)로 정렬합니다.  
 3. 가장 많이 쓴 동작은 무엇이었는지, 그 까닭은 무엇일지 이야기해 봅시다. 힌트: 그 줄의 바로 앞 줄과 비교해 얼마나 멀리, 얼마나 오래 날았는지 보세요.
 
+### **■ 7\. 묶어서 집계하기: groupby()와 agg()**
+
+지금까지는 열 하나를 통째로 하나의 수로 요약했습니다. 그런데 '어느 호선이 가장 붐빌까?'처럼 무리마다 따로 요약해 견주고 싶을 때가 많습니다. 이때 groupby()로 같은 값끼리 묶고, agg()로 묶음마다 여러 집계를 한꺼번에 구합니다. 실제 공공데이터로 연습해 봅시다. 서울교통공사가 공공데이터포털에 공개한 '지하철 혼잡도 정보'(2026년 11월 3일 수정)입니다. 1\~8호선 역마다 평일·토요일·일요일, 방향(상선·하선, 2호선은 내선·외선)별로 5시 30분부터 0시 30분까지 30분 단위 혼잡도(%)가 들어 있습니다. 혼잡도는 열차 한 칸의 정원에 견주어 얼마나 탔는지를 나타내므로, 100이 넘으면 정원보다 많이 탄 것입니다.
+
+**예제 2-11. 호선별 출근 시간 혼잡도 집계하기**
+```
+
+import pandas as pd  
+
+df = pd.read_csv("../data/서울교통공사_지하철혼잡도정보.csv", encoding="cp949")  
+평일 = df[df["구분"] == "평일"]  
+요약 = 평일.groupby("호선")["8시00분"].agg(["count", "mean", "max", "std"])  
+print(요약.round(1))  
+```
+실행 결과
+
+     count  mean    max   std  
+호선                             
+1호선     20  51.2   87.5  23.6  
+2호선    108  68.6  144.8  34.6  
+3호선     68  55.3  135.9  35.1  
+4호선     52  55.9  137.9  37.9  
+5호선    113  58.6  126.9  31.9  
+6호선     74  44.6  105.3  27.9  
+7호선     84  69.3  145.5  38.0  
+8호선     38  65.3  145.7  46.4  
+groupby("호선")은 호선 열의 값이 같은 줄끼리 묶고, \["8시00분"\]은 집계할 열을 고릅니다. agg()에 연산 이름을 리스트로 넣으면 이름마다 결과 열이 하나씩 생깁니다.
+
+평일 오전 8시의 평균 혼잡도는 7호선(69.3)과 2호선(68.6)이 높고 6호선(44.6)이 가장 낮습니다. 가장 붐빈 곳(max)은 세 호선이 145 안팎으로 정원의 1.5배 가까이 탔습니다. 1호선은 count가 20밖에 안 되는데, 서울교통공사가 맡은 서울역\~청량리 10개 역만 들어 있기 때문입니다. std(표준편차)는 역마다 혼잡도가 얼마나 들쭉날쭉한지를 보여 줍니다. 8호선은 평균이 65.3인데 표준편차가 46.4로 가장 커서, 몹시 붐비는 역과 한산한 역이 섞여 있다는 뜻입니다.
+
+  ***짚고 가기** 공공데이터 파일을 읽을 때*
+
+  *공공데이터포털의 CSV 파일은 한글 윈도 방식(cp949)으로 저장된 것이 많습니다. 이런 파일을 encoding 없이 읽으면 UnicodeDecodeError가 납니다. 그래서 pd.read\_csv()에 encoding="cp949"를 붙였습니다.*
+
+agg()에는 다음과 같은 연산 이름을 넣을 수 있습니다. 하나만 쓸 때는 agg("mean")처럼 글자로, 여러 개를 쓸 때는 리스트로 넣습니다.
+
+| 연산 이름 | 뜻 | 알아 둘 점 |
+| :---- | :---- | :---- |
+| mean | 평균 | 빈 값(NaN)은 빼고 계산합니다 |
+| sum | 합 | 빈 값은 빼고 더합니다 |
+| size | 묶음의 줄 수 | 빈 값이 있는 줄까지 셉니다 |
+| count | 묶음에 든 값의 개수 | 빈 값은 빼고 셉니다. size와 다른 점입니다 |
+| std | 표준편차 | 값이 평균에서 얼마나 흩어져 있는지 나타냅니다. 값이 하나뿐인 묶음은 NaN입니다 |
+| var | 분산 | 표준편차를 제곱한 값입니다 |
+| sem | 평균의 표준오차 | 표준편차를 개수의 제곱근으로 나눈 값입니다. 값이 많을수록 작아지고, 작을수록 평균을 더 믿을 만합니다 |
+| min, max | 최솟값, 최댓값 |  |
+| first | 묶음에서 처음 나온 값 | 빈 값은 건너뜁니다 |
+| nunique | 서로 다른 값의 개수 | 같은 값이 여러 번 나와도 한 번만 셉니다 |
+| describe | 개수·평균·표준편차·최솟값·사분위수·최댓값 | 결과 열이 8개로 늘어나므로 따로 쓰는 편이 보기 좋습니다 |
+
+표 2-4. agg()에 넣는 연산 이름
+
+열마다 다른 집계를 하고 결과 열의 이름도 정하고 싶다면, agg() 안에 '새 이름=(열, 연산)'을 차례로 적습니다. 연산 자리에는 직접 만든 함수도 넣을 수 있습니다.
+
+**예제 2-12. 요일별로 열마다 다른 집계하기**
+```
+
+import pandas as pd  
+
+df = pd.read_csv("../data/서울교통공사_지하철혼잡도정보.csv", encoding="cp949")  
+
+def 차이(값):                     # 가장 붐빌 때와 가장 한산할 때의 차이  
+    return 값.max() - 값.min()  
+
+요약 = df.groupby("구분").agg(  
+    역_수=("역명", "nunique"),  
+    출근_평균=("8시00분", "mean"),  
+    퇴근_평균=("18시00분", "mean"),  
+    출근_차이=("8시00분", 차이),  
+)  
+print(요약.round(1))  
+```
+실행 결과
+
+     역\_수  출근\_평균  퇴근\_평균  출근\_차이  
+구분                             
+일요일  245   16.0   28.2   45.8  
+토요일  245   26.3   39.7   75.6  
+평일   245   59.8   59.7  145.7  
+직접 만든 함수 차이()에는 묶음 하나의 열이 통째로 들어오고, 함수가 돌려준 값이 그 묶음의 결과가 됩니다. 역\_수는 nunique로 역 이름을 셌습니다. 환승역은 호선마다 줄이 따로 있지만 이름이 같아서 한 번만 셉니다. 그래서 역번호는 282개인데 역\_수는 245입니다.
+
+평일에는 출근(59.8)과 퇴근(59.7) 시간의 평균이 거의 같습니다. 주말에는 출근 시간보다 저녁 6시가 더 붐빕니다. 출근\_차이를 보면 평일 8시에는 텅 빈 칸(0)과 정원의 1.5배 가까이 탄 칸(145.7)이 함께 있습니다. 평균만으로는 이런 차이가 보이지 않으니, 평균과 함께 최댓값이나 표준편차를 살피는 습관을 들입니다.
+
+***해 보기** 퇴근 시간에도 같을까*
+
+*같은 자료에서 '평일 18시00분 혼잡도가 가장 높은 역 다섯 곳'과 '호선별 18시00분의 평균과 최댓값'을 구해 봅시다. 출근 시간과 견주어 순위가 어떻게 달라졌는지, 왜 그럴지 이야기해 봅시다.*
+
+
 ### **핵심 정리**
 
 * 데이터프레임은 행·열·인덱스로 이루어진 표 모양의 자료구조입니다.  
 * read\_csv()로 파일을 불러오고 head(), shape, info()로 전체를 살핍니다.  
 * df\["열이름"\]으로 열을, df\[조건\]으로 조건에 맞는 행을 꺼냅니다.  
-* sort\_values()로 정렬하고 max(), min(), mean(), value\_counts()로 집계합니다.
+* sort\_values()로 정렬하고 max(), min(), mean(), value\_counts()로 집계합니다.  
+* groupby()로 같은 값끼리 묶고 agg()로 묶음마다 여러 집계를 한 번에 구합니다. 공공데이터 CSV는 encoding\="cp949"로 읽는 경우가 많습니다.
 
 ### **스스로 확인하기**
 
@@ -3517,19 +3606,19 @@ value\_counts()는 같은 값이 몇 번 나왔는지 셉니다. 앞으로 가�
 
 현실의 데이터는 깨끗하지 않습니다. 센서가 잠시 멈춰 값이 비거나, 고장으로 말이 안 되는 값이 기록되기도 합니다. 단위가 글자와 붙어 있어 숫자로 계산되지 않는 열도 있습니다. 이런 자료를 그대로 분석하면 잘못된 결론에 이릅니다. 분석에 앞서 데이터를 정리하는 일을 전처리라고 합니다.
 
-**예제 2-11. 문제가 있는 기상 데이터 만들기**
+**예제 2-13. 문제가 있는 기상 데이터 만들기**
 ```
 
 import pandas as pd
 
-data \= {  
-    "날짜": \["10-01", "10-02", "10-03", "10-04", "10-05", "10-06"\],  
-    "풍속": \[2.1, 3.4, None, 999.0, 4.2, 3.0\],          \# None=빠진 값, 999=이상값  
-    "강수량": \[0.0, 0.0, 1.5, 0.0, None, 0.0\],  
-    "기온": \["18℃", "19℃", "17℃", "20℃", "21℃", "18℃"\],   \# 단위가 붙어 글자가 됨  
+data = {  
+    "날짜": ["10-01", "10-02", "10-03", "10-04", "10-05", "10-06"],  
+    "풍속": [2.1, 3.4, None, 999.0, 4.2, 3.0],          # None=빠진 값, 999=이상값  
+    "강수량": [0.0, 0.0, 1.5, 0.0, None, 0.0],  
+    "기온": ["18℃", "19℃", "17℃", "20℃", "21℃", "18℃"],   # 단위가 붙어 글자가 됨  
 }  
-df \= pd.DataFrame(data)  
-df.to\_csv("../저장/weather.csv", index=False, encoding="utf-8-sig")  
+df = pd.DataFrame(data)  
+df.to_csv("../저장/weather.csv", index=False, encoding="utf-8-sig")  
 print(df)  
 ```
 실행 결과
@@ -3545,17 +3634,17 @@ print(df)
 
 ### **■ 3\. 문제 찾아내기**
 
-**예제 2-12. 빠진 값과 요약 통계 확인하기**
+**예제 2-14. 빠진 값과 요약 통계 확인하기**
 ```
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/weather.csv")  
-print("--- 열별 빠진 값의 수 \---")  
+df = pd.read_csv("../저장/weather.csv")  
+print("--- 열별 빠진 값의 수 ---")  
 print(df.isna().sum())  
 print()  
-print("--- 풍속 열의 요약 \---")  
-print(df\["풍속"\].describe())  
+print("--- 풍속 열의 요약 ---")  
+print(df["풍속"].describe())  
 ```
 실행 결과
 
@@ -3584,15 +3673,15 @@ Name: 풍속, dtype: float64
 
 이상값은 기준을 정해 걸러냅니다. 여기서는 풍속이 30 m/s를 넘는 값을 기록 오류로 보겠습니다. 기상청은 풍속 14 m/s(순간풍속 20 m/s) 이상이 예상될 때 강풍주의보를 내립니다. 하루 평균 풍속이 30 m/s를 넘는 날은 매우 드물게 강한 태풍이 아니면 나타나기 어렵습니다. 걸러낸 값은 지우거나, 빠진 값으로 바꾼 뒤 함께 처리합니다.
 
-**예제 2-13. 이상값을 결측값으로 바꾸기**
+**예제 2-15. 이상값을 결측값으로 바꾸기**
 ```
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/weather.csv")  
-df.loc\[df\["풍속"\] \> 30, "풍속"\] \= None     \# 30 초과는 기록 오류로 보고 비움  
-print(df\[\["날짜", "풍속"\]\])  
-print("\\n이상값 처리 후 평균 풍속:", round(df\["풍속"\].mean(), 2), "m/s")  
+df = pd.read_csv("../저장/weather.csv")  
+df.loc[df["풍속"] > 30, "풍속"] = None     # 30 초과는 기록 오류로 보고 비움  
+print(df[["날짜", "풍속"]])  
+print("\\n이상값 처리 후 평균 풍속:", round(df["풍속"].mean(), 2), "m/s")  
 ```
 실행 결과
 
@@ -3616,25 +3705,25 @@ print("\\n이상값 처리 후 평균 풍속:", round(df\["풍속"\].mean(), 2),
 | 삭제하기 | dropna() | 데이터가 충분히 많을 때 | 자료가 줄어듭니다 |
 | 채우기 | fillna(값) | 자료가 적어 버리기 아까울 때 | 실제로 잰 값이 아닙니다 |
 
-표 2-4. 결측값을 다루는 두 가지 방법
+표 2-5. 결측값을 다루는 두 가지 방법
 
-**예제 2-14. 두 가지 방법 비교하기**
+**예제 2-16. 두 가지 방법 비교하기**
 ```
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/weather.csv")  
-df.loc\[df\["풍속"\] \> 30, "풍속"\] \= None
+df = pd.read_csv("../저장/weather.csv")  
+df.loc[df["풍속"] > 30, "풍속"] = None
 
-drop\_df \= df.dropna()                    \# 방법 1: 빠진 줄 삭제  
-print("삭제 후 남은 줄 수:", len(drop\_df))
+drop_df = df.dropna()                    # 방법 1: 빠진 줄 삭제  
+print("삭제 후 남은 줄 수:", len(drop_df))
 
-fill\_df \= df.copy()                      \# 방법 2: 채우기  
-fill\_df\["풍속"\] \= fill\_df\["풍속"\].fillna(round(df\["풍속"\].mean(), 2))  
-fill\_df\["강수량"\] \= fill\_df\["강수량"\].fillna(0)  
-print("채운 후 남은 줄 수:", len(fill\_df))  
+fill_df = df.copy()                      # 방법 2: 채우기  
+fill_df["풍속"] = fill_df["풍속"].fillna(round(df["풍속"].mean(), 2))  
+fill_df["강수량"] = fill_df["강수량"].fillna(0)  
+print("채운 후 남은 줄 수:", len(fill_df))  
 print()  
-print(fill\_df\[\["날짜", "풍속", "강수량"\]\])  
+print(fill_df[["날짜", "풍속", "강수량"]])  
 ```
 실행 결과
 
@@ -3654,17 +3743,17 @@ print(fill\_df\[\["날짜", "풍속", "강수량"\]\])
 
 기온 열은 18℃처럼 단위가 붙어 있어서 글자로 저장되었습니다. 이 상태로는 평균을 구할 수 없습니다. astype(float)로 바로 바꾸려 하면 ValueError: could not convert string to float: '18℃' 오류가 납니다. 문자 ℃를 먼저 지우고 바꿔야 합니다.
 
-**예제 2-15. 단위를 지우고 숫자로 바꾸기**
+**예제 2-17. 단위를 지우고 숫자로 바꾸기**
 ```
 
 import pandas as pd
 
-df \= pd.read\_csv("../저장/weather.csv")  
-print("바꾸기 전:", df\["기온"\].dtype)
+df = pd.read_csv("../저장/weather.csv")  
+print("바꾸기 전:", df["기온"].dtype)
 
-df\["기온"\] \= df\["기온"\].str.replace("℃", "").astype(float)  
-print("바꾼 후  :", df\["기온"\].dtype)  
-print("평균 기온:", round(df\["기온"\].mean(), 1), "도")  
+df["기온"] = df["기온"].str.replace("℃", "").astype(float)  
+print("바꾼 후  :", df["기온"].dtype)  
+print("평균 기온:", round(df["기온"].mean(), 1), "도")  
 ```
 실행 결과
 
@@ -3697,13 +3786,13 @@ print("평균 기온:", round(df\["기온"\].mean(), 1), "도")
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-raw \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=None)   \# 제목 줄을 정하지 않고 그대로 읽기  
+raw = pd.read_excel(DATA + "drone_minwon.xlsx", header=None)   # 제목 줄을 정하지 않고 그대로 읽기  
 print("행과 열의 수:", raw.shape)  
-print(raw\[\[0, 3, 4\]\].head(5))        \# 0, 3, 4번 열의 처음 다섯 줄  
+print(raw[[0, 3, 4]].head(5))        # 0, 3, 4번 열의 처음 다섯 줄  
 print()  
-print(raw\[\[0, 3, 4\]\].tail(3))        \# 마지막 세 줄  
+print(raw[[0, 3, 4]].tail(3))        # 마지막 세 줄  
 ```
 
 실행 결과
@@ -3729,7 +3818,7 @@ print(raw\[\[0, 3, 4\]\].tail(3))        \# 마지막 세 줄
 | 2번 | 빈 줄 | 값이 모두 NaN입니다 |
 | 62번 | 각주(\* 로 시작하는 설명) | 숫자가 아닌 설명 글이 자료 줄에 섞여 있습니다 |
 
-표 2-5. 민원 통계 파일에서 찾은 문제
+표 2-6. 민원 통계 파일에서 찾은 문제
 
 사람이 보기 좋게 꾸민 표는 컴퓨터가 읽기에는 불편합니다. 공공데이터에는 이런 파일이 흔합니다.
 
@@ -3738,17 +3827,17 @@ print(raw\[\[0, 3, 4\]\].tail(3))        \# 마지막 세 줄
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-minwon \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=1)    \# 둘째 줄을 열 이름으로 쓰기  
-minwon.columns \= \["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"\]  
-minwon \= minwon.dropna(subset\=\["비행승인"\])                      \# 비행승인 값이 없는 줄(빈 줄, 각주) 지우기  
-minwon\["연도"\] \= minwon\["연월"\].str\[:4\].astype(int)             \# "2020년 8월" → 2020  
+minwon = pd.read_excel(DATA + "drone_minwon.xlsx", header=1)    # 둘째 줄을 열 이름으로 쓰기  
+minwon.columns = ["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"]  
+minwon = minwon.dropna(subset=["비행승인"])                      # 비행승인 값이 없는 줄(빈 줄, 각주) 지우기  
+minwon["연도"] = minwon["연월"].str[:4].astype(int)             # "2020년 8월" → 2020  
 
 print("정리한 뒤:", minwon.shape)  
-print(minwon\[\["연월", "비행승인", "촬영허가", "연도"\]\].head(4))  
+print(minwon[["연월", "비행승인", "촬영허가", "연도"]].head(4))  
 print()  
-print(minwon\[\["비행승인", "촬영허가"\]\].describe().round(0))  
+print(minwon[["비행승인", "촬영허가"]].describe().round(0))  
 ```
 
 실행 결과
@@ -3778,17 +3867,17 @@ describe()로 보니 비행승인 신청은 한 달에 적을 때 4천여 건, �
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-minwon \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=1)  
-minwon.columns \= \["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"\]  
-minwon \= minwon.dropna(subset\=\["비행승인"\])  
-minwon\["연도"\] \= minwon\["연월"\].str\[:4\].astype(int)  
+minwon = pd.read_excel(DATA + "drone_minwon.xlsx", header=1)  
+minwon.columns = ["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"]  
+minwon = minwon.dropna(subset=["비행승인"])  
+minwon["연도"] = minwon["연월"].str[:4].astype(int)  
 
 for year in range(2020, 2026):  
-    one \= minwon\[minwon\["연도"\] \=\= year\]             \# 그 해의 줄만 고르기  
-    total \= int(one\["비행승인"\].sum())  
-    print(f"{year}년: 비행승인 {total:\>7,}건 (자료가 있는 달 {len(one):\>2}개)")  
+    one = minwon[minwon["연도"] == year]             # 그 해의 줄만 고르기  
+    total = int(one["비행승인"].sum())  
+    print(f"{year}년: 비행승인 {total:>7,}건 (자료가 있는 달 {len(one):>2}개)")  
 ```
 
 실행 결과
@@ -3848,7 +3937,7 @@ for year in range(2020, 2026):
 | 기온 | 너무 춥거나 더우면 배터리 성능이 떨어집니다 | 겨울철에는 비행 시간이 짧아집니다 |
 | 안개·미세먼지 | 시야가 나빠 기체를 눈으로 확인하기 어렵습니다 | 가시거리를 확인합니다 |
 
-표 2-6. 기상 요소가 드론 비행에 미치는 영향
+표 2-7. 기상 요소가 드론 비행에 미치는 영향
 
 그림 2-1. 풍속이 높을수록 경로 이탈 거리가 커진다 (원본 그림 유지)
 
@@ -3862,26 +3951,26 @@ for year in range(2020, 2026):
 
 기준을 정하고 그 기준으로 데이터를 걸러내면 비행할 수 있는 날을 가려낼 수 있습니다. 여기서는 풍속 5 m/s 이하, 강수량 0 mm를 기준으로 삼습니다. 아래 날씨 값은 연습을 위해 만든 것입니다.
 
-**예제 2-16. 비행 가능일 찾기**
+**예제 2-18. 비행 가능일 찾기**
 ```
 
 import pandas as pd
 
-data \= {  
-    "날짜": \["10-01", "10-02", "10-03", "10-04", "10-05", "10-06", "10-07", "10-08"\],  
-    "풍속": \[2.1, 3.4, 6.8, 4.2, 7.5, 3.0, 1.8, 5.9\],  
-    "강수량": \[0.0, 0.0, 1.5, 0.0, 12.0, 0.0, 0.0, 0.0\],  
-    "기온": \[18.0, 19.0, 17.0, 20.0, 15.0, 18.0, 21.0, 16.0\],  
+data = {  
+    "날짜": ["10-01", "10-02", "10-03", "10-04", "10-05", "10-06", "10-07", "10-08"],  
+    "풍속": [2.1, 3.4, 6.8, 4.2, 7.5, 3.0, 1.8, 5.9],  
+    "강수량": [0.0, 0.0, 1.5, 0.0, 12.0, 0.0, 0.0, 0.0],  
+    "기온": [18.0, 19.0, 17.0, 20.0, 15.0, 18.0, 21.0, 16.0],  
 }  
-df \= pd.DataFrame(data)
+df = pd.DataFrame(data)
 
-WIND\_LIMIT \= 5.0  
-df\["비행가능"\] \= (df\["풍속"\] \<= WIND\_LIMIT) & (df\["강수량"\] \== 0\)  
+WIND_LIMIT = 5.0  
+df["비행가능"] = (df["풍속"] <= WIND_LIMIT) & (df["강수량"] == 0)  
 print(df)
 
-ok \= df\[df\["비행가능"\]\]  
+ok = df[df["비행가능"]]  
 print("\\n비행 가능한 날:", len(ok), "일 /", len(df), "일")  
-print("해당 날짜:", list(ok\["날짜"\]))  
+print("해당 날짜:", list(ok["날짜"]))  
 ```
 실행 결과
 
@@ -3907,33 +3996,33 @@ print("해당 날짜:", list(ok\["날짜"\]))
 
 같은 거리를 날더라도 속도에 따라 비행 시간과 배터리 소모가 달라집니다. 느리게 가면 배터리를 아낄까요, 빨리 가면 아낄까요? 예상을 적어 둔 뒤 가상 드론으로 3 m를 세 가지 속도로 날아 보고, 그 기록을 데이터프레임으로 만들어 비교합니다.
 
-**예제 2-17. 속도에 따른 효율 비교**
+**예제 2-19. 속도에 따른 효율 비교**
 ```
 
-from drone\_sim import \*  
+from drone_sim import *  
 import pandas as pd
 
-rows \= \[\]  
-for speed in \[0.3, 0.5, 0.8\]:                 \# m/s  
-    drone \= Drone(verbose=False)              \# 가상 전용: 안내문 끄기  
+rows = []  
+for speed in [0.3, 0.5, 0.8]:                 # m/s  
+    drone = Drone(verbose=False)              # 가상 전용: 안내문 끄기  
     drone.pair()  
     drone.takeoff()  
-    start\_t \= drone.sim\_log\[-1\]\["시간"\]        \# 가상 전용: 기록 꺼내기  
-    start\_b \= drone.sim\_log\[-1\]\["배터리"\]  
-    drone.move\_forward(300, speed=speed)       \# 3 m 비행  
-    end \= drone.sim\_log\[-1\]  
+    start_t = drone.sim_log[-1]["시간"]        # 가상 전용: 기록 꺼내기  
+    start_b = drone.sim_log[-1]["배터리"]  
+    drone.move_forward(300, speed=speed)       # 3 m 비행  
+    end = drone.sim_log[-1]  
     rows.append({"속도": speed,  
-                 "비행시간": round(end\["시간"\] \- start\_t, 2),  
-                 "배터리소모": round(start\_b \- end\["배터리"\], 2)})  
+                 "비행시간": round(end["시간"] - start_t, 2),  
+                 "배터리소모": round(start_b - end["배터리"], 2)})  
     drone.land()  
     drone.close()
 
-df \= pd.DataFrame(rows)  
-df\["효율"\] \= round(300 / df\["배터리소모"\], 1\)   \# 배터리 1 %로 가는 거리(cm)  
+df = pd.DataFrame(rows)  
+df["효율"] = round(300 / df["배터리소모"], 1)   # 배터리 1 %로 가는 거리(cm)  
 print(df)
 
-best \= df.sort\_values("효율", ascending=False).iloc\[0\]  
-print("\\n효율이 가장 좋은 속도:", best\["속도"\], "m/s")  
+best = df.sort_values("효율", ascending=False).iloc[0]  
+print("\\n효율이 가장 좋은 속도:", best["속도"], "m/s")  
 ```
 실행 결과
 
@@ -3953,7 +4042,7 @@ print("\\n효율이 가장 좋은 속도:", best\["속도"\], "m/s")
 
 *미국 카네기멜런대학교 연구팀은 배송용 드론(DJI Matrice 100)으로 같은 삼각형 경로를 날면서 속도·화물 무게·높이를 정해진 값으로 바꿔 가며 180여 번 비행하고, 비행마다 쓴 에너지를 쟀습니다(부록 7). 속도별로 평균을 내면 비행 1회에 4 m/s는 27.5 Wh, 6 m/s는 22.1 Wh, 8 m/s는 19.9 Wh, 10 m/s는 18.4 Wh, 12 m/s는 18.5 Wh를 썼습니다.*
 
-*4 m/s에서 10 m/s까지는 빠를수록 에너지를 덜 썼습니다. 평균 전력은 속도와 관계없이 400 W 안팎으로 거의 같았고, 빨리 날아 비행 시간이 짧아진 것이 그 까닭입니다. 예제 2-17의 가상 드론과 같은 원리입니다. 그러나 12 m/s는 10 m/s보다 나아지지 않았습니다. 그래서 가설은 '맞았다'가 아니라 '이 기체, 이 경로에서는 10 m/s 근처까지 맞았다'로 정리해야 합니다. 이 기체는 코드론 EDU와 크기도 속도 범위도 전혀 다르므로 숫자를 그대로 옮길 수 없습니다. 이 자료의 출처는 부록 7에 있습니다.*
+*4 m/s에서 10 m/s까지는 빠를수록 에너지를 덜 썼습니다. 평균 전력은 속도와 관계없이 400 W 안팎으로 거의 같았고, 빨리 날아 비행 시간이 짧아진 것이 그 까닭입니다. 예제 2-19의 가상 드론과 같은 원리입니다. 그러나 12 m/s는 10 m/s보다 나아지지 않았습니다. 그래서 가설은 '맞았다'가 아니라 '이 기체, 이 경로에서는 10 m/s 근처까지 맞았다'로 정리해야 합니다. 이 기체는 코드론 EDU와 크기도 속도 범위도 전혀 다르므로 숫자를 그대로 옮길 수 없습니다. 이 자료의 출처는 부록 7에 있습니다.*
 
 효율만이 답은 아닙니다. '무엇을 중요하게 볼 것인가'에 따라 답이 달라집니다. 빠르게 날수록 바람이나 장애물에 대처할 시간이 짧아지고, 실내에서는 부딪혔을 때 충격도 커집니다.
 
@@ -3961,30 +4050,30 @@ print("\\n효율이 가장 좋은 속도:", best\["속도"\], "m/s")
 
 분석 결과를 모아 운항 계획을 세워 봅시다. 좋은 계획에는 결론과 함께 그 근거가 들어 있습니다. 1초당 배터리 소모량은 1-3의 예제 1-6과 같은 방법으로 구합니다.
 
-**예제 2-18. 분석 결과로 운항 계획 요약하기**
+**예제 2-20. 분석 결과로 운항 계획 요약하기**
 ```
 
 import pandas as pd
 
-weather \= pd.DataFrame({  
-    "날짜": \["10-01", "10-02", "10-03", "10-04"\],  
-    "풍속": \[2.1, 3.4, 6.8, 4.2\],  
-    "강수량": \[0.0, 0.0, 1.5, 0.0\],  
+weather = pd.DataFrame({  
+    "날짜": ["10-01", "10-02", "10-03", "10-04"],  
+    "풍속": [2.1, 3.4, 6.8, 4.2],  
+    "강수량": [0.0, 0.0, 1.5, 0.0],  
 })  
-WIND\_LIMIT, SPEED \= 5.0, 50  
-USE\_PER\_SEC \= 100 / (7.5 \* 60\)       \# 1-3 예제 1-6과 같은 가정  
-DISTANCE \= 1200                      \# 왕복 비행 거리(cm)
+WIND_LIMIT, SPEED = 5.0, 50  
+USE_PER_SEC = 100 / (7.5 * 60)       # 1-3 예제 1-6과 같은 가정  
+DISTANCE = 1200                      # 왕복 비행 거리(cm)
 
-weather\["비행가능"\] \= (weather\["풍속"\] \<= WIND\_LIMIT) & (weather\["강수량"\] \== 0\)  
-need\_time \= DISTANCE / SPEED  
-need\_battery \= round(need\_time \* USE\_PER\_SEC, 1\)  
-days \= list(weather\[weather\["비행가능"\]\]\["날짜"\])
+weather["비행가능"] = (weather["풍속"] <= WIND_LIMIT) & (weather["강수량"] == 0)  
+need_time = DISTANCE / SPEED  
+need_battery = round(need_time * USE_PER_SEC, 1)  
+days = list(weather[weather["비행가능"]]["날짜"])
 
-print("\[운항 계획 요약\]")  
-print(f" 기준       : 풍속 {WIND\_LIMIT} m/s 이하, 강수량 0 mm")  
+print("[운항 계획 요약]")  
+print(f" 기준       : 풍속 {WIND_LIMIT} m/s 이하, 강수량 0 mm")  
 print(f" 왕복 거리  : {DISTANCE} cm, 속도 {SPEED} cm/s")  
-print(f" 소요 시간  : {need\_time} 초")  
-print(f" 필요 배터리: {need\_battery} % (여유분 20 % 별도)")  
+print(f" 소요 시간  : {need_time} 초")  
+print(f" 필요 배터리: {need_battery} % (여유분 20 % 별도)")  
 print(f" 비행 가능일: {days}")  
 ```
 실행 결과
@@ -4014,18 +4103,18 @@ print(f" 비행 가능일: {days}")
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-wrong \= pd.read\_csv(DATA \+ "kios\_flights.csv")              \# 평소처럼 읽기  
+wrong = pd.read_csv(DATA + "kios_flights.csv")              # 평소처럼 읽기  
 print("그냥 읽으면:", wrong.shape)  
-print(wrong.columns\[0\])  
+print(wrong.columns[0])  
 print()  
 
-kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")      \# 구분자를 알려 주고 읽기  
-print("sep\=';' 로 읽으면:", kios.shape)  
+kios = pd.read_csv(DATA + "kios_flights.csv", sep=";")      # 구분자를 알려 주고 읽기  
+print("sep=';' 로 읽으면:", kios.shape)  
 print(kios.head(3))  
 print()  
-print(kios\["flight"\].value\_counts().sort\_index())  
+print(kios["flight"].value_counts().sort_index())  
 ```
 
 실행 결과
@@ -4061,26 +4150,26 @@ Name: count, dtype: int64
 | battery\_current | 배터리에서 나가는 전류 | mA |
 | position\_z | 이륙한 곳부터 잰 높이 | m |
 
-표 2-7. 실제 비행 기록 파일의 열
+표 2-8. 실제 비행 기록 파일의 열
 
 **실전 2-5. 비행 하나를 골라 단위 바꾸기**
 ```
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
-f7 \= kios\[kios\["flight"\] \=\= 7\].copy()                       \# 7번 비행만 고르기  
+kios = pd.read_csv(DATA + "kios_flights.csv", sep=";")  
+f7 = kios[kios["flight"] == 7].copy()                       # 7번 비행만 고르기  
 
-f7\["시간"\] \= (f7\["seq"\] \- f7\["seq"\].min()) / 10             \# 0.1초마다 한 줄 → 초  
-f7\["높이"\] \= f7\["position\_z"\]                               \# m  
-f7\["전압"\] \= f7\["battery\_voltage"\] / 1000                   \# mV → V  
-f7\["전류"\] \= f7\["battery\_current"\] / 1000                   \# mA → A  
-f7\["전력"\] \= f7\["전압"\] \* f7\["전류"\]                        \# W  
+f7["시간"] = (f7["seq"] - f7["seq"].min()) / 10             # 0.1초마다 한 줄 → 초  
+f7["높이"] = f7["position_z"]                               # m  
+f7["전압"] = f7["battery_voltage"] / 1000                   # mV → V  
+f7["전류"] = f7["battery_current"] / 1000                   # mA → A  
+f7["전력"] = f7["전압"] * f7["전류"]                        # W  
 
-print("7번 비행:", len(f7), "줄, 약", round(f7\["시간"\].max()), "초")  
-print(f7\[\["높이", "전압", "전류", "전력"\]\].describe().round(1))  
+print("7번 비행:", len(f7), "줄, 약", round(f7["시간"].max()), "초")  
+print(f7[["높이", "전압", "전류", "전력"]].describe().round(1))  
 ```
 
 실행 결과
@@ -4104,15 +4193,15 @@ max      63.6    48.1    27.4  1224.9
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
-wind \= kios\[kios\["flight"\] \=\= 7\]\["wind\_speed"\]              \# 7번 비행의 풍속 열  
+kios = pd.read_csv(DATA + "kios_flights.csv", sep=";")  
+wind = kios[kios["flight"] == 7]["wind_speed"]              # 7번 비행의 풍속 열  
 
 print("평균  :", round(wind.mean(), 1), "m/s")  
 print("중앙값:", round(wind.median(), 1), "m/s")  
 print("최댓값:", round(wind.max(), 1), "m/s")  
-print("20 m/s를 넘은 기록:", (wind \> 20).sum(), "줄 /", len(wind), "줄")  
+print("20 m/s를 넘은 기록:", (wind > 20).sum(), "줄 /", len(wind), "줄")  
 ```
 
 실행 결과
@@ -4121,28 +4210,28 @@ print("20 m/s를 넘은 기록:", (wind \> 20).sum(), "줄 /", len(wind), "줄")
 중앙값: 5.4 m/s  
 최댓값: 40.3 m/s  
 20 m/s를 넘은 기록: 100 줄 / 1735 줄  
-최댓값이 40.3 m/s입니다. 예제 2-16에서 우리는 풍속이 5 m/s를 넘는 날에는 비행하지 않기로 했습니다. 초속 40 m는 큰 태풍의 바람입니다. 그런 바람 속에서 드론이 63 m 높이에 고요히 떠 있었을 리는 없습니다. 바람이 아니라 풍속계가 순간적으로 튄 값, 곧 센서의 잡음으로 보아야 합니다.
+최댓값이 40.3 m/s입니다. 예제 2-18에서 우리는 풍속이 5 m/s를 넘는 날에는 비행하지 않기로 했습니다. 초속 40 m는 큰 태풍의 바람입니다. 그런 바람 속에서 드론이 63 m 높이에 고요히 떠 있었을 리는 없습니다. 바람이 아니라 풍속계가 순간적으로 튄 값, 곧 센서의 잡음으로 보아야 합니다.
 
 1,735줄 가운데 100줄이 20 m/s를 넘습니다. 이 값들이 평균을 끌어올려 평균은 7.2 m/s가 되었습니다. 중앙값은 값을 크기 순으로 줄 세웠을 때 한가운데 있는 값이라 튀는 값 몇 개에 흔들리지 않습니다. 중앙값 5.4 m/s가 실제 바람에 더 가깝습니다. .median()이 중앙값을 구하는 함수입니다.
 
 ***짚고 가기** 가상 드론에는 없던 것*
 
-*예제 2-13에서는 우리가 넣어 둔 999라는 이상값 하나를 찾아 지웠습니다. 실제 기록에서는 이상값이 100개이고, 어디까지가 진짜 바람이고 어디부터가 잡음인지 선을 그어 주는 사람도 없습니다. '20 m/s'라는 기준은 우리가 정한 것입니다. 기준을 어떻게 정했는지 함께 적어 두어야 다른 사람이 결과를 믿을 수 있습니다.*
+*예제 2-15에서는 우리가 넣어 둔 999라는 이상값 하나를 찾아 지웠습니다. 실제 기록에서는 이상값이 100개이고, 어디까지가 진짜 바람이고 어디부터가 잡음인지 선을 그어 주는 사람도 없습니다. '20 m/s'라는 기준은 우리가 정한 것입니다. 기준을 어떻게 정했는지 함께 적어 두어야 다른 사람이 결과를 믿을 수 있습니다.*
 
 **실전 2-7. 일곱 번의 비행에서 쓴 에너지**
 ```
 
 import pandas as pd  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
+kios = pd.read_csv(DATA + "kios_flights.csv", sep=";")  
 
 for n in range(1, 8):  
-    f \= kios\[kios\["flight"\] \=\= n\]  
-    power \= (f\["battery\_voltage"\] / 1000) \* (f\["battery\_current"\] / 1000)   \# 전력(W)  
-    seconds \= len(f) / 10                                                   \# 비행 시간(초)  
-    energy \= (power \* 0.1).sum() / 3600                                     \# 에너지(Wh)  
+    f = kios[kios["flight"] == n]  
+    power = (f["battery_voltage"] / 1000) * (f["battery_current"] / 1000)   # 전력(W)  
+    seconds = len(f) / 10                                                   # 비행 시간(초)  
+    energy = (power * 0.1).sum() / 3600                                     # 에너지(Wh)  
     print(f"{n}번 비행: {seconds:6.0f}초, 평균 전력 {power.mean():4.0f} W, 에너지 {energy:6.1f} Wh")  
 ```
 
@@ -4157,7 +4246,7 @@ for n in range(1, 8):
 7번 비행:    174초, 평균 전력  873 W, 에너지   42.1 Wh  
 전력에 시간을 곱하면 에너지입니다. 한 줄이 0.1초이므로 전력에 0.1을 곱해 모두 더하면 W·초가 되고, 3600으로 나누면 Wh가 됩니다. 0.1초마다 한 줄씩 기록되므로 줄 수를 10으로 나누면 비행 시간(초)입니다.
 
-오래 난 비행일수록 에너지를 많이 썼습니다. 그런데 평균 전력은 742 W에서 963 W 사이로, 비행 시간이 15배 차이 나는 것에 비하면 서로 비슷합니다. 예제 2-17에서 가상 드론으로 확인한 '떠 있는 것만으로 전기를 쓴다'는 사실이 실제 드론에서도 그대로 나타납니다. 다만 4번 비행은 다른 비행보다 평균 전력이 눈에 띄게 큽니다. 왜 그랬을지는 이 표만으로는 알 수 없습니다. 3-2에서 그래프로 그려 보면 실마리를 찾을 수 있습니다.
+오래 난 비행일수록 에너지를 많이 썼습니다. 그런데 평균 전력은 742 W에서 963 W 사이로, 비행 시간이 15배 차이 나는 것에 비하면 서로 비슷합니다. 예제 2-19에서 가상 드론으로 확인한 '떠 있는 것만으로 전기를 쓴다'는 사실이 실제 드론에서도 그대로 나타납니다. 다만 4번 비행은 다른 비행보다 평균 전력이 눈에 띄게 큽니다. 왜 그랬을지는 이 표만으로는 알 수 없습니다. 3-2에서 그래프로 그려 보면 실마리를 찾을 수 있습니다.
 
 
 ### **핵심 정리**
@@ -4174,8 +4263,8 @@ for n in range(1, 8):
    2. 풍속  
    3. 습도  
    4. 기압  
-2. 예제 2-16에서 기준 풍속을 5.0에서 6.0으로 바꾸면 비행 가능한 날은 며칠이 되는지 표를 보고 쓰시오.  
-3. 예제 2-17의 결과만 보고 '코드론에듀는 빠르게 날수록 배터리를 아낀다'고 결론 내면 안 되는 까닭을 쓰시오.
+2. 예제 2-18에서 기준 풍속을 5.0에서 6.0으로 바꾸면 비행 가능한 날은 며칠이 되는지 표를 보고 쓰시오.  
+3. 예제 2-19의 결과만 보고 '코드론에듀는 빠르게 날수록 배터리를 아낀다'고 결론 내면 안 되는 까닭을 쓰시오.
 
 ## **Ⅱ단원 마무리**
 
@@ -4266,21 +4355,21 @@ for n in range(1, 8):
 **예제 3-1. 배송 시나리오 시뮬레이션**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-route \= \[200, 150, 200, 150\]        \# 각 구간의 거리(cm)
+route = [200, 150, 200, 150]        # 각 구간의 거리(cm)
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()  
 for distance in route:  
-    drone.move\_forward(distance, speed=0.5)  
-    drone.turn\_right(90)  
-print("최종 위치    :", drone.get\_pos\_x(), drone.get\_pos\_y())  
+    drone.move_forward(distance, speed=0.5)  
+    drone.turn_right(90)  
+print("최종 위치    :", drone.get_pos_x(), drone.get_pos_y())  
 drone.land()
 
-print("총 비행 시간 :", drone.sim\_log\[-1\]\["시간"\], "초")    \# 가상 전용  
-print("남은 배터리  :", drone.get\_battery(), "%")  
+print("총 비행 시간 :", drone.sim_log[-1]["시간"], "초")    # 가상 전용  
+print("남은 배터리  :", drone.get_battery(), "%")  
 drone.close()  
 ```
 실행 결과
@@ -4313,24 +4402,24 @@ drone.close()
 **예제 3-2. 속도를 바꿔 가며 실험하기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-route \= \[200, 150, 200, 150\]  
-results \= \[\]
+route = [200, 150, 200, 150]  
+results = []
 
-for speed in \[0.3, 0.5, 0.8\]:  
-    drone \= Drone(verbose=False)        \# 가상 전용: 비행 안내문 끄기  
+for speed in [0.3, 0.5, 0.8]:  
+    drone = Drone(verbose=False)        # 가상 전용: 비행 안내문 끄기  
     drone.pair()  
     drone.takeoff()  
     for distance in route:  
-        drone.move\_forward(distance, speed=speed)  
-        drone.turn\_right(90)  
-    x, y \= drone.get\_pos\_x(), drone.get\_pos\_y()  
+        drone.move_forward(distance, speed=speed)  
+        drone.turn_right(90)  
+    x, y = drone.get_pos_x(), drone.get_pos_y()  
     drone.land()  
-    log \= drone.sim\_log\[-1\]             \# 가상 전용: 마지막 기록  
+    log = drone.sim_log[-1]             # 가상 전용: 마지막 기록  
     results.append({"속도": speed,  
-                    "비행시간": log\["시간"\],  
-                    "배터리소모": round(100 \- log\["배터리"\], 1),  
+                    "비행시간": log["시간"],  
+                    "배터리소모": round(100 - log["배터리"], 1),  
                     "도착위치": (x, y)})  
     drone.close()
 
@@ -4342,7 +4431,7 @@ for r in results:
 {'속도': 0.3, '비행시간': 32.33, '배터리소모': 7.7, '도착위치': (0.0, \-0.0)}  
 {'속도': 0.5, '비행시간': 23.0, '배터리소모': 5.8, '도착위치': (0.0, \-0.0)}  
 {'속도': 0.8, '비행시간': 17.75, '배터리소모': 4.8, '도착위치': (0.0, \-0.0)}  
-x, y \= … 처럼 쉼표로 이어 쓰면 값 두 개를 한 줄에 담을 수 있습니다. 결과는 2-4의 예제 2-17과 같은 방향입니다. 빠르게 날수록 비행 시간이 짧아지고, 떠 있는 시간이 줄어 배터리도 덜 썼습니다. 이는 가상 드론에 '떠 있는 동안 계속 배터리를 쓴다'는 규칙이 들어 있기 때문입니다. 시뮬레이션 결과를 해석할 때는 그 속에 어떤 규칙이 들어 있는지 알아야 합니다.
+x, y \= … 처럼 쉼표로 이어 쓰면 값 두 개를 한 줄에 담을 수 있습니다. 결과는 2-4의 예제 2-19과 같은 방향입니다. 빠르게 날수록 비행 시간이 짧아지고, 떠 있는 시간이 줄어 배터리도 덜 썼습니다. 이는 가상 드론에 '떠 있는 동안 계속 배터리를 쓴다'는 규칙이 들어 있기 때문입니다. 시뮬레이션 결과를 해석할 때는 그 속에 어떤 규칙이 들어 있는지 알아야 합니다.
 
 ### **■ 4\. 바람의 영향 확인하기**
 
@@ -4351,22 +4440,22 @@ x, y \= … 처럼 쉼표로 이어 쓰면 값 두 개를 한 줄에 담을 수 
 **예제 3-3. 바람을 바꿔 가며 실험하기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-route \= \[200, 150, 200, 150\]
+route = [200, 150, 200, 150]
 
-for wind in \[0, 2, 4, 6\]:  
-    drone \= Drone(verbose=False)  
-    drone.sim\_set\_wind(wind)            \# 가상 전용: 풍속(m/s)  
+for wind in [0, 2, 4, 6]:  
+    drone = Drone(verbose=False)  
+    drone.sim_set_wind(wind)            # 가상 전용: 풍속(m/s)  
     drone.pair()  
     drone.takeoff()  
     for distance in route:  
-        drone.move\_forward(distance, speed=0.5)  
-        drone.turn\_right(90)  
-    x, y \= drone.get\_pos\_x(), drone.get\_pos\_y()  
+        drone.move_forward(distance, speed=0.5)  
+        drone.turn_right(90)  
+    x, y = drone.get_pos_x(), drone.get_pos_y()  
     drone.land()  
-    away \= round((x \*\* 2 \+ y \*\* 2\) \*\* 0.5, 1\)    \# 출발지와의 거리  
-    used \= round(100 \- drone.sim\_log\[-1\]\["배터리"\], 1\)  
+    away = round((x ** 2 + y ** 2) ** 0.5, 1)    # 출발지와의 거리  
+    used = round(100 - drone.sim_log[-1]["배터리"], 1)  
     print({"바람": wind, "배터리소모": used, "도착위치": (x, y), "출발지와의거리": away})  
     drone.close()  
 ```
@@ -4385,32 +4474,32 @@ for wind in \[0, 2, 4, 6\]:
 **예제 3-4. 실험 결과를 표로 정리하고 저장하기**
 ```
 
-from drone\_sim import \*  
+from drone_sim import *  
 import pandas as pd
 
-route \= \[200, 150, 200, 150\]  
-results \= \[\]
+route = [200, 150, 200, 150]  
+results = []
 
-for speed in \[0.3, 0.5, 0.8\]:  
-    for wind in \[0, 3, 6\]:  
-        drone \= Drone(verbose=False)  
-        drone.sim\_set\_wind(wind)  
+for speed in [0.3, 0.5, 0.8]:  
+    for wind in [0, 3, 6]:  
+        drone = Drone(verbose=False)  
+        drone.sim_set_wind(wind)  
         drone.pair()  
         drone.takeoff()  
         for distance in route:  
-            drone.move\_forward(distance, speed=speed)  
-            drone.turn\_right(90)  
-        x, y \= drone.get\_pos\_x(), drone.get\_pos\_y()  
+            drone.move_forward(distance, speed=speed)  
+            drone.turn_right(90)  
+        x, y = drone.get_pos_x(), drone.get_pos_y()  
         drone.land()  
-        log \= drone.sim\_log\[-1\]  
+        log = drone.sim_log[-1]  
         results.append({"속도": speed, "바람": wind,  
-                        "비행시간": log\["시간"\],  
-                        "배터리소모": round(100 \- log\["배터리"\], 1),  
-                        "이탈거리": round((x \*\* 2 \+ y \*\* 2\) \*\* 0.5, 1)})  
+                        "비행시간": log["시간"],  
+                        "배터리소모": round(100 - log["배터리"], 1),  
+                        "이탈거리": round((x ** 2 + y ** 2) ** 0.5, 1)})  
         drone.close()
 
-df \= pd.DataFrame(results)  
-df.to\_csv("../저장/sim\_result.csv", index=False, encoding="utf-8-sig")  
+df = pd.DataFrame(results)  
+df.to_csv("../저장/sim_result.csv", index=False, encoding="utf-8-sig")  
 print(df)  
 ```
 실행 결과
@@ -4494,20 +4583,20 @@ print(df)
 
 import pandas as pd  
 import matplotlib.pyplot as plt  
-import font\_setup                         \# 한글 글꼴 설정
+import font_setup                         # 한글 글꼴 설정
 
-df \= pd.read\_csv("../저장/sim\_result.csv")  
-calm \= df\[df\["바람"\] \== 0\]                 \# 바람 조건을 고정하고 비교
+df = pd.read_csv("../저장/sim_result.csv")  
+calm = df[df["바람"] == 0]                 # 바람 조건을 고정하고 비교
 
 plt.figure(figsize=(5, 3))  
-plt.bar(calm\["속도"\].astype(str), calm\["비행시간"\], width=0.5, color="\#4f56a8")  
+plt.bar(calm["속도"].astype(str), calm["비행시간"], width=0.5, color="#4f56a8")  
 plt.title("속도에 따른 비행 시간 (바람 없음)")  
 plt.xlabel("속도 (m/s)")  
 plt.ylabel("비행 시간 (초)")  
-plt.tight\_layout()  
-plt.savefig("../저장/graph\_speed.png", dpi=150)  
-print("그래프를 ../저장/graph\_speed.png 로 저장했습니다.")  
-print(calm\[\["속도", "비행시간"\]\])  
+plt.tight_layout()  
+plt.savefig("../저장/graph_speed.png", dpi=150)  
+print("그래프를 ../저장/graph_speed.png 로 저장했습니다.")  
+print(calm[["속도", "비행시간"]])  
 ```
 실행 결과
 
@@ -4531,31 +4620,31 @@ print(calm\[\["속도", "비행시간"\]\])
 **예제 3-6. 시간에 따른 배터리 변화**
 ```
 
-from drone\_sim import \*  
+from drone_sim import *  
 import pandas as pd  
 import matplotlib.pyplot as plt  
-import font\_setup
+import font_setup
 
-drone \= Drone(verbose=False)  
+drone = Drone(verbose=False)  
 drone.pair()  
 drone.takeoff()  
-for distance in \[200, 150, 200, 150\]:  
-    drone.move\_forward(distance, speed=0.5)  
-    drone.turn\_right(90)  
+for distance in [200, 150, 200, 150]:  
+    drone.move_forward(distance, speed=0.5)  
+    drone.turn_right(90)  
 drone.land()  
-drone.sim\_save\_log("../저장/flight\_log.csv")  
+drone.sim_save_log("../저장/flight_log.csv")  
 drone.close()
 
-df \= pd.read\_csv("../저장/flight\_log.csv")  
+df = pd.read_csv("../저장/flight_log.csv")  
 plt.figure(figsize=(5, 3))  
-plt.plot(df\["시간"\], df\["배터리"\], marker="o", color="\#c2410c")  
+plt.plot(df["시간"], df["배터리"], marker="o", color="#c2410c")  
 plt.title("비행 시간에 따른 배터리 변화")  
 plt.xlabel("시간 (초)")  
 plt.ylabel("배터리 (%)")  
 plt.grid(True, linewidth=0.5)  
-plt.tight\_layout()  
-plt.savefig("../저장/graph\_battery.png", dpi=150)  
-print("저장 완료. 마지막 배터리:", df\["배터리"\].iloc\[-1\], "%")  
+plt.tight_layout()  
+plt.savefig("../저장/graph_battery.png", dpi=150)  
+print("저장 완료. 마지막 배터리:", df["배터리"].iloc[-1], "%")  
 ```
 실행 결과
 
@@ -4575,20 +4664,20 @@ print("저장 완료. 마지막 배터리:", df\["배터리"\].iloc\[-1\], "%")
 
 import pandas as pd  
 import matplotlib.pyplot as plt  
-import font\_setup
+import font_setup
 
-df \= pd.read\_csv("../저장/sim\_result.csv")  
+df = pd.read_csv("../저장/sim_result.csv")  
 plt.figure(figsize=(5.2, 3.2))  
-for speed, mark in \[(0.3, "o"), (0.5, "s"), (0.8, "^")\]:  
-    same \= df\[df\["속도"\] \== speed\]  
-    plt.plot(same\["바람"\], same\["배터리소모"\], marker=mark, label=f"속도 {speed} m/s")  
+for speed, mark in [(0.3, "o"), (0.5, "s"), (0.8, "^")]:  
+    same = df[df["속도"] == speed]  
+    plt.plot(same["바람"], same["배터리소모"], marker=mark, label=f"속도 {speed} m/s")  
 plt.title("바람에 따른 배터리 소모량")  
 plt.xlabel("풍속 (m/s)")  
 plt.ylabel("배터리 소모 (%)")  
 plt.legend()  
 plt.grid(True, linewidth=0.5)  
-plt.tight\_layout()  
-plt.savefig("../저장/graph\_wind.png", dpi=150)  
+plt.tight_layout()  
+plt.savefig("../저장/graph_wind.png", dpi=150)  
 print(df.pivot(index="바람", columns="속도", values="배터리소모"))  
 ```
 실행 결과
@@ -4634,28 +4723,28 @@ for speed, mark in \[(0.3, "o"), …\]는 튜플 리스트에서 속도와 점 �
 
 import pandas as pd  
 import matplotlib.pyplot as plt  
-import font\_setup  
+import font_setup  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
-f7 \= kios\[kios\["flight"\] \=\= 7\].copy()  
-f7\["시간"\] \= (f7\["seq"\] \- f7\["seq"\].min()) / 10  
-f7\["전류"\] \= f7\["battery\_current"\] / 1000  
+kios = pd.read_csv(DATA + "kios_flights.csv", sep=";")  
+f7 = kios[kios["flight"] == 7].copy()  
+f7["시간"] = (f7["seq"] - f7["seq"].min()) / 10  
+f7["전류"] = f7["battery_current"] / 1000  
 
-fig, ax \= plt.subplots(2, 1, figsize\=(7, 4.5), sharex\=True)   \# 위아래 두 칸, 가로축은 함께 쓰기  
-ax\[0\].plot(f7\["시간"\], f7\["position\_z"\], color\="\#4f56a8")  
-ax\[0\].set\_ylabel("높이 (m)")  
-ax\[0\].set\_title("실제 드론의 7번 비행: 높이와 전류")  
-ax\[1\].plot(f7\["시간"\], f7\["전류"\], color\="\#c2410c")  
-ax\[1\].set\_ylabel("전류 (A)")  
-ax\[1\].set\_xlabel("시간 (초)")  
-plt.tight\_layout()  
-plt.savefig("../저장/real\_flight.png", dpi\=150)  
+fig, ax = plt.subplots(2, 1, figsize=(7, 4.5), sharex=True)   # 위아래 두 칸, 가로축은 함께 쓰기  
+ax[0].plot(f7["시간"], f7["position_z"], color="#4f56a8")  
+ax[0].set_ylabel("높이 (m)")  
+ax[0].set_title("실제 드론의 7번 비행: 높이와 전류")  
+ax[1].plot(f7["시간"], f7["전류"], color="#c2410c")  
+ax[1].set_ylabel("전류 (A)")  
+ax[1].set_xlabel("시간 (초)")  
+plt.tight_layout()  
+plt.savefig("../저장/real_flight.png", dpi=150)  
 plt.show()  
 
-top \= f7.loc\[f7\["전류"\].idxmax()\]  
-print(f"전류가 가장 컸던 때: {top\['시간'\]:.1f}초, {top\['전류'\]:.1f} A, 높이 {top\['position\_z'\]:.1f} m")  
+top = f7.loc[f7["전류"].idxmax()]  
+print(f"전류가 가장 컸던 때: {top['시간']:.1f}초, {top['전류']:.1f} A, 높이 {top['position_z']:.1f} m")  
 ```
 
 실행 결과
@@ -4670,25 +4759,25 @@ plt.subplots(2, 1)은 그림 칸을 위아래 두 개로 나눕니다. ax\[0\]�
 
 import pandas as pd  
 import matplotlib.pyplot as plt  
-import font\_setup  
+import font_setup  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-kios \= pd.read\_csv(DATA \+ "kios\_flights.csv", sep\=";")  
-f7 \= kios\[kios\["flight"\] \=\= 7\].copy()  
-f7\["시간"\] \= (f7\["seq"\] \- f7\["seq"\].min()) / 10  
+kios = pd.read_csv(DATA + "kios_flights.csv", sep=";")  
+f7 = kios[kios["flight"] == 7].copy()  
+f7["시간"] = (f7["seq"] - f7["seq"].min()) / 10  
 
-plt.figure(figsize\=(7, 3))  
-plt.plot(f7\["시간"\], f7\["wind\_speed"\], linewidth\=0.8, color\="\#4f56a8")  
-plt.axhline(f7\["wind\_speed"\].median(), color\="\#c2410c", linestyle\="\-\-", label\="중앙값")  
+plt.figure(figsize=(7, 3))  
+plt.plot(f7["시간"], f7["wind_speed"], linewidth=0.8, color="#4f56a8")  
+plt.axhline(f7["wind_speed"].median(), color="#c2410c", linestyle="--", label="중앙값")  
 plt.title("7번 비행: 기체에 단 풍속계의 값")  
 plt.xlabel("시간 (초)")  
 plt.ylabel("풍속 (m/s)")  
 plt.legend()  
-plt.tight\_layout()  
-plt.savefig("../저장/real\_wind.png", dpi\=150)  
+plt.tight_layout()  
+plt.savefig("../저장/real_wind.png", dpi=150)  
 plt.show()  
-print("그래프를 ../저장/real\_wind.png 로 저장했습니다.")  
+print("그래프를 ../저장/real_wind.png 로 저장했습니다.")  
 ```
 
 실행 결과
@@ -4703,35 +4792,35 @@ print("그래프를 ../저장/real\_wind.png 로 저장했습니다.")
 
 import pandas as pd  
 import matplotlib.pyplot as plt  
-import font\_setup  
+import font_setup  
 
-DATA \= "../data/"  
+DATA = "../data/"  
 
-minwon \= pd.read\_excel(DATA \+ "drone\_minwon.xlsx", header\=1)  
-minwon.columns \= \["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"\]  
-minwon \= minwon.dropna(subset\=\["비행승인"\])  
-minwon\["연도"\] \= minwon\["연월"\].str\[:4\].astype(int)  
-minwon\["월"\] \= minwon\["연월"\].str\[5:\].str.replace("월", "").astype(int)   \# "2020년 8월" → 8  
+minwon = pd.read_excel(DATA + "drone_minwon.xlsx", header=1)  
+minwon.columns = ["연월", "기체신고", "사업등록", "비행승인", "촬영허가", "원스톱"]  
+minwon = minwon.dropna(subset=["비행승인"])  
+minwon["연도"] = minwon["연월"].str[:4].astype(int)  
+minwon["월"] = minwon["연월"].str[5:].str.replace("월", "").astype(int)   # "2020년 8월" → 8  
 
-fig, ax \= plt.subplots(1, 2, figsize\=(9, 3.4))  
-ax\[0\].plot(range(len(minwon)), minwon\["비행승인"\], color\="\#4f56a8")  
-ax\[0\].set\_title("달마다 비행승인 신청 건수")  
-ax\[0\].set\_xlabel("2020년 8월부터 지난 달 수")  
-ax\[0\].set\_ylabel("신청 건수")  
+fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))  
+ax[0].plot(range(len(minwon)), minwon["비행승인"], color="#4f56a8")  
+ax[0].set_title("달마다 비행승인 신청 건수")  
+ax[0].set_xlabel("2020년 8월부터 지난 달 수")  
+ax[0].set_ylabel("신청 건수")  
 
-full \= minwon\[(minwon\["연도"\] \>\= 2021) & (minwon\["연도"\] \<\= 2024)\]      \# 열두 달이 모두 있는 해만  
-months \= list(range(1, 13))  
-means \= \[full\[full\["월"\] \=\= m\]\["비행승인"\].mean() for m in months\]  
-ax\[1\].bar(months, means, color\="\#c2410c")  
-ax\[1\].set\_title("월별 평균 (2021\~2024년)")  
-ax\[1\].set\_xlabel("월")  
-ax\[1\].set\_xticks(months)  
-plt.tight\_layout()  
-plt.savefig("../저장/real\_minwon.png", dpi\=150)  
+full = minwon[(minwon["연도"] >= 2021) & (minwon["연도"] <= 2024)]      # 열두 달이 모두 있는 해만  
+months = list(range(1, 13))  
+means = [full[full["월"] == m]["비행승인"].mean() for m in months]  
+ax[1].bar(months, means, color="#c2410c")  
+ax[1].set_title("월별 평균 (2021~2024년)")  
+ax[1].set_xlabel("월")  
+ax[1].set_xticks(months)  
+plt.tight_layout()  
+plt.savefig("../저장/real_minwon.png", dpi=150)  
 plt.show()  
 
-print("가장 많은 달:", months\[means.index(max(means))\], "월, 평균", round(max(means)), "건")  
-print("가장 적은 달:", months\[means.index(min(means))\], "월, 평균", round(min(means)), "건")  
+print("가장 많은 달:", months[means.index(max(means))], "월, 평균", round(max(means)), "건")  
+print("가장 적은 달:", months[means.index(min(means))], "월, 평균", round(min(means)), "건")  
 ```
 
 실행 결과
@@ -4803,17 +4892,17 @@ plt.subplots(1, 2)는 그림 칸을 좌우 두 개로 나눕니다. 왼쪽 꺾�
 
 import math
 
-points \= {  
+points = {  
     "거점A": (1.2, 2.0),  
     "배송지1": (3.6, 4.2),  
     "배송지2": (6.6, 4.0),  
     "배송지3": (7.8, 1.8),  
 }  
-base \= points\["거점A"\]  
+base = points["거점A"]  
 for name, xy in points.items():  
-    if name \== "거점A":  
-        continue                  \# 거점 자신은 건너뛴다  
-    d \= math.dist(base, xy)  
+    if name == "거점A":  
+        continue                  # 거점 자신은 건너뛴다  
+    d = math.dist(base, xy)  
     print(f"거점A → {name} : {round(d, 2)} km")  
 ```
 실행 결과
@@ -4832,18 +4921,18 @@ for name, xy in points.items():
 
 import math
 
-points \= {"거점A": (1.2, 2.0), "배송지1": (3.6, 4.2),  
+points = {"거점A": (1.2, 2.0), "배송지1": (3.6, 4.2),  
           "배송지2": (6.6, 4.0), "배송지3": (7.8, 1.8)}  
-route \= \["거점A", "배송지1", "배송지2", "배송지3", "거점A"\]
+route = ["거점A", "배송지1", "배송지2", "배송지3", "거점A"]
 
-total \= 0  
-for i in range(len(route) \- 1):  
-    leg \= math.dist(points\[route\[i\]\], points\[route\[i \+ 1\]\])  
-    total \= total \+ leg  
-    print(f"{route\[i\]} → {route\[i+1\]} : {round(leg, 2)} km")  
-print("-" \* 30\)  
+total = 0  
+for i in range(len(route) - 1):  
+    leg = math.dist(points[route[i]], points[route[i + 1]])  
+    total = total + leg  
+    print(f"{route[i]} → {route[i+1]} : {round(leg, 2)} km")  
+print("-" * 30)  
 print("총 비행 거리:", round(total, 2), "km")  
-print("속도 10 m/s 로 날면", round(total \* 1000 / 10 / 60, 1), "분 걸린다")  
+print("속도 10 m/s 로 날면", round(total * 1000 / 10 / 60, 1), "분 걸린다")  
 ```
 실행 결과
 
@@ -4865,13 +4954,13 @@ print("속도 10 m/s 로 날면", round(total \* 1000 / 10 / 60, 1), "분 걸린
 
 import math
 
-center, radius \= (5.0, 6.0), 1.25          \# 제한 구역의 중심 좌표와 반지름(km)  
-points \= {"거점A": (1.2, 2.0), "배송지1": (3.6, 4.2),  
+center, radius = (5.0, 6.0), 1.25          # 제한 구역의 중심 좌표와 반지름(km)  
+points = {"거점A": (1.2, 2.0), "배송지1": (3.6, 4.2),  
           "배송지2": (6.6, 4.0), "배송지3": (7.8, 1.8)}
 
 for name, xy in points.items():  
-    gap \= math.dist(xy, center) \- radius    \# 경계까지 남은 거리  
-    state \= "제한 구역 안" if gap \<= 0 else "비행 가능"  
+    gap = math.dist(xy, center) - radius    # 경계까지 남은 거리  
+    state = "제한 구역 안" if gap <= 0 else "비행 가능"  
     print(f"{name:6s} {state:8s} (경계까지 {round(gap, 2)} km)")  
 ```
 실행 결과
@@ -4892,31 +4981,31 @@ for name, xy in points.items():
 ```
 
 import matplotlib.pyplot as plt  
-import font\_setup
+import font_setup
 
-points \= {"거점A": (1.2, 2.0), "배송지1": (3.6, 4.2),  
+points = {"거점A": (1.2, 2.0), "배송지1": (3.6, 4.2),  
           "배송지2": (6.6, 4.0), "배송지3": (7.8, 1.8)}  
-route \= \["거점A", "배송지1", "배송지2", "배송지3"\]
+route = ["거점A", "배송지1", "배송지2", "배송지3"]
 
-fig, ax \= plt.subplots(figsize=(5.2, 3.6))  
-ax.add\_patch(plt.Circle((5.0, 6.0), 1.25, color="\#c0392b", alpha=0.15))   \# 비행 제한 구역  
-ax.text(5.0, 6.0, "비행 제한", ha="center", color="\#c0392b")
+fig, ax = plt.subplots(figsize=(5.2, 3.6))  
+ax.add_patch(plt.Circle((5.0, 6.0), 1.25, color="#c0392b", alpha=0.15))   # 비행 제한 구역  
+ax.text(5.0, 6.0, "비행 제한", ha="center", color="#c0392b")
 
-xs \= \[points\[p\]\[0\] for p in route\]  
-ys \= \[points\[p\]\[1\] for p in route\]  
-ax.plot(xs, ys, marker="o", color="\#4f56a8", linewidth=2)  
+xs = [points[p][0] for p in route]  
+ys = [points[p][1] for p in route]  
+ax.plot(xs, ys, marker="o", color="#4f56a8", linewidth=2)  
 for name, (x, y) in points.items():  
-    ax.text(x, y \- 0.45, name, ha="center")
+    ax.text(x, y - 0.45, name, ha="center")
 
-ax.set\_title("드론 배송 경로")  
-ax.set\_xlabel("동서 방향 (km)")  
-ax.set\_ylabel("남북 방향 (km)")  
-ax.set\_xlim(0, 9); ax.set\_ylim(0.5, 8\)  
-ax.set\_aspect("equal")  
+ax.set_title("드론 배송 경로")  
+ax.set_xlabel("동서 방향 (km)")  
+ax.set_ylabel("남북 방향 (km)")  
+ax.set_xlim(0, 9); ax.set_ylim(0.5, 8)  
+ax.set_aspect("equal")  
 ax.grid(True, linewidth=0.5)  
-plt.tight\_layout()  
-plt.savefig("../저장/map\_route.png", dpi=150)  
-print("지도를 ../저장/map\_route.png 로 저장했습니다.")  
+plt.tight_layout()  
+plt.savefig("../저장/map_route.png", dpi=150)  
+print("지도를 ../저장/map_route.png 로 저장했습니다.")  
 ```
 실행 결과
 
@@ -4941,11 +5030,11 @@ folium.Map()은 지도를 만드는 함수입니다. 만든 지도를 m이라는
 
 import folium  
 
-m \= folium.Map(tiles\=None)  
+m = folium.Map(tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
 m  
 ```
 세계 지도가 나옵니다. 어디를 볼지 정하지 않았기 때문에 folium이 정해 둔 기본 모습으로 그린 것입니다. import 줄은 한 번만 실행하면 되므로 ②부터는 적지 않습니다.
@@ -4970,11 +5059,11 @@ m
 
 ```
 
-m \= folium.Map(location\=\[36.7166, 127.4991\], tiles\=None)  
+m = folium.Map(location=[36.7166, 127.4991], tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
 m  
 ```
 이번에는 충청도 일대가 나옵니다. 같은 함수인데 인자 하나를 넣었더니 처음부터 원하는 곳이 열렸습니다. 위도와 경도의 순서를 바꿔 적으면 전혀 다른 곳이 열리니 주의합니다.
@@ -4985,11 +5074,11 @@ m
 
 ```
 
-m \= folium.Map(location\=\[36.7166, 127.4991\], zoom\_start\=12, tiles\=None)  
+m = folium.Map(location=[36.7166, 127.4991], zoom_start=12, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
 m  
 ```
 활주로가 보일 만큼 가까워졌습니다. zoom\_start를 8, 10, 15로 바꿔 가며 실행해 보세요. 인자가 여러 개일 때는 쉼표로 나누어 적습니다.
@@ -5000,12 +5089,12 @@ m
 
 ```
 
-m \= folium.Map(location\=\[36.7166, 127.4991\], zoom\_start\=12, tiles\=None)  
+m = folium.Map(location=[36.7166, 127.4991], zoom_start=12, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
-folium.Marker(location\=\[36.7166, 127.4991\]).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
+folium.Marker(location=[36.7166, 127.4991]).add_to(m)  
 m  
 ```
 공항 자리에 파란 표식이 섰습니다. folium.TileLayer()와 마찬가지로 folium.Marker()도 만들기만 해서는 지도에 나타나지 않습니다. 뒤에 .add\_to(m)을 붙여야 지도 m 위에 올라갑니다.
@@ -5016,14 +5105,14 @@ m
 
 ```
 
-m \= folium.Map(location\=\[36.7166, 127.4991\], zoom\_start\=12, tiles\=None)  
+m = folium.Map(location=[36.7166, 127.4991], zoom_start=12, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
-folium.Marker(location\=\[36.7166, 127.4991\],  
-              tooltip\="청주국제공항",  
-              icon\=folium.Icon(color\="red", icon\="plane")).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
+folium.Marker(location=[36.7166, 127.4991],  
+              tooltip="청주국제공항",  
+              icon=folium.Icon(color="red", icon="plane")).add_to(m)  
 m  
 ```
 표식이 빨간색으로 바뀌고 비행기 그림이 들어갔습니다. 마우스를 올리면 '청주국제공항'이 보입니다. color를 "green", "orange", "purple"로, icon을 "home", "star", "flag"로 바꿔 보세요.
@@ -5038,19 +5127,19 @@ m
 
 ```
 
-places \= {  
-    "청주국제공항": \[36.7166, 127.4991\],  
-    "김포국제공항": \[37.5569, 126.7975\],  
-    "제주국제공항": \[33.5122, 126.4928\],  
-    "김해국제공항": \[35.1806, 128.9381\],  
+places = {  
+    "청주국제공항": [36.7166, 127.4991],  
+    "김포국제공항": [37.5569, 126.7975],  
+    "제주국제공항": [33.5122, 126.4928],  
+    "김해국제공항": [35.1806, 128.9381],  
 }  
 
-m \= folium.Map(location\=places\["제주국제공항"\], zoom\_start\=12, tiles\=None)  
+m = folium.Map(location=places["제주국제공항"], zoom_start=12, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
-folium.Marker(location\=places\["제주국제공항"\], tooltip\="제주국제공항").add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
+folium.Marker(location=places["제주국제공항"], tooltip="제주국제공항").add_to(m)  
 m  
 ```
 places\["제주국제공항"\]은 \[33.5122, 126.4928\]을 돌려주므로 location에 그대로 넣을 수 있습니다. 대괄호 안의 이름을 "김포국제공항"으로 바꾸면 지도와 표식이 함께 그곳으로 옮겨 갑니다. 숫자를 직접 고칠 때보다 틀릴 일이 훨씬 적습니다.
@@ -5061,13 +5150,13 @@ places\["제주국제공항"\]은 \[33.5122, 126.4928\]을 돌려주므로 locat
 
 ```
 
-m \= folium.Map(location\=\[36.0, 127.8\], zoom\_start\=7, tiles\=None)  
+m = folium.Map(location=[36.0, 127.8], zoom_start=7, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
-for name in places:                      \# 딕셔너리에서 장소를 하나씩 꺼낸다  
-    folium.Marker(location\=places\[name\], tooltip\=name).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
+for name in places:                      # 딕셔너리에서 장소를 하나씩 꺼낸다  
+    folium.Marker(location=places[name], tooltip=name).add_to(m)  
 m  
 ```
 표식이 네 개 섰습니다. 네 곳이 모두 보이도록 지도의 한가운데를 나라 가운데쯤으로 옮기고 zoom\_start를 7로 줄였습니다. 딕셔너리에 장소를 하나 더 적고 다시 실행해 보세요. for 문과 그 아래는 한 글자도 고치지 않아도 표식이 다섯 개가 됩니다.
@@ -5080,20 +5169,20 @@ m
 
 import pandas as pd  
 
-df \= pd.DataFrame({  
-    "공항": \["청주국제공항", "김포국제공항", "제주국제공항", "김해국제공항"\],  
-    "위도": \[36.7166, 37.5569, 33.5122, 35.1806\],  
-    "경도": \[127.4991, 126.7975, 126.4928, 128.9381\],  
+df = pd.DataFrame({  
+    "공항": ["청주국제공항", "김포국제공항", "제주국제공항", "김해국제공항"],  
+    "위도": [36.7166, 37.5569, 33.5122, 35.1806],  
+    "경도": [127.4991, 126.7975, 126.4928, 128.9381],  
 })  
 
-m \= folium.Map(location\=\[36.0, 127.8\], zoom\_start\=7, tiles\=None)  
+m = folium.Map(location=[36.0, 127.8], zoom_start=7, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
-for i in range(len(df)):                 \# 표의 행을 처음부터 끝까지  
-    folium.Marker(location\=\[df\["위도"\]\[i\], df\["경도"\]\[i\]\],  
-                  tooltip\=df\["공항"\]\[i\]).add\_to(m)  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
+for i in range(len(df)):                 # 표의 행을 처음부터 끝까지  
+    folium.Marker(location=[df["위도"][i], df["경도"][i]],  
+                  tooltip=df["공항"][i]).add_to(m)  
 m  
 ```
 ⑦과 똑같은 지도가 나옵니다. df\["위도"\]\[i\]는 '위도 열의 i번째 값'입니다. range(len(df))가 0부터 마지막 행까지 번호를 차례로 만들어 주므로, 행이 네 개든 사천 개든 for 문은 그대로입니다. pd.read\_csv()로 읽은 표도 같은 방법으로 올릴 수 있습니다.
@@ -5138,19 +5227,19 @@ m
 
 import folium  
 
-airport \= \[36.7166, 127.4991\]              \# 청주국제공항(위도, 경도)  
+airport = [36.7166, 127.4991]              # 청주국제공항(위도, 경도)  
 
-m \= folium.Map(location\=airport, zoom\_start\=11, tiles\=None)  
+m = folium.Map(location=airport, zoom_start=11, tiles=None)  
 folium.TileLayer(  
     "OpenStreetMap",  
-    referrer\_policy\="strict\-origin\-when\-cross\-origin",   \# 지도를 요청하는 곳을 밝힌다  
-).add\_to(m)  
-folium.Marker(location\=airport, tooltip\="청주국제공항").add\_to(m)  
-folium.Circle(location\=airport, radius\=9300,         \# 반지름 단위는 m  
-              color\="red", fill\=True, fill\_opacity\=0.1,  
-              tooltip\="관제권(반지름 9.3 km)").add\_to(m)  
-folium.CircleMarker(location\=airport, radius\=9.3, color\="blue").add\_to(m)   \# 비교용: 화면 픽셀 단위  
-m.save("../저장/airport\_map.html")  
+    referrer_policy="strict-origin-when-cross-origin",   # 지도를 요청하는 곳을 밝힌다  
+).add_to(m)  
+folium.Marker(location=airport, tooltip="청주국제공항").add_to(m)  
+folium.Circle(location=airport, radius=9300,         # 반지름 단위는 m  
+              color="red", fill=True, fill_opacity=0.1,  
+              tooltip="관제권(반지름 9.3 km)").add_to(m)  
+folium.CircleMarker(location=airport, radius=9.3, color="blue").add_to(m)   # 비교용: 화면 픽셀 단위  
+m.save("../저장/airport_map.html")  
 m  
 ```
 빨간 원이 관제권입니다. 지도를 확대·축소해 보세요. 빨간 원은 지도를 키우면 함께 커지고, 파란 원은 언제나 같은 크기로 보입니다. m.save()는 지도를 저장 폴더의 airport\_map.html 파일로 저장합니다. 이 파일은 웹 브라우저로 열어 볼 수 있습니다.
@@ -5228,22 +5317,22 @@ m
 import math  
 import pandas as pd
 
-stops \= \[(3.6, 4.2), (6.6, 4.0), (7.8, 1.8)\]          \# 배송지 좌표(km)  
-center, radius \= (5.0, 6.0), 1.25                     \# 제한 구역  
-candidates \= {"A": (1.2, 2.0), "B": (5.5, 2.5), "C": (7.0, 3.0)}  
-wind \= {"A": 3.1, "B": 4.6, "C": 2.4}                 \# 연습용 평균 풍속(m/s)
+stops = [(3.6, 4.2), (6.6, 4.0), (7.8, 1.8)]          # 배송지 좌표(km)  
+center, radius = (5.0, 6.0), 1.25                     # 제한 구역  
+candidates = {"A": (1.2, 2.0), "B": (5.5, 2.5), "C": (7.0, 3.0)}  
+wind = {"A": 3.1, "B": 4.6, "C": 2.4}                 # 연습용 평균 풍속(m/s)
 
-rows \= \[\]  
+rows = []  
 for name, xy in candidates.items():  
-    dists \= \[math.dist(xy, s) for s in stops\]  
+    dists = [math.dist(xy, s) for s in stops]  
     rows.append({  
         "후보": name,  
         "평균거리": round(sum(dists) / len(dists), 2),  
         "최대거리": round(max(dists), 2),  
-        "제한여유": round(math.dist(xy, center) \- radius, 2),  
-        "평균풍속": wind\[name\],  
+        "제한여유": round(math.dist(xy, center) - radius, 2),  
+        "평균풍속": wind[name],  
     })  
-df \= pd.DataFrame(rows)  
+df = pd.DataFrame(rows)  
 print(df)  
 ```
 실행 결과
@@ -5267,35 +5356,35 @@ print(df)
 import math  
 import pandas as pd
 
-stops \= \[(3.6, 4.2), (6.6, 4.0), (7.8, 1.8)\]  
-center, radius \= (5.0, 6.0), 1.25  
-candidates \= {"A": (1.2, 2.0), "B": (5.5, 2.5), "C": (7.0, 3.0)}  
-wind \= {"A": 3.1, "B": 4.6, "C": 2.4}
+stops = [(3.6, 4.2), (6.6, 4.0), (7.8, 1.8)]  
+center, radius = (5.0, 6.0), 1.25  
+candidates = {"A": (1.2, 2.0), "B": (5.5, 2.5), "C": (7.0, 3.0)}  
+wind = {"A": 3.1, "B": 4.6, "C": 2.4}
 
-rows \= \[\]  
+rows = []  
 for name, xy in candidates.items():  
-    dists \= \[math.dist(xy, s) for s in stops\]  
+    dists = [math.dist(xy, s) for s in stops]  
     rows.append({"후보": name,  
                  "평균거리": round(sum(dists) / len(dists), 2),  
-                 "제한여유": round(math.dist(xy, center) \- radius, 2),  
-                 "평균풍속": wind\[name\]})  
-df \= pd.DataFrame(rows)
+                 "제한여유": round(math.dist(xy, center) - radius, 2),  
+                 "평균풍속": wind[name]})  
+df = pd.DataFrame(rows)
 
-\# 0\~1 점수로 바꾸기(정규화). 1이 가장 좋은 값이 되도록 한다.  
-d \= df\["평균거리"\]  
-df\["거리점수"\] \= 1 \- (d \- d.min()) / (d.max() \- d.min())     \# 작을수록 좋음  
-g \= df\["제한여유"\]  
-df\["여유점수"\] \= (g \- g.min()) / (g.max() \- g.min())         \# 클수록 좋음  
-w \= df\["평균풍속"\]  
-df\["바람점수"\] \= 1 \- (w \- w.min()) / (w.max() \- w.min())     \# 작을수록 좋음
+# 0~1 점수로 바꾸기(정규화). 1이 가장 좋은 값이 되도록 한다.  
+d = df["평균거리"]  
+df["거리점수"] = 1 - (d - d.min()) / (d.max() - d.min())     # 작을수록 좋음  
+g = df["제한여유"]  
+df["여유점수"] = (g - g.min()) / (g.max() - g.min())         # 클수록 좋음  
+w = df["평균풍속"]  
+df["바람점수"] = 1 - (w - w.min()) / (w.max() - w.min())     # 작을수록 좋음
 
-weight \= {"거리": 0.5, "여유": 0.3, "바람": 0.2}             \# 합이 1이 되게 정한다  
-df\["종합점수"\] \= (df\["거리점수"\] \* weight\["거리"\]  
-                \+ df\["여유점수"\] \* weight\["여유"\]  
-                \+ df\["바람점수"\] \* weight\["바람"\]).round(3)
+weight = {"거리": 0.5, "여유": 0.3, "바람": 0.2}             # 합이 1이 되게 정한다  
+df["종합점수"] = (df["거리점수"] * weight["거리"]  
+                + df["여유점수"] * weight["여유"]  
+                + df["바람점수"] * weight["바람"]).round(3)
 
-print(df\[\["후보", "거리점수", "여유점수", "바람점수", "종합점수"\]\].round(3))  
-print("\\n선택:", df.sort\_values("종합점수", ascending=False).iloc\[0\]\["후보"\], "후보")  
+print(df[["후보", "거리점수", "여유점수", "바람점수", "종합점수"]].round(3))  
+print("\\n선택:", df.sort_values("종합점수", ascending=False).iloc[0]["후보"], "후보")  
 ```
 실행 결과
 
@@ -5322,24 +5411,24 @@ print("\\n선택:", df.sort\_values("종합점수", ascending=False).iloc\[0\]\[
 
 import pandas as pd
 
-\# 예제 3-14에서 구한 점수를 그대로 쓴다  
-score \= pd.DataFrame({  
-    "후보": \["A", "B", "C"\],  
-    "거리점수": \[0.000, 0.927, 1.000\],  
-    "여유점수": \[1.000, 0.000, 0.035\],  
-    "바람점수": \[0.682, 0.000, 1.000\],  
+# 예제 3-14에서 구한 점수를 그대로 쓴다  
+score = pd.DataFrame({  
+    "후보": ["A", "B", "C"],  
+    "거리점수": [0.000, 0.927, 1.000],  
+    "여유점수": [1.000, 0.000, 0.035],  
+    "바람점수": [0.682, 0.000, 1.000],  
 })  
-views \= {  
+views = {  
     "효율 중시": {"거리": 0.7, "여유": 0.1, "바람": 0.2},  
     "안전 중시": {"거리": 0.2, "여유": 0.6, "바람": 0.2},  
     "균형": {"거리": 0.34, "여유": 0.33, "바람": 0.33},  
 }  
 for view, w in views.items():  
-    total \= (score\["거리점수"\] \* w\["거리"\]  
-             \+ score\["여유점수"\] \* w\["여유"\]  
-             \+ score\["바람점수"\] \* w\["바람"\])  
-    best \= score\["후보"\]\[total.idxmax()\]  
-    values \= ", ".join(f"{n}={v:.2f}" for n, v in zip(score\["후보"\], total))  
+    total = (score["거리점수"] * w["거리"]  
+             + score["여유점수"] * w["여유"]  
+             + score["바람점수"] * w["바람"])  
+    best = score["후보"][total.idxmax()]  
+    values = ", ".join(f"{n}={v:.2f}" for n, v in zip(score["후보"], total))  
     print(f"{view:8s} → {values} ⇒ 선택: {best}")  
 ```
 실행 결과
@@ -5620,30 +5709,30 @@ AI의 도움을 받든 직접 쓰든, 의사코드를 코드로 옮기는 과정
 **예제 4-1. 의사코드를 코드로 옮기기**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-\# 입력: 구간별 거리 목록, 최소 배터리 기준  
-plan \= \[120, 90, 150, 110\]  
-LIMIT \= 36
+# 입력: 구간별 거리 목록, 최소 배터리 기준  
+plan = [120, 90, 150, 110]  
+LIMIT = 36
 
-drone \= Drone()  
-drone.sim\_set\_battery(38)                   \# 가상 전용: 연습을 위해 배터리를 낮춰 둔다  
-drone.pair()                                \# 드론에 연결한다
+drone = Drone()  
+drone.sim_set_battery(38)                   # 가상 전용: 연습을 위해 배터리를 낮춰 둔다  
+drone.pair()                                # 드론에 연결한다
 
-if drone.get\_battery() \< LIMIT:             \# 만약 배터리가 기준보다 적으면  
-    print("비행 취소: 배터리 부족")          \#   "비행 취소"를 출력하고 끝낸다  
+if drone.get_battery() < LIMIT:             # 만약 배터리가 기준보다 적으면  
+    print("비행 취소: 배터리 부족")          #   "비행 취소"를 출력하고 끝낸다  
 else:  
-    drone.takeoff()                         \# 이륙한다  
-    done \= 0  
-    for n, distance in enumerate(plan, 1):  \# 각 구간에 대하여 반복한다  
-        if drone.get\_battery() \< LIMIT:     \#   만약 배터리가 기준보다 적으면  
-            print(f"복귀: {n}번 구간부터 포기")  \#     "복귀"를 출력하고 반복을 멈춘다  
+    drone.takeoff()                         # 이륙한다  
+    done = 0  
+    for n, distance in enumerate(plan, 1):  # 각 구간에 대하여 반복한다  
+        if drone.get_battery() < LIMIT:     #   만약 배터리가 기준보다 적으면  
+            print(f"복귀: {n}번 구간부터 포기")  #     "복귀"를 출력하고 반복을 멈춘다  
             break  
-        drone.move\_forward(distance)        \#   그 구간만큼 전진한다  
-        done \= done \+ 1  
-    drone.land()                            \# 착륙한다  
-    drone.sim\_save\_log("../저장/flight\_log.csv")  \# 비행 기록을 저장한다  
-    print(f"완료한 구간: {done}개, 남은 배터리: {drone.get\_battery()} %")   \# 출력  
+        drone.move_forward(distance)        #   그 구간만큼 전진한다  
+        done = done + 1  
+    drone.land()                            # 착륙한다  
+    drone.sim_save_log("../저장/flight_log.csv")  # 비행 기록을 저장한다  
+    print(f"완료한 구간: {done}개, 남은 배터리: {drone.get_battery()} %")   # 출력  
 drone.close()  
 ```
 실행 결과
@@ -5722,18 +5811,18 @@ AI가 준 코드는 다음 네 단계로 확인합니다. 앞 단계를 통과�
 **예제 4-2. AI가 만들었다고 가정한 코드**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-target\_m \= 5                      \# 5 m 를 가고 싶다
+target_m = 5                      # 5 m 를 가고 싶다
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
 drone.takeoff()  
-drone.move\_forward(target\_m)      \# 목표 거리만큼 전진  
-print("도착 위치:", drone.get\_pos\_x(), "cm")  
+drone.move_forward(target_m)      # 목표 거리만큼 전진  
+print("도착 위치:", drone.get_pos_x(), "cm")  
 drone.land()  
 drone.close()  
-print("목표였던 거리: 5 m \= 500 cm")  
+print("목표였던 거리: 5 m = 500 cm")  
 ```
 실행 결과
 
@@ -5757,21 +5846,21 @@ print("목표였던 거리: 5 m \= 500 cm")
 **예제 4-3. 단위를 바로잡고 안전장치를 더한 코드**
 ```
 
-from drone\_sim import \*
+from drone_sim import *
 
-target\_m \= 5                               \# 단위를 이름에 드러낸다  
-MIN\_BATTERY \= 30
+target_m = 5                               # 단위를 이름에 드러낸다  
+MIN_BATTERY = 30
 
-drone \= Drone()  
+drone = Drone()  
 drone.pair()  
-if drone.get\_battery() \< MIN\_BATTERY:      \# \[수정 2\] 배터리 확인을 더한다  
+if drone.get_battery() < MIN_BATTERY:      # [수정 2] 배터리 확인을 더한다  
     print("배터리가 부족하여 비행을 취소합니다.")  
 else:  
     drone.takeoff()  
-    drone.move\_forward(target\_m, "m")      \# \[수정 1\] 단위를 m 로 알려 준다  
-    x \= drone.get\_pos\_x()  
+    drone.move_forward(target_m, "m")      # [수정 1] 단위를 m 로 알려 준다  
+    x = drone.get_pos_x()  
     print("도착 위치:", x, "cm")  
-    print("목표 500 cm 에 30 cm 안쪽으로 도달했는가?", abs(x \- 500\) \<= 30\)  
+    print("목표 500 cm 에 30 cm 안쪽으로 도달했는가?", abs(x - 500) <= 30)  
     drone.land()  
 drone.close()  
 ```
@@ -6129,7 +6218,7 @@ print(test)
 | 하는 일 | 본문에서 배운 곳 | 드론 데이터에서 | 이 부록에서 |
 | :---- | :---- | :---- | :---- |
 | 불러와 살펴보기 | 2-2 (예제 2-5, 2-6) | 비행 기록 CSV 열기 | 승객 명단 엑셀 열기 |
-| 빠진 값 다루기 | 2-3 (예제 2-12, 표 2-4) | 빠진 풍속 값 | 빠진 나이 값 |
+| 빠진 값 다루기 | 2-3 (예제 2-14, 표 2-5) | 빠진 풍속 값 | 빠진 나이 값 |
 | 골라내고 세기 | 2-2 (예제 2-8, 2-10) | 앞으로 간 기록만 고르기 | 여성 승객만 고르기 |
 | 막대그래프 | 3-2 (예제 3-5) | 속도별 비행 시간 | 성별·등급별 생존율 |
 | 결정트리 | 4-4 (예제 4-7, 4-8) | 비행 가능 여부 판단 | 생존 여부 예측 |
@@ -6282,7 +6371,7 @@ plt.show()
 
 ### **■ 5\. 나이와 생존**
 
-나이는 263명이 비어 있습니다. 본문 표 2-4의 두 방법 가운데, 여기서는 나이를 아는 1,046명만 남기는 방법(dropna)을 씁니다. 빈칸을 평균 나이로 채우면 어린이가 어른으로 바뀌어 버려, 나이에 따른 차이를 보려는 이 질문에는 맞지 않기 때문입니다.
+나이는 263명이 비어 있습니다. 본문 표 2-5의 두 방법 가운데, 여기서는 나이를 아는 1,046명만 남기는 방법(dropna)을 씁니다. 빈칸을 평균 나이로 채우면 어린이가 어른으로 바뀌어 버려, 나이에 따른 차이를 보려는 이 질문에는 맞지 않기 때문입니다.
 
 **예제 부록 1-4. 나이 분포와 나이대별 생존율**
 ```
@@ -6990,6 +7079,7 @@ import matplotlib.pyplot as plt
 | 드론 원스톱 민원 신청 건수(2020년 8월\~2025년 6월, 월별). 내려받은 파일 그대로입니다(drone\_minwon.xlsx). | 국토교통부 서울지방항공청, 공공데이터포털 | 이용허락범위 제한 없음 | 실전 2-1\~2-3, 실전 3-3 |
 | 배송 드론(DJI Matrice 100)의 실험 비행. 화물 0·250·500 g, 속도 4\~12 m/s, 높이 25\~100 m | Rodrigues, T. A. 외 (2020). Data Collected with Package Delivery Quadcopter Drone. 카네기멜런대. doi:10.1184/R1/12683453 | CC BY 4.0 | 2-4의 '한 걸음 더' |
 | 코드론에듀 센서 사진 6장, 드론 좌표축 그림 2장(그림 센서-1, 2)과 센서 사양 | Robolink, CoDrone EDU Sensor Guide, Drone Function Documentation 2.11판(docs.robolink.com) | 제조사 저작물. 출처를 밝혀 실었으며, 책으로 펴내기 전에 제조사의 사용 허락을 확인해야 합니다. | 센서 안내 |
+| 서울 지하철 1\~8호선 역별·방향별 30분 단위 혼잡도(평일·토요일·일요일). 내려받은 파일 그대로입니다(서울교통공사\_지하철혼잡도정보.csv, cp949). | 서울교통공사, 지하철 혼잡도 정보(2026. 11. 3. 수정), 공공데이터포털(data.go.kr) | 공공데이터포털에 적힌 이용허락범위를 따릅니다. 책으로 펴내기 전에 다시 확인해야 합니다. | 2-2 |
 
 표 부록 7-1. 이 책에서 쓰는 실제 자료
 
@@ -6997,6 +7087,7 @@ import matplotlib.pyplot as plt
 
 * 실제 비행 기록: 7번 비행에서 전류는 올라가는 중에 가장 컸고(약 27 A), 63 m에 머무는 동안 22 A 안팎이었습니다. 풍속계에는 40 m/s까지 튀는 값이 섞여 있어, 평균(7.2 m/s)보다 중앙값(5.4 m/s)이 실제 바람에 가깝습니다.  
 * 배송 드론 실험: 화물이 250 g 늘 때마다 비행 1회 에너지가 약 2 Wh씩 늘었습니다(19.1 → 21.1 → 23.1 Wh). 속도는 10 m/s 근처에서 에너지가 가장 적었습니다(2-4의 '한 걸음 더').  
+* 지하철 혼잡도: 평일 오전 8시의 평균 혼잡도는 7호선(69.3)과 2호선(68.6)이 높았고, 가장 붐빈 곳은 8호선 강동구청 하선(145.7)이었습니다. 주말에는 오전 8시보다 저녁 6시가 더 붐볐습니다.
 * 민원 통계: 비행승인 신청은 2021년 약 10만 9천 건에서 2024년 약 19만 9천 건으로 늘었고, 해마다 12\~2월에 적고 10월에 가장 많았습니다.
 
   ***짚고 가기** CC BY 4.0이란?*
