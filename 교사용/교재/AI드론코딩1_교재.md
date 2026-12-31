@@ -984,7 +984,7 @@ from drone_sim import *
 drone = Drone()  
 drone.pair()
 
-name = "드론-1호"  
+name = "꿀벌1호"  
 battery = drone.get_battery()  
 height = drone.get_height()  
 is_flying = False
@@ -1002,7 +1002,7 @@ drone.close()
 
 \[가상\] 드론에 연결되었습니다. 배터리 100 %  
 \============================  
- 기체 이름 : 드론-1호  
+ 기체 이름 : 꿀벌1호  
  배터리    : 100 %  
  높이      : 0.0 cm  
  비행 중   : False  
@@ -3915,14 +3915,14 @@ drone.takeoff()
 drone.move_forward(200)  
 drone.land()  
 drone.sim_save_log("../저장/flight_log.csv")  # 가상 전용  
-drone.close()
-```
+drone.close()  
 
 \# 저장된 파일을 읽는다  
 with open("../저장/flight\_log.csv", encoding="utf-8-sig") as f:  
     reader \= csv.DictReader(f)  
     for row in reader:  
         print(row\["시간"\], row\["동작"\], row\["배터리"\])  
+```
 실행 결과
 
 \[가상\] 드론에 연결되었습니다. 배터리 100 %  
