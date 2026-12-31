@@ -1721,6 +1721,27 @@ print("1부터 5까지의 합:", total)
 `for`문의 `in` 뒤에 문자열을 넣으면, 왼쪽부터 한 글자씩 꺼내 변수에 담습니다. 글자를 하나 꺼낼 때마다 들여 쓴 명령을 실행합니다.
 
 ```python
+for i in "hello":
+    print(i)
+```
+
+![for i in 'hello'에서 h, e, l, l, o가 순서대로 하나씩 변수 i에 들어가고, print(i)가 그 글자를 보여 주는 그림](images/for-string-hello.png)
+
+그림 1-3. 문자열의 글자가 순서대로 하나씩 i에 들어갑니다
+
+실행 결과
+
+```text
+h
+e
+l
+l
+o
+```
+
+`i`에 `h`가 들어가 `print(i)`가 실행되고, 다음에는 `e`가 들어가 다시 실행됩니다. 이렇게 글자 수만큼, 여기서는 다섯 번 되풀이합니다. 한글 문자열도 똑같습니다.
+
+```python
 word = "드론비행"
 for letter in word:
     print(letter)
