@@ -3274,6 +3274,340 @@ cheer("우리 반", 2)
 
 ---
 
+#### **◆ 한 걸음 더. 푸바오와 함께 배우는 함수와 객체**
+
+> **한마디로** 함수는 **동작 하나에 붙인 이름**이고, 클래스는 **정보와 동작을 함께 담는 틀**입니다. 그 틀로 찍어 낸 하나하나가 객체입니다. `drone = Drone()`도 바로 이 모양입니다.
+
+지금까지 `drone = Drone()`으로 드론 객체를 만들고 `drone.takeoff()`처럼 불러 썼습니다. 이번에는 판다 푸바오가 사는 작은 동물원을 코드로 꾸미며 **함수 → 클래스와 객체 → 메서드 → 패키지와 모듈**을 차례로 직접 만들어 봅니다. 동물원은 왼쪽의 사파리와 오른쪽의 판다월드로 나뉩니다. 사파리에서는 인사 함수를, 판다월드에서는 판다 클래스와 푸바오 객체를 만듭니다.
+
+![왼쪽 사파리와 오른쪽 판다월드로 구성한 동물원](images/fubao-zoo.jpg)
+
+그림 1-4. 왼쪽 사파리와 오른쪽 판다월드로 나눈 수업용 동물원
+
+<sub>이 동물원은 파이썬 구조를 설명하기 위한 수업용 예시입니다. 관찰 문장도 실습용이며 실제 사육 기록이 아닙니다.</sub>
+
+**1. 인사하는 함수 만들기**
+
+```
+def hi():
+    print("안녕하세요!")
+
+hi()
+```
+
+실행 결과
+
+안녕하세요!  
+
+`def`는 함수 정의를 시작하는 말이고 `hi`는 우리가 정한 함수 이름입니다. 괄호 안이 비어 있으므로 넘길 값이 없습니다. 콜론 다음 줄에서 네 칸 들여 쓴 부분이 함수 본문입니다. `def` 부분만 실행하면 아무것도 보이지 않습니다. 함수를 **정의**만 했기 때문입니다. 마지막 줄처럼 이름을 불러 **호출**해야 본문이 실행됩니다.
+
+**2. 이름을 받아 인사하기: 매개변수와 인자**
+
+인사말은 같은데 부르는 이름만 달라집니다. 바뀌는 자리에 `name`이라는 **매개변수**를 둡니다. 호출할 때 넘기는 실제 값 `"푸바오"`는 **인자**입니다.
+
+```
+def hi(name):
+    print(f"안녕, {name}!")
+
+hi("푸바오")
+hi("루이바오")
+```
+
+실행 결과
+
+안녕, 푸바오!  
+안녕, 루이바오!  
+
+| 호출문 | 함수 안에서 name이 가리키는 값 | 화면에 보이는 문장 |
+|---|---|---|
+| `hi("푸바오")` | `"푸바오"` | 안녕, 푸바오! |
+| `hi("루이바오")` | `"루이바오"` | 안녕, 루이바오! |
+
+이제 `hi()`처럼 인자를 빼고 부르면 꼭 필요한 값이 없어 `TypeError`가 납니다.
+
+**3. 인사말을 저장하려면: print와 return**
+
+```
+message = hi("푸바오")      # 위의 print 버전 hi
+print(message)
+```
+
+실행 결과
+
+안녕, 푸바오!  
+None  
+
+첫 줄의 인사말은 함수 안의 `print()`가 보여 준 것입니다. 이 함수는 `return` 없이 끝나므로 아무 값도 돌려주지 않는다는 뜻의 `None`을 돌려줍니다. 그래서 `message`에는 `None`이 담깁니다. 이번에는 `return`으로 인사말을 돌려줍니다.
+
+```
+def hi(name):
+    return f"안녕, {name}!"
+
+message = hi("푸바오")
+print(message)
+print("오늘의 인사", message)
+```
+
+실행 결과
+
+안녕, 푸바오!  
+오늘의 인사 안녕, 푸바오!  
+
+함수를 한 번 불러 받은 문자열을 두 번 썼습니다. 보여 주기만 하는 함수와 값을 돌려주는 함수의 차이는 기초 다지기 18의 `eat()`, `everland_ticket()`에서 본 것과 같습니다.
+
+**4. 이름이 있을 때만 인사하기: for와 if**
+
+```
+names = ["푸바오", "", "루이바오"]
+
+for name in names:
+    if name != "":
+        print(hi(name))
+```
+
+실행 결과
+
+안녕, 푸바오!  
+안녕, 루이바오!  
+
+`for`는 세 값을 차례로 꺼냅니다. 가운데의 빈 문자열 `""`은 `if`의 조건을 만족하지 않으므로 반복은 세 번, `hi()` 호출은 두 번입니다.
+
+**5. 누가 무엇을 먹었을까?: 매개변수 두 개**
+
+```
+def eat(name, food):
+    return f"{name}가 {food}를 먹어요."
+
+print(eat("푸바오", "대나무"))
+print(eat("루이바오", "사과"))
+print(eat("대나무", "푸바오"))      # 순서를 바꾸면?
+```
+
+실행 결과
+
+푸바오가 대나무를 먹어요.  
+루이바오가 사과를 먹어요.  
+대나무가 푸바오를 먹어요.  
+
+인자는 앞에서부터 `name`, `food`에 차례로 연결됩니다. 두 값이 모두 문자열이라 순서를 바꿔도 오류 없이 실행되지만 뜻이 엉뚱해집니다. 오류가 나지 않는다고 맞는 코드는 아닙니다.
+
+**6. 푸바오가 기억할 정보와 할 수 있는 행동: 클래스와 객체**
+
+이름, 키, 몸무게는 판다마다 저장해 둘 **데이터 속성**입니다. 먹기, 구르기, 기어오르기는 판다 객체에게 시킬 **메서드**입니다.
+
+![푸바오의 세 행동. 왼쪽부터 먹기, 구르기, 기어오르기](images/fubao-actions.jpg)
+
+그림 1-5. 푸바오의 세 행동. 왼쪽부터 먹기, 구르기, 기어오르기
+
+판다마다 이름을 보관하도록 `Panda` **클래스**를 정의합니다. 클래스는 판다를 찍어 내는 틀이고, 이 틀로 만든 판다 하나하나를 **객체**(인스턴스)라고 부릅니다.
+
+```
+class Panda:
+    def __init__(self, name, height_cm=None, weight_kg=None):
+        self.name = name
+        self.height_cm = height_cm
+        self.weight_kg = weight_kg
+
+fubao = Panda("푸바오")             # 객체 만들기
+print(fubao.name)
+print(fubao.height_cm)
+print(fubao.weight_kg)
+
+ruibao = Panda("루이바오")          # 같은 틀로 객체를 하나 더
+print(ruibao.name)
+print(fubao is ruibao)
+```
+
+실행 결과
+
+푸바오  
+None  
+None  
+루이바오  
+False  
+
+- `__init__`은 새 객체가 만들어질 때 처음 값을 정하는 메서드입니다. 앞뒤에 밑줄이 두 개씩 있습니다.
+- `self`는 지금 만들고 있는 그 객체를 가리킵니다. `self.name = name`의 오른쪽은 넘겨받은 이름이고, 왼쪽은 객체에 저장할 속성입니다.
+- 키와 몸무게는 넣지 않았으므로 기본값 `None`이 들어갔습니다. `None`은 '아직 모름'이라는 뜻으로, 0과 다릅니다.
+- `is`는 두 변수가 같은 객체를 가리키는지 검사합니다. `Panda(...)`를 두 번 불러 서로 다른 객체를 만들었으므로 `False`입니다.
+
+**7. 먹기 함수를 메서드로 바꾸기**
+
+5에서는 `eat("푸바오", "대나무")`라고 썼습니다. 푸바오의 이름은 이미 객체에 들어 있으니 `fubao.eat("대나무")`라고 쓰면 됩니다. 클래스 안에 `def`로 함수를 넣으면 그 함수가 **메서드**가 됩니다. 클래스를 고쳤으면 객체도 새로 만듭니다.
+
+```
+class Panda:
+    def __init__(self, name, height_cm=None, weight_kg=None):
+        self.name = name
+        self.height_cm = height_cm
+        self.weight_kg = weight_kg
+
+    def eat(self, food):
+        return f"{self.name}가 {food}를 먹어요."
+
+fubao = Panda("푸바오")
+ruibao = Panda("루이바오")
+print(fubao.eat("대나무"))
+print(ruibao.eat("대나무"))
+print(Panda.eat(fubao, "대나무"))   # 위 첫 줄과 같은 호출
+```
+
+실행 결과
+
+푸바오가 대나무를 먹어요.  
+루이바오가 대나무를 먹어요.  
+푸바오가 대나무를 먹어요.  
+
+`fubao.eat("대나무")`처럼 점을 찍어 부르면 파이썬이 `fubao`를 메서드의 첫 번째 자리 `self`에 넣어 줍니다. 그래서 `Panda.eat(fubao, "대나무")`와 결과가 같습니다. 같은 메서드라도 어느 객체로 부르느냐에 따라 `self.name`이 달라집니다.
+
+**8. 구르기와 기어오르기 추가하기**
+
+`roll(self)`은 누가 구르는지만 알면 됩니다. `climb(self, target)`은 어디에 오를지도 알아야 합니다. 세 메서드의 `def`가 같은 깊이로 들여 써져 있는지 살펴봅시다.
+
+```
+class Panda:
+    def __init__(self, name, height_cm=None, weight_kg=None):
+        self.name = name
+        self.height_cm = height_cm
+        self.weight_kg = weight_kg
+
+    def eat(self, food):
+        return f"{self.name}가 {food}를 먹어요."
+
+    def roll(self):
+        return f"{self.name}가 데굴데굴 굴러요."
+
+    def climb(self, target):
+        return f"{self.name}가 {target}에 기어올라요."
+
+fubao = Panda("푸바오")
+print(fubao.name)
+print(fubao.eat("대나무"))
+print(fubao.roll())
+print(fubao.climb("나무"))
+```
+
+실행 결과
+
+푸바오  
+푸바오가 대나무를 먹어요.  
+푸바오가 데굴데굴 굴러요.  
+푸바오가 나무에 기어올라요.  
+
+`fubao.name`에는 괄호가 없고 `fubao.roll()`에는 괄호가 있습니다. 앞은 저장된 정보를 **읽고**, 뒤는 동작을 **실행**하기 때문입니다.
+
+**9. 동물원 라이브러리 만들기: 패키지와 모듈**
+
+자주 쓰는 코드를 파일로 모아 두면 다른 프로그램에서도 가져다 쓸 수 있습니다. 이렇게 모아 둔 것이 라이브러리입니다. 파이썬 파일 하나는 **모듈**이고, 관련 모듈을 한 폴더에 묶은 것이 **패키지**입니다. 동물원을 `zoo` 패키지로 만들어 봅시다.
+
+![zoo 패키지 안에 사파리 모듈 safari.py와 판다월드 모듈 panda_world.py가 있고, 판다월드 모듈의 Panda 클래스로 만든 푸바오 객체가 속성과 메서드를 가진 구조도](images/fubao-class.svg)
+
+그림 1-6. 동물원 라이브러리의 구조: 패키지 › 모듈 › 클래스 › 객체
+
+| 폴더 안의 경로 | 역할 | 코드에서 쓰는 예 |
+|---|---|---|
+| `zoo/__init__.py` | 이 폴더가 패키지라는 표시. 여기서는 빈 파일입니다. | `import zoo` |
+| `zoo/safari.py` | 사파리에서 쓰는 인사 함수 | `safari.hi("기린")` |
+| `zoo/panda_world.py` | 판다 클래스와 푸바오 객체 | `fubao.roll()` |
+
+`zoo/safari.py`
+
+```
+def hi(name):
+    return f"안녕, {name}!"
+```
+
+`zoo/panda_world.py`
+
+```
+class Panda:
+    def __init__(self, name, height_cm=None, weight_kg=None):
+        self.name = name
+        self.height_cm = height_cm
+        self.weight_kg = weight_kg
+
+    def eat(self, food):
+        return f"{self.name}가 {food}를 먹어요."
+
+    def roll(self):
+        return f"{self.name}가 데굴데굴 굴러요."
+
+    def climb(self, target):
+        return f"{self.name}가 {target}에 기어올라요."
+
+    # 재미있는 연습에서 여기에 sleep 메서드를 추가합니다.
+
+fubao = Panda("푸바오")
+```
+
+`def` 네 개는 모두 `class Panda:` 안으로 들여 씁니다. 마지막 `fubao = Panda("푸바오")`는 맨 왼쪽에서 시작합니다. 이 줄은 모듈을 처음 불러올 때 실행되어 푸바오 객체를 만들어 둡니다. `__init__.py`(패키지 표시 파일)와 클래스 안의 `__init__`(객체의 처음 값을 정하는 메서드)은 이름은 닮았지만 하는 일이 다릅니다.
+
+**10. 내가 만든 파일에서 가져오기**
+
+`zoo` 폴더와 같은 자리에 있는 프로그램에서 다음과 같이 가져옵니다. 파일 이름의 `.py`는 쓰지 않습니다.
+
+```
+from zoo import safari                 # zoo 패키지의 safari 모듈
+from zoo.panda_world import fubao      # panda_world 모듈에 있는 fubao 객체
+
+print(safari.hi("기린"))
+print(fubao.name)
+print(fubao.eat("대나무"))
+print(fubao.roll())
+print(fubao.climb("나무"))
+```
+
+실행 결과
+
+안녕, 기린!  
+푸바오  
+푸바오가 대나무를 먹어요.  
+푸바오가 데굴데굴 굴러요.  
+푸바오가 나무에 기어올라요.  
+
+<sub>실습 노트에서는 `%%writefile` 셀로 `zoo` 폴더의 파일을 만듭니다. 파이참에서는 프로젝트 안에 `zoo` 폴더와 세 파일을 직접 만들고, 같은 자리에 `main.py`를 두어 실행합니다.</sub>
+
+> **짚고 가기 · 드론 코드와 똑같은 모양입니다**
+>
+> | 동물원 | 드론 | 무엇인가 |
+> |---|---|---|
+> | `from zoo.panda_world import ...` | `from drone_sim import *` | 모듈에서 가져오기 |
+> | `Panda` | `Drone` | 클래스(틀) |
+> | `fubao = Panda("푸바오")` | `drone = Drone()` | 객체 만들기 |
+> | `fubao.roll()` | `drone.takeoff()` | 메서드 부르기 |
+>
+> `drone_sim` 모듈 안에는 누군가 `class Drone:`으로 만든 틀이 있고, 우리는 `Drone()`으로 드론 객체를 하나 찍어 내어 `drone`이라는 이름을 붙인 것입니다. `drone.takeoff()`의 점(.)은 `fubao.roll()`의 점과 같은 뜻입니다.
+
+**쉬운 연습 18-2**
+
+1. `hi()`를 정의한 뒤, 호출문을 써서 인사말을 세 번 보여 줍시다.
+2. 이름을 받는 `hi(name)`으로 후이바오에게 인사해 봅시다.
+3. 4의 `names`에서 가운데 값을 `"후이바오"`로 바꾸면 반복 횟수와 `hi()` 호출 횟수는 각각 몇 번이 될까요? 실행해 확인합시다.
+4. 5의 `eat("대나무", "푸바오")`를 뜻이 올바른 문장이 되도록 고쳐 봅시다.
+5. 8의 `Panda`로 `place = "바위"`를 만들고 `fubao.climb(place)`를 보여 줍시다. `"바위"`를 다른 장소로 바꾸면 메서드 본문도 고쳐야 할까요?
+6. `hi("푸바오")`에서 매개변수와 인자를 어떻게 구분하는지 자기 말로 써 봅시다.
+7. `fubao.name`에는 괄호를 붙이지 않고 `fubao.roll()`에는 붙이는 까닭을 써 봅시다.
+8. `from zoo.panda_world import fubao`에서 패키지, 모듈, 객체를 가리키는 이름을 각각 찾아봅시다.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 26-1. 푸바오의 낮잠 기록**
+
+푸바오가 자는 장소를 바꿔 가며 기록해 봅시다.
+
+1. `zoo/panda_world.py`의 주석 자리에 `sleep(self, place)` 메서드를 만듭니다. 이름은 `self.name`에서 읽고, 완성한 문장을 `return`으로 돌려줍니다.
+2. 파일을 저장한 뒤 다시 가져와 아래 표처럼 나오는지 확인합니다.
+3. 다른 판다 `Panda("루이바오")`로도 불러 봅니다. 이름이나 장소를 문장에 직접 써 넣었다면 결과가 틀리게 나옵니다.
+
+| 호출 | 기대하는 반환값 |
+|---|---|
+| `fubao.sleep("평상")` | 푸바오가 평상에서 자요. |
+| `fubao.sleep("나무 위")` | 푸바오가 나무 위에서 자요. |
+
+먼저 생각할 점: 장소가 바뀌어도 같은 메서드를 쓰려면 문장의 어느 부분을 변수로 두어야 할까요?
+
+---
+
 ### **■ 7\. 동작을 함수로 묶어 다시 쓰기**
 
 크기만 다른 사각형을 두 번 날리려면 예제 1-11의 for문을 두 번 써야 합니다. 이럴 때 def로 동작 묶음에 이름을 붙여 두면, takeoff()처럼 이름만 불러 몇 번이고 다시 쓸 수 있습니다. 괄호 안의 length는 부를 때마다 넣는 값을 받는 자리입니다.
@@ -8768,6 +9102,115 @@ repeat("드론", 3)
 드론  
 드론  
 드론  
+
+### **한 걸음 더. 푸바오와 함께 배우는 함수와 객체**
+
+**쉬운 연습 18-2**
+
+```
+def hi():                          # 1번
+    print("안녕하세요!")
+
+hi()
+hi()
+hi()
+
+def hi(name):                      # 2번
+    print(f"안녕, {name}!")
+
+hi("후이바오")
+
+def hi(name):                      # 3번: return 버전
+    return f"안녕, {name}!"
+
+names = ["푸바오", "후이바오", "루이바오"]
+for name in names:
+    if name != "":
+        print(hi(name))
+
+def eat(name, food):               # 4번: 순서를 바로잡는다
+    return f"{name}가 {food}를 먹어요."
+
+print(eat("푸바오", "대나무"))
+
+class Panda:                       # 5번
+    def __init__(self, name, height_cm=None, weight_kg=None):
+        self.name = name
+        self.height_cm = height_cm
+        self.weight_kg = weight_kg
+
+    def climb(self, target):
+        return f"{self.name}가 {target}에 기어올라요."
+
+fubao = Panda("푸바오")
+place = "바위"
+print(fubao.climb(place))
+place = "평상"
+print(fubao.climb(place))
+```
+
+실행 결과
+
+안녕하세요!  
+안녕하세요!  
+안녕하세요!  
+안녕, 후이바오!  
+안녕, 푸바오!  
+안녕, 후이바오!  
+안녕, 루이바오!  
+푸바오가 대나무를 먹어요.  
+푸바오가 바위에 기어올라요.  
+푸바오가 평상에 기어올라요.  
+
+- 3번: 반복은 그대로 세 번이고, 빈 문자열이 없어졌으므로 `hi()` 호출도 세 번이 됩니다.
+- 5번: 장소는 매개변수 `target`으로 받으므로 메서드 본문은 고치지 않아도 됩니다.
+- 6번: `def hi(name)`의 `name`이 매개변수입니다. `hi("푸바오")`의 `"푸바오"`는 실제로 넘기는 인자입니다.
+- 7번: `fubao.name`은 저장된 이름을 읽습니다. `fubao.roll()`은 객체에 연결된 메서드를 실행합니다. `fubao.roll`만 적으면 메서드 자체를 가리킬 뿐 실행되지 않습니다.
+- 8번: `zoo`는 패키지, `panda_world`는 모듈, `fubao`는 그 모듈이 만든 판다 객체를 가리키는 이름입니다.
+
+**재미있는 연습 26-1. 푸바오의 낮잠 기록**
+
+`zoo/panda_world.py`
+
+```
+class Panda:
+    def __init__(self, name, height_cm=None, weight_kg=None):
+        self.name = name
+        self.height_cm = height_cm
+        self.weight_kg = weight_kg
+
+    def eat(self, food):
+        return f"{self.name}가 {food}를 먹어요."
+
+    def roll(self):
+        return f"{self.name}가 데굴데굴 굴러요."
+
+    def climb(self, target):
+        return f"{self.name}가 {target}에 기어올라요."
+
+    def sleep(self, place):
+        return f"{self.name}가 {place}에서 자요."
+
+fubao = Panda("푸바오")
+```
+
+`main.py`
+
+```
+from zoo.panda_world import Panda, fubao
+
+print(fubao.sleep("평상"))
+print(fubao.sleep("나무 위"))
+print(Panda("루이바오").sleep("평상"))
+```
+
+실행 결과
+
+푸바오가 평상에서 자요.  
+푸바오가 나무 위에서 자요.  
+루이바오가 평상에서 자요.  
+
+이름은 `self.name`에서, 장소는 매개변수 `place`에서 받으므로 어떤 판다, 어떤 장소에도 같은 메서드를 쓸 수 있습니다. 모듈 파일을 고친 뒤에는 저장하고 다시 가져와야 바뀐 내용이 적용됩니다.
 
 ### **Ⅱ단원 기초 다지기 쉬운 연습 풀이 예**
 
