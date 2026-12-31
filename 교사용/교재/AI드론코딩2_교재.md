@@ -2269,10 +2269,10 @@ ax.grid(True, linewidth=0.5)
 ax.legend(fontsize=8)  
 fig.tight\_layout()  
 fig.savefig("../저장/path\_by\_wind.png", dpi=150)  
-print("../저장/path\_by\_wind.png 저장")  
+print("path\_by\_wind.png 저장")  
 **실행 결과**
 
-../저장/path\_by\_wind.png 저장  
+path\_by\_wind.png 저장  
 드론 위에서 내려다본 모습이 되도록 앞(+x)을 그래프의 위쪽에, 왼쪽(+y)을 그래프의 왼쪽에 오게 했습니다. 그래서 y를 가로축에 두고 가로축을 뒤집었습니다. set\_aspect("equal")은 가로와 세로의 1 cm를 같은 길이로 그려 사각형이 찌그러지지 않게 합니다. 그림 2-2를 보면, 바람이 셀수록 사각형이 오른쪽으로 밀리며 출발점으로 돌아오지 못하는 모습을 볼 수 있습니다. 선 모양(o-, s--, ^:)도 다르게 하여 흑백으로 인쇄해도 구분되게 했습니다.
 
 **그림 2-2. 예제 2-20이 만든 그래프(path\_by\_wind.png)**
@@ -3059,10 +3059,10 @@ ax.legend(fontsize=8)
 ax.grid(True, linewidth=0.5)  
 fig.tight\_layout()  
 fig.savefig("../저장/control.png", dpi=150)  
-print("../저장/control.png 저장")  
+print("control.png 저장")  
 **실행 결과**
 
-../저장/control.png 저장  
+control.png 저장  
 그림 3-2를 보면 표 3-4의 설명이 한눈에 들어옵니다. Kp \= 0.5는 목표선에 천천히 다가가고, Kp \= 1.0은 거의 지나치지 않고 목표선에 붙습니다. Kp \= 3.0은 한 번 솟았다가 내려오고, Kp \= 6.0은 목표선 위아래를 오르내립니다.
 
 **그림 3-2. 예제 3-14가 만든 그래프(control.png)**
