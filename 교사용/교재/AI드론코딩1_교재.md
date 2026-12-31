@@ -31,7 +31,7 @@ Nov 5, 2026
 | :---- | :---- |
 | 해 보기 | 배운 내용을 모둠이나 개인 과제로 넓히는 활동 |
 | 안전 수칙 | 드론과 데이터를 다룰 때 반드시 지켜야 할 일 |
-| ◆ 기초 다지기 | Ⅰ단원에서 본문에 처음 나오는 파이썬 문법을 드론 없이 먼저 익히는 곳. 한마디로 → 보기 → 손으로 바꿔 보기 → 쉬운 연습 → 재미있는 연습 순서입니다. 풀이 예는 부록 8에 있습니다. |
+| ◆ 기초 다지기 | Ⅰ·Ⅱ단원에서 본문에 처음 나오는 파이썬 문법과 데이터 분석 함수를 드론 없이 먼저 익히는 곳. 한마디로 → 보기 → 손으로 바꿔 보기 → 쉬운 연습 → 재미있는 연습 순서입니다. 풀이 예는 부록 8에 있습니다. |
 | 짚고 가기 | 헷갈리기 쉬운 개념, 자주 나는 오류와 그 까닭 |
 | 한 걸음 더 | 더 깊이 알고 싶은 학생을 위한 내용 |
 | 더 알아보기 | 교과 범위를 넘어서는 참고 내용 |
@@ -3262,6 +3262,84 @@ def fly\_square(length):는 '이제부터 fly\_square라는 이름으로 아래 
 
 두 지점 사이의 거리를 구하려면 제곱근이 필요합니다. 그렇다고 제곱근 구하는 방법을 직접 만들어야 할까요? 다행히 이미 누군가 만들어 둔 것을 꺼내 쓸 수 있습니다. 사실 우리는 이미 그렇게 해 왔습니다. from drone\_sim import \*도 누군가 만들어 둔 드론 기능을 꺼내 쓰는 문장이었습니다.
 
+#### **◆ 기초 다지기 19. import로 모듈 불러오기**
+
+> **한마디로** 모듈은 **도구 상자**입니다. `import`로 상자를 가져오면 그 안의 도구를 `상자.도구( )`로 꺼내 씁니다.
+
+```
+import 모듈              # 모듈.함수() 로 쓴다
+import 모듈 as 별명       # 별명.함수()
+from 모듈 import 함수     # 함수() 만 써도 된다
+```
+- 모듈은 누군가 미리 만들어 둔 파이썬 코드 묶음입니다.
+
+**보기 19**
+
+```
+import random
+members = ["하준", "도윤", "시우", "이안", "서진"]
+print("오늘의 센터:", random.choice(members))   # 아무나 하나
+print("주사위:", random.randint(1, 6))           # 1~6 가운데 하나
+
+import math
+print(math.sqrt(16))                 # 제곱근
+```
+
+`random`을 쓰므로 실행할 때마다 결과가 달라집니다. 아래는 실행 결과의 한 예입니다.
+
+실행 결과
+
+```text
+오늘의 센터: 서진
+주사위: 2
+4.0
+```
+
+**쉬운 연습 19**
+
+random을 써서 1~45 가운데 겹치지 않는 수 6개(`random.sample`)를 뽑아 정렬해 보세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 27. 랜덤 모둠 짜기**
+
+반 친구 8명의 이름을 리스트에 담고, `random.shuffle(리스트)`로 순서를 섞어 앞의 4명은 1모둠, 뒤의 4명은 2모둠으로 나누어 보여 줍시다.
+
+- `random.shuffle( )`은 리스트의 순서를 그 자리에서 섞고, 값을 돌려주지 않습니다.
+- 여러 번 실행해 모둠이 바뀌는지 확인해 봅시다.
+
+---
+
+#### **◆ 기초 다지기 20. math.dist()와 time.time()**
+
+> **한마디로** `math.dist( )`는 두 점 사이를 재는 **줄자**, `time.time( )`은 지금 시각을 알려 주는 **초시계**입니다.
+
+```
+math.dist((x1, y1), (x2, y2))   # 두 점 사이의 거리
+time.time()                     # 지금 시각(초). 두 번 재어 빼면 걸린 시간
+```
+
+**보기 20**
+
+이 소단원 본문의 **예제 2-2**(거리 재기)와 **예제 2-3**(걸린 시간 재기)이 보기입니다. 실습 노트의 함수 익히기 2에서도 같은 코드를 먼저 실행합니다.
+
+**쉬운 연습 20**
+
+공연장 입구 (0, 0)에서 굿즈 부스 (6, 8)까지의 거리를 구하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 28. 반응 속도 게임**
+
+`time.time( )`으로 내가 얼마나 빨리 반응하는지 재어 봅시다.
+
+1. `input("준비되면 Enter를 누르세요")`로 시작을 알립니다.
+2. 시작 시각을 기록한 뒤, 다시 `input("지금! Enter!")`를 실행합니다.
+3. 두 시각의 차이를 소수점 아래 둘째 자리까지 `반응 시간: ○○초` 형식으로 보여 줍니다.
+4. 세 번 해 보고 가장 빠른 기록을 적어 봅시다. 0.3초보다 빠르면 `번개 손!`이 함께 나오도록 바꿔 봅시다.
+
+---
+
 ### **■ 1\. 라이브러리란**
 
 라이브러리(library)는 자주 쓰는 기능을 미리 만들어 모아 둔 꾸러미입니다. 필요한 기능을 직접 만들지 않고 가져다 쓸 수 있어 시간을 아낄 수 있고, 많은 사람이 검증한 것이라 오류도 적습니다.
@@ -3300,7 +3378,7 @@ print(m.pi)
 
 ### **■ 3\. math: 거리 계산에 쓰기**
 
-두 지점의 좌표를 알 때 직선거리는 피타고라스 정리로 구합니다. math.sqrt()는 제곱근을, math.dist()는 두 점 사이의 거리를 바로 구해 줍니다.
+두 지점의 좌표를 알 때 직선거리는 피타고라스 정리로 구합니다. math.sqrt()는 제곱근을, math.dist((x1, y1), (x2, y2))는 두 점 사이의 거리를 바로 구해 줍니다.
 
 **예제 2-2. 경유지 사이의 거리 구하기**
 ```
@@ -3463,6 +3541,333 @@ print(pd.__version__)          # 설치된 버전 확인
 ### **생각 열기**
 
 비행 기록이 다섯 줄이면 눈으로 읽을 수 있습니다. 그런데 1초에 한 번씩 7분 동안 기록하면 420줄이 됩니다. 이 많은 줄에서 '배터리를 가장 많이 쓴 구간'을 어떻게 찾을까요?
+
+#### **◆ 기초 다지기 21. CSV 불러와 살펴보기**
+
+> **한마디로** `pd.read_csv( )`는 파일에 든 **표를 펼치는** 일입니다. 펼친 표는 `head( )`·`tail( )`로 앞뒤를, `shape`로 크기를 봅니다.
+
+```
+import pandas as pd
+df = pd.read_csv("../data/파일이름.csv", encoding="cp949")
+df.head(n)   df.tail(n)   df.shape   df.columns
+```
+- 공공데이터포털의 CSV는 한글 윈도 방식(cp949)으로 저장된 것이 많습니다. encoding을 빼면 UnicodeDecodeError가 납니다.
+
+**보기 21**
+
+```
+import pandas as pd
+df = pd.read_csv("../data/서울교통공사_지하철혼잡도정보.csv", encoding="euc-kr")
+print(df.shape)                                              # (줄 수, 열 수)
+print(df[["구분", "호선", "역명", "상하구분", "8시00분"]].head(3))   # 열이 44개라 몇 개만 봅니다
+```
+
+실행 결과
+
+```text
+(1671, 44)
+   구분   호선   역명 상하구분  8시00분
+0  평일  1호선  서울역   상선   76.6
+1  평일  1호선  서울역   하선   41.4
+2  평일  1호선   시청   상선   61.8
+```
+
+**쉬운 연습 21**
+
+표의 마지막 3줄과, 앞에서부터 8개의 열 이름을 확인하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 29. 지하철 표 탐험하기**
+
+보기 21에서 불러온 지하철 혼잡도 표 `df`를 살펴봅시다.
+
+1. `df.shape`로 줄 수와 열 수를 확인합니다.
+2. `df.columns`로 열 이름을 모두 보고, 혼잡도가 든 시간 열(`5시30분`부터 `00시30분`까지)이 몇 개인지 `len( )`으로 세어 봅시다. 시간이 아닌 열은 몇 개인가요?
+3. `df.head(10)`과 `df.tail(10)`을 견주어, 표가 어떤 순서로 정리되어 있는지 말해 봅시다.
+
+---
+
+#### **◆ 기초 다지기 22. 열 고르기 · 조건으로 거르기 · 정렬**
+
+> **한마디로** 표에서 **필요한 칸만 오리고**, **조건에 맞는 줄만 남기고**, **줄을 다시 세우는** 일입니다.
+
+```
+df["열"]                     # 한 열
+df[["열1", "열2"]]           # 여러 열(대괄호 두 겹)
+df[df["열"] == 값]           # 조건에 맞는 줄만
+df.sort_values("열", ascending=False)   # 큰 값부터
+```
+
+**보기 22**
+
+평일 오전 8시에 가장 붐빈 다섯 곳을 찾습니다.
+
+앞의 보기에서 불러온 `df`와 `평일`을 이어서 씁니다.
+
+```
+평일 = df[df["구분"] == "평일"]  # 평일 데이터만 선택
+출근 = 평일[["호선", "역명", "상하구분", "8시00분"]]  # 출근 시간 데이터만 선택
+print(출근.sort_values("8시00분", ascending=False).head(5))  # 출근 시간이 빠른 순서로 5개 출력
+```
+
+실행 결과
+
+```text
+      호선      역명 상하구분  8시00분
+526  8호선    강동구청   하선  145.7
+511  7호선      철산   상선  145.5
+51   2호선      사당   외선  144.8
+468  7호선      군자   하선  143.6
+470  7호선  어린이대공원   하선  142.5
+```
+
+**쉬운 연습 22**
+
+토요일 저녁 6시(`18시00분`)에 가장 붐빈 다섯 곳을 찾으세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 30. 우리 동네 역의 하루**
+
+자기가 아는 역 이름을 하나 고르세요.
+
+1. `df["역명"] == "역 이름"`으로 그 역의 줄만 골라 보여 줍시다. 몇 줄이 나오나요? 왜 그만큼 나올까요?
+2. 고른 줄에서 `구분`, `상하구분`, `8시00분`, `18시00분` 열만 꺼내 봅시다.
+3. `18시00분`이 큰 순서로 정렬해, 그 역이 가장 붐비는 요일과 방향을 찾아봅시다.
+
+---
+
+#### **◆ 기초 다지기 23. 집계와 groupby()**
+
+> **한마디로** `groupby( )`는 **같은 반끼리 모이기**입니다. 반마다 평균을 내면 반별 결과가 됩니다.
+
+```
+df["열"].mean()   .max()   .min()   .sum()
+df.groupby("묶을 열")["셀 열"].mean()
+```
+- groupby()는 '묶을 열'의 값이 같은 줄끼리 묶고, 묶음마다 집계합니다.
+
+**보기 23**
+
+앞의 보기에서 불러온 `df`와 `평일`을 이어서 씁니다.
+
+```
+print("평일 8시 평균 혼잡도:", round(평일["8시00분"].mean(), 1)) # 평일 8시 평균 혼잡도 출력
+print(평일.groupby("호선")["8시00분"].mean().round(1)) # 각 호선별 8시 평균 혼잡도 출력
+```
+
+실행 결과
+
+```text
+평일 8시 평균 혼잡도: 59.8
+호선
+1호선    51.2
+2호선    68.6
+3호선    55.3
+4호선    55.9
+5호선    58.6
+6호선    44.6
+7호선    69.3
+8호선    65.3
+Name: 8시00분, dtype: float64
+```
+
+**쉬운 연습 23**
+
+요일(`구분`)별로 저녁 6시(`18시00분`) 혼잡도의 최댓값을 구하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 31. 가장 한가한 호선 찾기**
+
+일요일 낮 12시(`12시00분`)에 평균 혼잡도가 가장 낮은 호선은 어디일까요?
+
+1. 일요일 줄만 골라 `일요일`이라는 이름을 붙입니다.
+2. `groupby("호선")`으로 묶어 `12시00분`의 평균을 구합니다.
+3. 결과를 작은 값부터 정렬해, 가장 한가한 호선과 가장 붐비는 호선을 말해 봅시다.
+
+---
+
+#### **◆ 기초 다지기 24. agg()로 여러 집계를 한 번에**
+
+> **한마디로** `agg( )`는 묶음마다 **여러 가지 성적을 한 번에** 냅니다.
+
+```
+df.groupby("묶을 열")["셀 열"].agg("mean")              # 하나
+df.groupby("묶을 열")["셀 열"].agg(["mean", "max"])     # 여러 개는 리스트로
+```
+
+| 연산 이름 | 뜻 | 알아 둘 점 |
+|---|---|---|
+| mean | 평균 | 빈 값(NaN)은 빼고 계산합니다 |
+| sum | 합 | 빈 값은 빼고 더합니다 |
+| size | 묶음의 줄 수 | 빈 값이 있는 줄까지 셉니다 |
+| count | 묶음에 든 값의 개수 | 빈 값은 빼고 셉니다. size와 다른 점입니다 |
+| std | 표준편차 | 값이 평균에서 얼마나 흩어져 있는지 나타냅니다. 값이 하나뿐인 묶음은 NaN입니다 |
+| var | 분산 | 표준편차를 제곱한 값입니다 |
+| sem | 평균의 표준오차 | 표준편차를 개수의 제곱근으로 나눈 값입니다. 값이 많을수록 작아지고, 작을수록 평균을 더 믿을 만합니다 |
+| min, max | 최솟값, 최댓값 |  |
+| first | 묶음에서 처음 나온 값 | 빈 값은 건너뜁니다 |
+| nunique | 서로 다른 값의 개수 | 같은 값이 여러 번 나와도 한 번만 셉니다 |
+| describe | 개수·평균·표준편차·최솟값·사분위수·최댓값 | 결과 열이 8개로 늘어나므로 따로 쓰는 편이 보기 좋습니다 |
+
+**보기 24**
+
+호선별로 줄 수(size)와 서로 다른 역 이름의 수(nunique)를 셉니다. 한 역에 요일 3가지 × 방향 2가지 줄이 있어서 size가 nunique의 6배쯤 됩니다.
+
+앞의 보기에서 불러온 `df`와 `평일`을 이어서 씁니다.
+
+```
+print(df.groupby("호선")["역명"].agg(["size", "nunique"]))
+```
+
+실행 결과
+
+```text
+     size  nunique
+호선                
+1호선    60       10
+2호선   324       52
+3호선   204       34
+4호선   156       26
+5호선   339       58
+6호선   222       40
+7호선   252       42
+8호선   114       19
+```
+
+**쉬운 연습 24**
+
+평일 자료(`평일`)에서 호선별 8시00분 혼잡도의 평균, 표준편차, 평균의 표준오차를 한 번에 구하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 32. 퇴근길 성적표**
+
+평일 자료(`평일`)에서 호선별 저녁 6시(`18시00분`) 혼잡도의 최솟값, 최댓값, 평균, 값의 개수를 `agg( )` 한 번으로 구해 봅시다.
+
+- 결과는 소수점 아래 첫째 자리까지 반올림합니다.
+- 평균은 낮은데 최댓값이 큰 호선이 있는지 찾아봅시다. 그런 호선에서는 어떤 일이 벌어지고 있을까요?
+
+---
+
+#### **◆ 기초 다지기 25. 열마다 다른 집계 · 결과 이름 붙이기**
+
+> **한마디로** 열마다 **다른 질문**을 하고, 나온 답에 **이름표**를 붙입니다.
+
+```
+df.groupby("묶을 열").agg({"열1": "mean", "열2": "max"})     # 딕셔너리: 열마다 다른 집계
+df.groupby("묶을 열").agg(새이름=("열", "mean"))             # 튜플: 결과 열의 이름 정하기
+```
+
+**보기 25**
+
+앞의 보기에서 불러온 `df`와 `평일`을 이어서 씁니다.
+
+```
+print(평일.groupby("호선").agg({"8시00분": "mean", "18시00분": "max"}).round(1))
+print(평일.groupby("호선").agg(출근_최고=("8시00분", "max"), 퇴근_최고=("18시00분", "max")))
+```
+
+실행 결과
+
+```text
+     8시00분  18시00분
+호선                
+1호선   51.2   124.4
+2호선   68.6   146.3
+3호선   55.3   116.6
+4호선   55.9   131.4
+5호선   58.6   130.0
+6호선   44.6   104.6
+7호선   69.3   142.3
+8호선   65.3   131.2
+     출근_최고  퇴근_최고
+호선               
+1호선   87.5  124.4
+2호선  144.8  146.3
+3호선  135.9  116.6
+4호선  137.9  131.4
+5호선  126.9  130.0
+6호선  105.3  104.6
+7호선  145.5  142.3
+8호선  145.7  131.2
+```
+
+**쉬운 연습 25**
+
+요일(`구분`)별로 첫차 무렵(`5시30분`)과 막차 무렵(`00시00분`)의 평균 혼잡도를 `첫차_평균`, `막차_평균`이라는 이름으로 구하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 33. 요일별 하루 요약표**
+
+요일(`구분`)별로 아래 세 값을 한 표로 만들어 봅시다. 결과 열의 이름도 직접 붙입니다.
+
+- `출근_최고`: `8시00분`의 최댓값
+- `점심_평균`: `12시00분`의 평균
+- `밤_평균`: `22시00분`의 평균
+
+평일과 주말의 차이가 가장 큰 시간대는 언제인지 말해 봅시다.
+
+---
+
+#### **◆ 기초 다지기 26. 내가 만든 함수 넣기**
+
+> **한마디로** 내가 만든 **계산 규칙**을 묶음마다 똑같이 적용합니다.
+
+```
+def 함수이름(값):
+    return 값.max() - 값.min()
+df.groupby("묶을 열")["셀 열"].agg(함수이름)                        # 함수 이름을 넣습니다(괄호 없이)
+df.groupby("묶을 열")["셀 열"].agg(lambda 값: 값.max() - 값.min())   # 한 줄로 쓰기
+```
+- `값`에는 묶음 하나의 열이 통째로 들어옵니다.
+
+**보기 26**
+
+호선별로 평일 8시 혼잡도의 '가장 붐빈 곳 − 가장 한산한 곳'을 구합니다.
+
+앞의 보기에서 불러온 `df`와 `평일`을 이어서 씁니다.
+
+```
+def 차이(값):
+    return 값.max() - 값.min()
+
+print(평일.groupby("호선")["8시00분"].agg(차이).round(1))
+```
+
+실행 결과
+
+```text
+호선
+1호선     70.1
+2호선    144.8
+3호선    135.9
+4호선    132.5
+5호선    126.9
+6호선    105.3
+7호선    145.5
+8호선    145.7
+Name: 8시00분, dtype: float64
+```
+
+**쉬운 연습 26**
+
+lambda를 써서 요일(`구분`)별 저녁 6시(`18시00분`) 혼잡도의 차이를 구하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 34. 만원 열차 세기**
+
+혼잡도가 100을 넘으면 정원보다 많이 탄 것입니다. 묶음 안에서 100을 넘는 칸이 몇 개인지 세는 함수 `만원(값)`을 만들어 봅시다.
+
+1. 비교한 결과(True·False)를 `.sum( )`으로 더하면 True의 개수가 됩니다.
+2. 평일 자료에서 호선별로 `8시00분`에 100을 넘는 칸의 수를 `agg(만원)`으로 구해 봅시다.
+3. 같은 일을 `lambda`로 한 줄에 써 봅시다.
+
+---
 
 ### **■ 1\. 데이터프레임이란**
 
@@ -3817,6 +4222,131 @@ print(요약.round(1))
 
 실제로 내려받은 데이터를 열어 보면 빈칸이 있고, 풍속이 999로 적힌 줄도 있습니다. 이런 데이터로 평균을 내면 어떤 일이 벌어질까요?
 
+#### **◆ 기초 다지기 27. 빠진 값 찾기와 채우기**
+
+> **한마디로** 표의 **빈칸을 찾고**, 그 줄을 **지우거나** 알맞은 값으로 **채웁니다**.
+
+```
+df.isnull().sum()          # 열마다 빠진 값(NaN) 개수
+df.dropna()                # 빠진 값이 있는 줄 지우기
+df["열"].fillna(값)        # 빠진 칸을 값으로 채우기
+```
+
+**보기 27**
+
+```
+import pandas as pd
+import numpy as np
+vote = pd.DataFrame({
+    "멤버": ["유나", "하린", "소이", "채아"],
+    "투표": [320, np.nan, 280, 410],     # 하린의 기록이 빠짐(가상 숫자)
+})
+print(vote.isnull().sum())
+print(vote.dropna())
+vote["투표"] = vote["투표"].fillna(vote["투표"].mean())
+print(vote)
+```
+
+실행 결과
+
+```text
+멤버    0
+투표    1
+dtype: int64
+   멤버     투표
+0  유나  320.0
+2  소이  280.0
+3  채아  410.0
+   멤버          투표
+0  유나  320.000000
+1  하린  336.666667
+2  소이  280.000000
+3  채아  410.000000
+```
+
+**쉬운 연습 27**
+
+빠진 투표 수를 0으로 채운 표를 만들어 보세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 35. 급식 만족도 설문 정리하기**
+
+아래는 급식 만족도 설문 결과입니다(1~5점, 가상 자료). 빈칸은 답하지 않은 사람입니다.
+
+1. 답하지 않은 사람은 몇 명인지 구해 봅시다.
+2. 빈칸이 있는 줄을 지운 표의 평균과, 빈칸을 평균으로 채운 표의 평균을 구해 견주어 봅시다.
+3. 빈칸을 3점(보통)으로 채우면 평균이 어떻게 달라지나요? 어느 방법이 공정한지 이야기해 봅시다.
+
+```
+import pandas as pd
+import numpy as np
+
+survey = pd.DataFrame({
+    "이름": ["가온", "나래", "다솜", "라온", "마루", "바다"],
+    "만족도": [5, np.nan, 4, 2, np.nan, 3],
+})
+print(survey)
+```
+
+---
+
+#### **◆ 기초 다지기 28. 글자 다듬기와 종류 바꾸기**
+
+> **한마디로** `"45,000원"`처럼 **글자로 적힌 숫자**에서 쉼표와 단위를 지우고 **진짜 숫자**로 바꿉니다.
+
+```
+df["열"].str.replace("지울것", "")   # 글자 바꾸기
+df["열"].astype(int)                 # 종류 바꾸기
+```
+
+**보기 28**
+
+```
+import pandas as pd
+goods = pd.DataFrame({"굿즈": ["응원봉", "포토카드", "티셔츠"],
+                      "가격": ["45,000원", "8,000원", "39,000원"]})   # 가상 가격
+goods["가격"] = goods["가격"].str.replace(",", "").str.replace("원", "").astype(int)
+print(goods)
+print("모두 사면:", goods["가격"].sum(), "원")
+```
+
+실행 결과
+
+```text
+     굿즈     가격
+0   응원봉  45000
+1  포토카드   8000
+2   티셔츠  39000
+모두 사면: 92000 원
+```
+
+**쉬운 연습 28**
+
+'150cm', '162cm'처럼 적힌 키에서 'cm'를 지우고 정수로 바꿔 평균을 구하세요(가상 숫자).
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 36. 용돈 기입장 정리하기**
+
+아래는 한 달 동안 쓴 용돈 기록입니다(가상 자료).
+
+1. `쓴돈` 열에서 쉼표와 `원`을 지우고 정수로 바꿉니다.
+2. 한 달 동안 쓴 돈의 합계와 평균을 구합니다.
+3. 가장 많이 쓴 날짜를 찾아봅시다.
+
+```
+import pandas as pd
+
+money = pd.DataFrame({
+    "날짜": ["3/2", "3/9", "3/16", "3/23"],
+    "쓴돈": ["12,500원", "8,000원", "15,300원", "6,700원"],
+})
+print(money)
+```
+
+---
+
 ### **■ 1\. 공공데이터 수집하기**
 
 공공데이터는 국가나 공공기관이 누구나 쓸 수 있도록 공개한 자료입니다. 드론 운항에 필요한 기상 정보와 공간 정보도 공공데이터로 제공됩니다. 공공데이터포털, 기상청 기상자료개방포털 등에서 찾을 수 있습니다. 드론 자체에 관한 공공데이터도 있습니다. 예를 들어 국토교통부 서울지방항공청은 드론 원스톱 민원서비스로 들어온 비행승인·항공촬영허가 신청 건수를 달마다 공개합니다(부록 7).
@@ -4154,6 +4684,123 @@ for year in range(2020, 2026):
 ### **생각 열기**
 
 '내일 배송 비행을 해도 될까?' 이 질문에 '아마 괜찮을 것 같다'가 아니라 '풍속이 기준보다 낮고 비가 오지 않으므로 가능하다'라고 답하려면 무엇이 필요할까요?
+
+#### **◆ 기초 다지기 29. 조건 여러 개로 거르기: & · |**
+
+> **한마디로** `&`는 **그리고**, `|`는 **또는**입니다. 조건 여러 개를 묶어 줄을 고릅니다.
+
+```
+df[(조건1) & (조건2)]     # 둘 다
+df[(조건1) | (조건2)]     # 하나라도
+```
+- 조건마다 괄호로 감쌉니다.
+
+**보기 29**
+
+```
+import pandas as pd
+shows = pd.DataFrame({
+    "도시": ["서울", "부산", "대구", "광주", "대전"],
+    "좌석": [15000, 9000, 6000, 5000, 7000],      # 가상 숫자
+    "주말": [True, True, False, True, False],
+})
+print(shows[(shows["좌석"] >= 6000) & (shows["주말"])])
+print(shows[(shows["도시"] == "서울") | (shows["좌석"] < 6000)])
+```
+
+실행 결과
+
+```text
+   도시     좌석    주말
+0  서울  15000  True
+1  부산   9000  True
+   도시     좌석    주말
+0  서울  15000  True
+3  광주   5000  True
+```
+
+**쉬운 연습 29**
+
+좌석이 7000 이상이거나 평일(주말이 False)인 공연을 골라 보세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 37. 놀이기구 고르기**
+
+아래는 놀이공원의 놀이기구 표입니다(가상 자료). `키제한`은 이 키(cm) 이상이어야 탈 수 있다는 뜻이고, 0은 제한이 없다는 뜻입니다.
+
+1. 내 키가 135 cm일 때, 탈 수 있고(`키제한`이 135 이하) 대기가 30분 이하인 놀이기구를 골라 봅시다.
+2. 대기가 20분 이하이거나 키 제한이 없는 놀이기구를 골라 봅시다.
+3. 동생(키 115 cm)과 함께 탈 수 있는 놀이기구를 찾아봅시다.
+
+```
+import pandas as pd
+
+rides = pd.DataFrame({
+    "놀이기구": ["바이킹", "회전목마", "롤러코스터", "범퍼카", "자이로드롭"],
+    "키제한": [120, 0, 140, 110, 130],
+    "대기": [40, 10, 70, 25, 55],
+})
+print(rides)
+```
+
+---
+
+#### **◆ 기초 다지기 30. describe()로 한 번에 요약하기**
+
+> **한마디로** `describe( )`는 **건강 검진표**처럼 개수·평균·흩어짐·최솟값·최댓값을 한 번에 보여 줍니다.
+
+```
+df.describe()     # 개수, 평균, 표준편차, 최솟값, 사분위수, 최댓값
+```
+
+**보기 30**
+
+```
+import pandas as pd
+score = pd.DataFrame({"댄스": [88, 92, 75, 95], "보컬": [90, 70, 85, 80]})   # 오디션 점수(가상)
+print(score.describe().round(1))
+```
+
+실행 결과
+
+```text
+         댄스    보컬
+count   4.0   4.0
+mean   87.5  81.2
+std     8.8   8.5
+min    75.0  70.0
+25%    84.8  77.5
+50%    90.0  82.5
+75%    92.8  86.2
+max    95.0  90.0
+```
+
+**쉬운 연습 30**
+
+보컬 점수의 중앙값(50%)을 describe 결과에서 찾아 보세요. `score["보컬"].median()`으로도 확인하세요.
+
+<sub>풀이 예는 부록 8에 있습니다.</sub>
+
+**재미있는 연습 38. 줄넘기 기록 분석하기**
+
+아래는 우리 반의 1분 줄넘기 기록입니다(가상 자료).
+
+1. `describe( )`로 기록을 요약해 봅시다.
+2. 평균보다 많이 뛴 사람만 골라 봅시다.
+3. `75%` 값보다 많이 뛴 사람만 골라 `줄넘기 왕`이라고 함께 보여 줍시다.
+
+```
+import pandas as pd
+
+jump = pd.DataFrame({
+    "이름": ["가온", "나래", "다솜", "라온", "마루", "바다", "사랑"],
+    "기록": [95, 120, 78, 143, 110, 88, 131],
+})
+print(jump)
+```
+
+---
 
 ### **■ 1\. 기상이 비행에 미치는 영향**
 
@@ -7325,7 +7972,7 @@ import matplotlib.pyplot as plt
 
 ## **부록 8\. 기초 다지기 풀이 예**
 
-Ⅰ단원 '◆ 기초 다지기'의 쉬운 연습 풀이 예와 실행 결과입니다. 정답이 하나뿐인 것은 아니므로, 결과가 같다면 다르게 써도 맞습니다. input()을 쓰는 풀이의 실행 결과는 안내문 뒤에 값을 입력한 모습입니다.
+Ⅰ단원과 Ⅱ단원 '◆ 기초 다지기'의 쉬운 연습 풀이 예와 실행 결과입니다. 정답이 하나뿐인 것은 아니므로, 결과가 같다면 다르게 써도 맞습니다. input()을 쓰는 풀이의 실행 결과는 안내문 뒤에 값을 입력한 모습입니다.
 
 ### **기초 다지기 1. 셀 실행과 print()**
 
@@ -7864,6 +8511,211 @@ repeat("드론", 3)
 드론  
 드론  
 드론  
+
+### **Ⅱ단원 기초 다지기 쉬운 연습 풀이 예**
+
+기초 다지기 21~26은 지하철 혼잡도 표 `df`와 평일 자료 `평일`을 불러 둔 뒤에 실행합니다(보기 21, 보기 22 참고).
+
+### **기초 다지기 19. import로 모듈 불러오기**
+
+```
+import random
+nums = random.sample(range(1, 46), 6)
+nums.sort()
+print(nums)
+```
+
+`random`을 쓰므로 실행할 때마다 결과가 달라집니다.
+
+실행 결과
+
+```text
+[1, 5, 6, 24, 27, 34]
+```
+
+### **기초 다지기 20. math.dist()와 time.time()**
+
+```
+import math
+print(math.dist((0, 0), (6, 8)))
+```
+
+실행 결과
+
+```text
+10.0
+```
+
+### **기초 다지기 21. CSV 불러와 살펴보기**
+
+```
+print(df.tail(3)) #끝에서 3줄 보기
+print(df.columns[:8]) #컬럼의 앞에서부터 8개 이름 보기
+```
+
+실행 결과
+
+```text
+       구분   호선   역번호  역명 상하구분  5시30분  6시00분  6시30분  7시00분  7시30분  ...  20시00분  \
+1668  일요일  8호선  2826  수진   하선    9.3    3.8    4.6    5.0    4.3  ...     3.1   
+1669  일요일  8호선  2827  모란   상선    1.6    1.1    1.9    1.5    2.2  ...     5.0   
+1670  일요일  8호선  2827  모란   하선    0.0    0.0    0.0    0.0    0.0  ...     0.0   
+
+      20시30분  21시00분  21시30분  22시00분  22시30분  23시00분  23시30분  00시00분  00시30분  
+1668     2.3     2.0     2.2     1.5     1.4     0.8     0.8     0.4     0.0  
+1669     5.5     6.3     5.5     5.1     4.8     2.4     3.3     0.0     0.0  
+1670     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0  
+
+[3 rows x 44 columns]
+Index(['구분', '호선', '역번호', '역명', '상하구분', '5시30분', '6시00분', '6시30분'], dtype='object')
+```
+
+### **기초 다지기 22. 열 고르기 · 조건으로 거르기 · 정렬**
+
+```
+토요일 = df[df["구분"] == "토요일"] # 토요일 데이터만 선택
+퇴근 = 토요일[["호선", "역명", "상하구분", "18시00분"]]  # 퇴근 시간 데이터만 선택
+print(퇴근.sort_values("18시00분", ascending=False).head(5))  # 퇴근 시간이 늦은 순서로 5개 출력
+```
+
+실행 결과
+
+```text
+       호선         역명 상하구분  18시00분
+803   4호선        남태령   상선    90.1
+882   5호선  강동(하남검단산)   하선    84.9
+1089  8호선         석촌   하선    84.1
+779   4호선  동대문역사문화공원   상선    82.0
+777   4호선        동대문   상선    81.6
+```
+
+### **기초 다지기 23. 집계와 groupby()**
+
+```
+print(df.groupby("구분")["18시00분"].max())
+```
+
+실행 결과
+
+```text
+구분
+일요일     83.4
+토요일     90.1
+평일     146.3
+Name: 18시00분, dtype: float64
+```
+
+### **기초 다지기 24. agg()로 여러 집계를 한 번에**
+
+```
+print(평일.groupby("호선")["8시00분"].agg(["mean", "std", "sem"]).round(1))
+```
+
+실행 결과
+
+```text
+     mean   std  sem
+호선                  
+1호선  51.2  23.6  5.3
+2호선  68.6  34.6  3.3
+3호선  55.3  35.1  4.3
+4호선  55.9  37.9  5.3
+5호선  58.6  31.9  3.0
+6호선  44.6  27.9  3.2
+7호선  69.3  38.0  4.1
+8호선  65.3  46.4  7.5
+```
+
+### **기초 다지기 25. 열마다 다른 집계 · 결과 이름 붙이기**
+
+```
+print(df.groupby("구분").agg(첫차_평균=("5시30분", "mean"), 막차_평균=("00시00분", "mean")).round(1))
+```
+
+실행 결과
+
+```text
+     첫차_평균  막차_평균
+구분               
+일요일   10.3    1.1
+토요일   17.0    2.2
+평일    22.0   10.4
+```
+
+### **기초 다지기 26. 내가 만든 함수 넣기**
+
+```
+print(df.groupby("구분")["18시00분"].agg(lambda 값: 값.max() - 값.min()).round(1))
+```
+
+실행 결과
+
+```text
+구분
+일요일     83.4
+토요일     90.1
+평일     146.3
+Name: 18시00분, dtype: float64
+```
+
+### **기초 다지기 27. 빠진 값 찾기와 채우기**
+
+```
+vote2 = pd.DataFrame({"멤버": ["유나", "하린"], "투표": [320, np.nan]})
+vote2["투표"] = vote2["투표"].fillna(0)
+print(vote2)
+```
+
+실행 결과
+
+```text
+   멤버     투표
+0  유나  320.0
+1  하린    0.0
+```
+
+### **기초 다지기 28. 글자 다듬기와 종류 바꾸기**
+
+```
+h = pd.DataFrame({"키": ["150cm", "162cm", "158cm"]})
+h["키"] = h["키"].str.replace("cm", "").astype(int)
+print(h["키"].mean())
+```
+
+실행 결과
+
+```text
+156.66666666666666
+```
+
+### **기초 다지기 29. 조건 여러 개로 거르기: & · |**
+
+```
+print(shows[(shows["좌석"] >= 7000) | (shows["주말"] == False)])
+```
+
+실행 결과
+
+```text
+   도시     좌석     주말
+0  서울  15000   True
+1  부산   9000   True
+2  대구   6000  False
+4  대전   7000  False
+```
+
+### **기초 다지기 30. describe()로 한 번에 요약하기**
+
+```
+print(score["보컬"].median())
+```
+
+실행 결과
+
+```text
+82.5
+```
+
 
 [image1]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAFaCAYAAAD2P+JWAAA69ElEQVR4Xu3dC7zVY77H8e43USmFNCSpSDJyHR3GDEJmnGJoYjIOJmbccqchZDAaHNeKMUmiOdEQpuRSpkQuJ+PaRAlJxEm6357z+j1e/zXr/9vPXnut3e/Zl7U+79fr+9J61n/tdj/P2s9v/2+rjgMAACgxdfQAAABAsaMBAgAAJYcGCAAAlBwaIAAAUHJogAAAQMmhAQIAACWHBggAAJQcGiAAAFByaIAAAEDJoQECAAAlhwYIAACUHBogAABQcmiAAABAyaEBAgAAJYcGCAAAlBwaIAAAUHJogAAAQMmhAUJJ6t69u/vlL3+ph6vdFVdc4fr27ev/PH36dFenju1b9PXXX3e77LKLHs6466678s69996rX25C/s2vvPKKHs44/vjjy9Rl5cqVrk+fPu6UU07xj+XfKdsccsghqe221HPPPed69uyphwsi39duu+2mh3M677zz3OWXX66H8/Loo4+WqVdlvPPOO2777bfXwxX65ptv3Keffuo2b96sn8oYOnSou/jii/VwysaNG90LL7zgrrzySvdf//Vf/v/1zTff7CZMmOC+/fZbvbn3f//3f5k5AWhb/q4AaiFZEPbcc089nNPkyZP9YpJP5s2bp1+esWTJEvePf/xDD3uHHXZYZrGqjgZI/r5806RJE/3yIPl3SLTPP//cj7///vupcfnahTZAy5cv92M77bSTf1zZBui9997L+XeX1wD97W9/K9MgZiebfF+FNkD169d3gwYNyjx+6623fO2WLVv2743c9wu+jL/55puZsVwNkNSyefPm5SZboQ2Q/P89/fTTM/OlWbNm5dY2VwO0Zs0aN2TIENeuXbvU/KtXr17mz40bNw6+5zZt2uS6devmG2RAC78rgCInPzQbNWrkvvzyS/1UuaRxyP4BnCu33367frknP8hlMZNtjjnmmDK/uRbaAL399tuuV69eqYwePbrM+G9+8xu/fUUNkCxQ+US+r3wboKQm2siRI/24/g1dxrIXyv/93/91N910UyZ77LGH3yZ7TP4/ytiWNkA//elPg99rorwGKHldeckmjyvTAM2fPz/zOPn7pPHKJt+fjB944IGZsVwN0KWXXurnnI7UUb+mkAZIGnxpoORrDBgwwO+x+eEPf+gfjxo1Sm+eswGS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81i+zgEHHJC1hXOff/556nEhJ4ADiI93I4AoJk+e7B599NFUhg0b5psAPZ5EDj0lpAFKmpJcGTNmTNbfWpbsedGkAdq4cWNqTL5Wr169UmNjx451l156aWpMSLMje48S3333nevcubPfy1We5DwgADUD70YAUeyyyy5lmpWKkr3HZ9asWW7kyJGZjBgxwh100EGpMcm8efOy/tay5NCUJg2QJn//IYcckhqTy+x//etfp8aWLFniD5E9/fTTqXF5fffu3X3TFLraS85/ogECag7ejQCi+eKLL/JKPuR+O5W5muvkk0/WQ3k3QM8991yZv1MOnfXr1y81lpBznG6++WZ/7pDsJco+GVpuA0ADBNQcvBsBRNOgQYMye3lCyecePZVtgI488kg9tEUNkJzoLCdw5yL/Hvl648ePz4zJIUEaIKDm4N0IIJqpU6eWuXOzzv777x+1AWrfvr0e2qIGKN+7P8vXu/766zOPb7zxRhogoAbh3QigWvXt2zfVAA0fPtydcMIJBUVuSlgeaToee+yx1FhlGyA5cfpPf/pT1hbfk+3k9fJ15d5GLVq0SJ0kLZf4y2GxU089NetVAKoTDRCAaqUbIGtyz58BAwakxkKXtt91111lGqVPP/3UNzeJ6dOnl3v3Z7mh4+9//3t/1dnll1+eem7GjBm+QZI9XgBqBhogANUqdgMkh6GaN2/uVq1apZ8q2IUXXqiH8jJ48GB/KE7f7BFA9aEBAlCtct07x4J89pg0QLfccot+qmC77rqrHspL06ZN3R//+Ec9DKAa0QABKHpyo0K5CmtLfPvtt5nPMiuUXAIPoGahAQIAACWHBggAAJQcGiAAAFByaIAAAEDJoQECAAAlhwYIAACUHBogAABQcmiAAABAyaEBAgAAJYcGCAAAlBwaIAAAUHJogAAAQMmhAQIAACWHBggAAJQcGiAAAFByaIAAAEDJoQECAAAl5/8B6RDuRgCg62AAAAAASUVORK5CYII=>
 
